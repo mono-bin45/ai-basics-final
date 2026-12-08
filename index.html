@@ -63,17 +63,18 @@ button{font:inherit;color:inherit}
 <header class="top">
  <div class="col">
   <h1>인공지능 기초<br>기말 정리</h1>
-  <p>교과서 순서대로 내려 읽으세요. 같은 내용을 다룬 수업 PPT는 그 자리에 <b>PPT</b> 표시로 붙여 두었습니다.</p>
+  <p>교과서 순서대로 내려 읽으세요. 같은 내용을 다룬 수업 PPT는 그 자리에 <b>PPT</b> 표시로 붙여 두었고, 선형회귀 수행평가 1~6차시는 II-04 뒤에 한 단원으로 모았습니다.</p>
   <div class="ctl">
    <button class="tbtn" id="hideBtn" type="button" aria-pressed="false">핵심어 가리기</button>
-   <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 / 10 단원</span></div>
+   <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 / 11 단원</span></div>
   </div>
   <nav class="scope" aria-label="시험 범위">
    <a href="#s1"><em>I-01</em><b>인공지능의 개념과 특성</b><span>p.10–13 · PPT 역사</span></a>
    <a href="#s2"><em>I-02</em><b>인공지능과 문제 해결</b><span>p.16–19</span></a>
-   <a href="#s3"><em>II-02</em><b>데이터 가공과 핵심 속성 추출</b><span>p.70–83 · PPT 수행 1·2·4·5차시</span></a>
+   <a href="#s3"><em>II-02</em><b>데이터 가공과 핵심 속성 추출</b><span>p.70–83</span></a>
    <a href="#s4"><em>II-03</em><b>기계학습의 유형</b><span>p.84–91 · PPT 10·11차시</span></a>
-   <a href="#s5"><em>II-04</em><b>기계학습 알고리즘</b><span>p.92–99 (94·96 제외) · PPT 3·5·8·10·11차시</span></a>
+   <a href="#s5"><em>II-04</em><b>기계학습 알고리즘</b><span>p.92–99 (94·96 제외) · PPT 8·10·11차시</span></a>
+   <a href="#sr"><em>수행</em><b>선형회귀 수행평가 1~6차시</b><span>PPT 1~6차시 순서대로 (코랩·정리·산점도·선형회귀·엑셀·보고서)</span></a>
    <a href="#s6"><em>II-06</em><b>인공신경망과 딥러닝</b><span>p.116–121 · PPT 8·9차시</span></a>
    <a href="#s7"><em>III-01</em><b>인공지능의 발전과 사회 변화</b><span>p.144–148 · PPT 역사</span></a>
    <a href="#s8"><em>III-02</em><b>변화하는 삶과 직업</b><span>p.150–153</span></a>
@@ -84,7 +85,7 @@ button{font:inherit;color:inherit}
  </div>
 </header>
 <nav class="nv" id="nav"><div class="col">
- <a href="#s1">I-01</a><a href="#s2">I-02</a><a href="#s3">II-02</a><a href="#s4">II-03</a><a href="#s5">II-04</a><a href="#s6">II-06</a><a href="#s7">III-01</a><a href="#s8">III-02</a><a href="#s9">미래</a><a href="#s10">III-04</a><a href="#s11">요약</a>
+ <a href="#s1">I-01</a><a href="#s2">I-02</a><a href="#s3">II-02</a><a href="#s4">II-03</a><a href="#s5">II-04</a><a href="#sr">수행</a><a href="#s6">II-06</a><a href="#s7">III-01</a><a href="#s8">III-02</a><a href="#s9">미래</a><a href="#s10">III-04</a><a href="#s11">요약</a>
 </div></nav>
 
 <style>
@@ -127,6 +128,16 @@ pre{background:var(--soft);border-radius:10px;padding:12px 14px;overflow-x:auto;
 .blanks ol{margin:0}
 details.more{margin:12px 0}
 details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15px;min-height:32px}
+#sr .t td:first-child{white-space:normal;min-width:4.5em}
+#sr .t code{overflow-wrap:anywhere}
+.col p a,.col li a{color:var(--c);font-weight:600}
+.incl{margin:12px 0 16px;font-size:14px;line-height:1.45}
+.incl span{display:block;font-weight:800;margin-bottom:4px}
+.incl .b0{border:2px solid var(--c);border-radius:14px;padding:10px}
+.incl .b1{border:2px dashed var(--c);border-radius:12px;padding:10px;background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.incl .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.incl .b2{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 8px}
+.incl .b3{margin-top:6px;background:var(--c);color:var(--on);border-radius:9px;padding:6px 8px}
 </style>
 
 <style>
@@ -151,13 +162,14 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
 <section class="u1" id="s1"><div class="col">
  <div class="uh"><span class="un">I-01</span><span class="pg">교과서 p.10–13 · PPT 역사</span><button class="dn" data-s="s1" type="button" aria-pressed="false">다 봤어요</button></div>
  <h2>인공지능의 개념과 특성</h2>
- <p class="intro">생각 열기(p.10): 냉장고는 바코드로 음식을 인식해 온도를 스스로 정하고, 로봇 청소기는 공간·장애물을 인식하고, AI 스피커는 말을 분석해 정보를 주고, 공기 청정기는 센서로 오염도를 잰다.</p>
+ <p class="intro">생각 열기(p.10): 집 안의 AI 기기. 냉장고는 바코드로 음식을 인식해 종류·브랜드·제조 일자를 고려한 온도로 맞춤 보관, 로봇 청소기는 공간 형태·장애물을 인식해 청소 방향과 물걸레 강도를 정하고, AI 스피커는 말을 분석해 뉴스·날씨를 알려 주거나 음악 재생·원격 제어를 하고, 공기 청정기는 센서로 오염도를 측정해 오염 물질을 제거한다.</p>
 
  <h3>인공지능의 개념 <small>p.11</small></h3>
  <p class="key"><b class="k">인공지능</b> = 인간의 지적 능력의 <b class="k">일부 또는 전체</b>를 <b class="k">컴퓨팅 시스템</b>으로 구현한 '인공적인 지능'</p>
  <ul>
   <li>인간의 지적 능력: <b class="k">인식</b>, <b class="k">학습</b>, <b class="k">추론</b>, <b class="k">문제 해결</b> 능력</li>
   <li><b>지능</b>: 새로운 대상·상황에서 그 <b class="k">의미를 이해</b>하고 <b class="k">합리적인 적응 방법</b>을 알아내는 지적 활동 능력</li>
+  <li>컴퓨터도 사물과 상황을 이해하고, 학습하며, 의사 결정을 할 수 있다</li>
   <li>쓰임: 실생활 + 생성형 AI·자율 주행차·의료 진단 → <b class="k">지능정보사회</b>의 핵심. 과학 등 학문 연구에도 쓰인다.</li>
   <li class="mut">그림 예: 챗봇(질문을 이해하고 대답), 자율 주행차(교통 상황·주변 차량을 인식해 안전하게 주행), 의료(진단·처방을 더 정확하고 빠르게)</li>
  </ul>
@@ -167,9 +179,9 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
  <p class="mut">사람이 이해한 내용으로 학습하고 논리적으로 추론해 문제를 해결하듯, AI도 사람처럼 생각하고 행동하는 것처럼 보인다.</p>
  <div class="tw"><table class="t"><tbody>
   <tr><td>인식과 이해</td><td>감각 기관(<b class="k">센서</b>)으로 외부 정보를 인식하고 상황을 이해<br><span class="mut">AI 스피커가 목소리를 인식·해석</span></td></tr>
-  <tr><td>학습</td><td>판단·행동하려면 미리 학습되어 있어야 함. AI는 <b class="k">기계학습</b>과 <b class="k">딥러닝</b>으로 배움</td></tr>
+  <tr><td>학습</td><td>판단·행동하려면 미리 학습되어 있어야 함. 사람이 독서·경험으로 배우듯 AI는 <b class="k">기계학습</b>과 <b class="k">딥러닝</b>으로 배움</td></tr>
   <tr><td>추론</td><td>학습 후 주어진 정보를 <b class="k">조합해 결론을 도출</b><br><span class="mut">텍스트·음성·표정·데이터로 감정을 추론</span></td></tr>
-  <tr><td>자율성</td><td>환경을 인식·판단해 <b class="k">의사 결정을 스스로</b> 함. 처리가 빨라 인간 개입이 줄고 자율성이 커짐<br><span class="mut">자율 주행차가 속도·차선 변경·신호 대응을 스스로 결정</span></td></tr>
+  <tr><td>자율성</td><td>환경을 인식·판단해 <b class="k">의사 결정을 스스로</b> 함. 처리가 빨라 인간 개입이 줄고 자율성이 커짐<br><span class="mut">자율 주행차가 속도·가속·교차로 탐색·차선 변경·신호 대응을 인간의 개입 없이 스스로 결정</span></td></tr>
  </tbody></table></div>
 
  <h3>튜링 테스트 <small>p.13</small></h3>
@@ -191,6 +203,7 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
  <div class="blanks"><b class="h">30초 개념 정리 (눌러서 확인)</b><ol>
   <li>컴퓨터가 지닌 인공적인 지능을 <span class="bl">인공지능</span>이라고 한다.</li>
   <li>앨런 튜링은 <span class="bl">튜링 테스트</span>에서, 인간이 컴퓨터와 대화할 때 둘을 구분할 수 없으면 컴퓨터가 지능을 가졌다고 판단한다.</li>
+  <li>인공지능은 실생활에서만 사용된다. (<span class="bl">X</span>, 과학 등 학문 연구에도 쓰임)</li>
  </ol></div>
  <div class="qz" data-set="s1" data-t="I-01 확인 문제"></div>
 </div></section>
@@ -210,20 +223,20 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
  </ul>
 
  <h3>여러 학문 분야의 문제 해결 <small>p.18–19</small></h3>
- <p class="key">문제 요인을 <b class="k">예측·제어</b>하고, 문제 해결에 필요한 <b class="k">최적의 환경</b>을 제공한다</p>
+ <p class="key">문제 요인을 <b class="k">예측·제어</b>하고, 문제 해결에 필요한 <b class="k">최적의 환경</b>을 제공한다. 의학, 법학, 공학, 교육학, 농업, 사회 과학, 예술, 생명 공학, 인문 과학 등에서 긍정적인 변화</p>
  <div class="tw"><table class="t"><tbody>
   <tr><td>생명 공학</td><td><b class="k">유전자 분석</b>(유전적 변이·질병 연관성), 새 화합물 설계 → 시간·비용 절감</td></tr>
-  <tr><td>공학</td><td>기계 공학: 제조·생산 최적화 / 교통 공학: 자율 주행, 교통 예측, 도로 네트워크 최적화</td></tr>
+  <tr><td>공학</td><td>기계 공학: 제조·생산 과정 최적화 → 생산성↑ 비용↓ / 교통 공학: 센서·환경 정보로 자율 주행, 교통 예측, 도로 네트워크 최적화</td></tr>
   <tr><td>예술</td><td>AI가 쓴 소설이 '호시신이치상' 1차 예심 통과(1,450편 중), 그림 그리는 AI <b class="k">딥드림</b></td></tr>
   <tr><td>의학</td><td><b class="k">질병 진단</b>, 발병 확률 예측. 유럽 호흡기 학회 국제회의: 목소리로 코로나19 감염을 진단하는 앱</td></tr>
   <tr><td>교육학</td><td>학습자 이해도 진단 → 맞는 콘텐츠</td></tr>
-  <tr><td>농업</td><td><b class="k">스마트팜</b>(AI + 빅데이터로 정밀 관리), AI 허수아비(반경 30m 동물 감지)</td></tr>
-  <tr><td>법학</td><td>판례로 판결하는 <b class="k">AI 판사</b>, 변론 근거 추천. 에스토니아: 주차 위반·자녀 수당 같은 작은 사건</td></tr>
-  <tr><td>사회 과학</td><td>경제: 과거 데이터로 경제·부동산 가격 예측</td></tr>
-  <tr><td>인문 과학</td><td>글쓰기(자동 요약, 문장 완성), 문화유산 보존(문서·미술품·유물 디지털 아카이브)</td></tr>
+  <tr><td>농업</td><td><b class="k">스마트팜</b>(AI + 빅데이터로 정밀 관리), AI 허수아비(반경 30m 안의 동물을 감지해 레이저나 동물이 싫어하는 주파수로 쫓음)</td></tr>
+  <tr><td>법학</td><td>판례를 정리해 공정·객관적으로 판결하는 <b class="k">AI 판사</b>, 변론 근거 추천. 에스토니아: 주차 위반·자녀 수당 같은 작은 사건</td></tr>
+  <tr><td>사회 과학</td><td>경제: 과거 경제 데이터로 미래 예측, 부동산 가격 변동 예측</td></tr>
+  <tr><td>인문 과학</td><td>글쓰기(자동 요약, 문장 완성), 문화유산 보존(이미지 분석·컴퓨터 비전으로 문서·미술품·유물을 디지털 아카이브)</td></tr>
  </tbody></table></div>
  <p class="mut">AI는 지금도 계속 발전하고 있으며, 앞으로 더 많은 학문 분야에서 활용되어 우리 삶을 바꿀 것이다.</p>
- <div class="blanks"><b class="h">30초 개념 정리</b><ol><li><span class="bl">챗봇 서비스</span>는 사용자가 질문을 하면 인공지능이 답변하는 서비스이다.</li></ol></div>
+ <div class="blanks"><b class="h">30초 개념 정리</b><ol><li><span class="bl">챗봇 서비스</span>는 사용자가 질문을 하면 인공지능이 답변하는 서비스이다.</li><li>인공지능은 단순한 문제만 해결할 수 있다. (<span class="bl">X</span>)</li><li>인공지능은 생명 공학·의학에는 쓰이지만 법학에는 쓰기 어렵다. (<span class="bl">X</span>)</li><li>인공지능은 개인의 삶뿐 아니라 다양한 학문 분야의 문제 해결에 쓰인다. (<span class="bl">O</span>)</li></ol></div>
  <div class="qz" data-set="s2" data-t="I-02 확인 문제"></div>
 </div></section>
 
@@ -244,14 +257,14 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
 .corr i{height:14px;border-radius:4px;background:var(--c)}
 </style>
 <section class="u2" id="s3"><div class="col">
- <div class="uh"><span class="un">II-02</span><span class="pg">교과서 p.70–83 · PPT 수행 1·2·4·5차시</span><button class="dn" data-s="s3" type="button" aria-pressed="false">다 봤어요</button></div>
+ <div class="uh"><span class="un">II-02</span><span class="pg">교과서 p.70–83 · 수업 실습은 선형회귀 수행 단원</span><button class="dn" data-s="s3" type="button" aria-pressed="false">다 봤어요</button></div>
  <h2>데이터 가공과 핵심 속성 추출</h2>
  <p class="intro">생각 열기(p.70): 생일 파티 공약으로 생년월일을 모았더니 두 번 낸 학생(중복), 안 낸 학생(빠짐), 090103·2009/08/03·2009-09-31처럼 형식이 제각각. 바로 쓸 수 없는 형태로 모이는 일은 흔하다.</p>
 
  <h3>데이터의 문제 3가지 <small>p.71</small></h3>
  <div class="tw"><table class="t"><tbody>
   <tr><td>이상치</td><td><b class="k">정상 범주에서 벗어난 값</b><br><span class="mut">키 973cm, 2월 31일 / 수행: phone 180(3시간을 분으로 입력. 하루는 24시간이라 24보다 클 수 없음) / 실습: 나이 288세</span></td></tr>
-  <tr><td>결측치</td><td><b class="k">기록상 빈칸</b>인 값 (코드에서는 <code>NaN</code>)<br><span class="mut">특정 일자 이용자 수 누락 / 수행: 도현 sleep, 민준 phone</span></td></tr>
+  <tr><td>결측치</td><td><b class="k">기록상 빈칸</b>인 값 (코드에서는 <code>NaN</code>)<br><span class="mut">지하철역 일자별 이용자 수에서 특정 일자 기록 누락, 생년월일에서 일자 기록 없음 / 수행: 도현 sleep, 민준 phone</span></td></tr>
   <tr><td>중복값</td><td><b class="k">완전히 같은 행</b>이 두 번 이상 기록됨 <span class="mut">(수업에서 추가)</span><br><span class="mut">수행: 서준 1행 = 12행</span></td></tr>
  </tbody></table></div>
  <p class="key"><b class="k">전처리</b> = 수집한 데이터를 목적에 맞게 쓰려고 미리 가공하는 것. 목적과 수집 상황에 따라 절차·결과가 달라진다.</p>
@@ -270,110 +283,59 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
   <li><b class="k">제거</b>: 믿을 수 없는 값, 또는 그 행 전체를 삭제</li>
   <li><b class="k">대체</b>: 다시 수집한 값으로. 어렵다면 <b class="k">최빈값</b>이나 <b class="k">평균</b> 같은 추정치로</li>
   <li><b>범주형</b>(학년·반, 성별) → 최빈값 / <b>연속형</b>(키, BMI) → 평균</li>
-  <li class="mut">연속형 = 숫자로 측정한 데이터, 범주형 = 몇 개 항목으로 나뉜 데이터</li>
+  <li class="mut">연속형 = 숫자로 측정한 데이터(키, 몸무게, 과목 점수), 범주형 = 몇 개 항목 형태의 데이터(성별 남/여, 흡연 ○/×)</li>
  </ul>
  <p class="warn">그 자체로 의미가 있으면 함부로 지우거나 바꾸지 않는다. 주토피아 2의 관객 수 770만은 유난히 크지만 실제 값이라 그대로 둔다(5차시). 문제가 없으면 "없음"이 정답.</p>
 
- <h3>코드로 정리하기 <small>p.72–78 · 수행 1·2차시</small></h3>
- <p class="key">점검 함수로 문제 찾기 → 정리 함수로 고치기 → 새 파일로 저장</p>
- <div class="wg">
-  <p class="lbl">survey.csv(30명) 정리 순서를 눌러 보세요</p>
-  <div class="chips" id="pSteps"></div>
-  <div id="pView"></div>
- </div>
+<h3>코드로 정리하기 <small>p.72–78</small></h3>
+ <p class="key">점검 함수로 문제 찾기 → 정리 함수로 고치기 → 새 파일로 저장. 데이터가 많으면 <b>프로그래밍을 통한 자동화</b>가 필수</p>
+ <ul>
+  <li><b class="k">판다스(pandas)</b>: 데이터 분석 라이브러리(유연한 데이터 구조와 도구). <code>import pandas as pd</code></li>
+  <li><b class="k">데이터프레임</b>: 행과 열로 이루어진 표 형태의 자료 구조. <b>행 = 개별 관찰값</b>, <b>열 = 관찰값의 특성 혹은 변수</b></li>
+  <li>파일 올리기: <code>from google.colab import files</code> → <code>files.upload()</code> → <code>df1 = pd.read_csv('file1.csv')</code>. 확장명이 csv면 <code>read_csv</code>, xls·xlsx면 <code>read_excel</code></li>
+ </ul>
  <div class="tw"><table class="t"><tbody>
-  <tr><td><code>df.shape</code></td><td>몇 행 몇 열인지. <b>괄호 없이</b></td></tr>
-  <tr><td><code>df.isnull().sum()</code></td><td>열마다 빈칸 개수 (isnull: 빈칸이면 True, sum: True를 1로 더함)</td></tr>
-  <tr><td><code>df.duplicated().any()</code></td><td>같은 행이 하나라도 있으면 True</td></tr>
-  <tr><td><code>replace(180, 3)</code></td><td>값 바꾸기. 교과서: <code>replace({'남자':'남','여자':'여'})</code></td></tr>
-  <tr><td><code>dropna()</code></td><td>빈칸이 있는 <b>행 전체</b> 삭제</td></tr>
-  <tr><td><code>drop_duplicates()</code></td><td>같은 행은 첫 번째만 남김 (교과서 <code>keep='first'</code>)</td></tr>
-  <tr><td><code>drop('memo', axis=1)</code></td><td>열 삭제. <code>axis=1</code> 열, <code>axis=0</code> 행(기본)</td></tr>
-  <tr><td><code>to_csv(…)</code></td><td><code>index=False</code> 행 번호 빼기, <code>encoding='utf-8-sig'</code> 한글 안 깨짐</td></tr>
+  <tr><td><code>df.shape</code></td><td>(행, 열) 크기. <b>괄호 없이</b></td></tr>
+  <tr><td><code>df.isnull().sum()</code></td><td>열마다 빈칸 개수 (isnull: 빈칸이면 True, sum: True를 1, False를 0으로 더함)</td></tr>
+  <tr><td><code>df.duplicated().any()</code></td><td>duplicated: 중복이면 True / any: 하나라도 True면 True</td></tr>
+  <tr><td><code>replace()</code></td><td>속성 전체에서 특정 값을 다른 값으로. 교과서 <code>df2['성별'] = df2['성별'].replace({'남자':'남', '여자':'여'})</code> · 수행 <code>replace(180, 3)</code></td></tr>
+  <tr><td><code>dropna()</code></td><td>결측치가 있는 <b>행 전체</b> 삭제</td></tr>
+  <tr><td><code>drop_duplicates()</code></td><td>같은 행은 하나만 남김. 교과서 <code>drop_duplicates(subset='계약번호', keep='first')</code>: 첫 행이 정상이라 보고 남김</td></tr>
+  <tr><td><code>drop(…, axis=1)</code></td><td><code>axis=1</code> 열 단위 삭제, <code>axis=0</code> 행(기본)</td></tr>
+  <tr><td><code>to_csv(…)</code></td><td><code>index=False</code> 행 번호(index) 빼고 저장. 수행에선 <code>encoding='utf-8-sig'</code>도 붙임(한글 안 깨짐)</td></tr>
  </tbody></table></div>
  <p class="warn">정리 함수는 <b class="k">df = 로 다시 저장</b>해야 바뀐다. <code>df.dropna()</code>만 쓰면 보여 주기만 하고 df는 그대로.</p>
  <ul>
-  <li>replace는 값만 바꾸므로 크기 변화 없음 → <code>print(df.head())</code>로 확인</li>
-  <li>이상치는 점검 함수로 안 나온다 → <code>print(df)</code>로 표를 보며 찾기</li>
-  <li>결측치는 비어 있는 값이라 코드로 쉽게 찾지만, 이상치는 기준을 세우기 어려워 찾기 더 어렵다</li>
-  <li>drop 셀을 두 번 실행하면 KeyError (이미 지움)</li>
-  <li>정리는 코랩 안의 df만 바꾼다. 원본 survey.csv는 그대로 → clean.csv로 새로 저장</li>
-  <li><code>to_csv</code>에서 index=False를 빼면 다시 불러올 때 <b>Unnamed: 0</b> 열이 생김</li>
-  <li><span class="src">PPT 5차시</span>내 데이터에서는 정리 함수를 <b>문제가 있을 때만</b> 실행(잘못된 값이 있을 때 replace, x·y열에 빈칸이 있을 때 dropna, 중복이 있을 때 drop_duplicates). 필요 없는 열은 <code>drop(['지점','지점명'], axis=1)</code>처럼 대괄호로 묶어 한 번에: (365, 5) → (365, 2)</li>
-  <li><span class="src">PPT 5차시</span>진단 예(박스오피스): 결측치가 '개봉일' 1개(알사탕)뿐이면 분석에 쓰지 않는 열이므로 열을 지울 때 함께 해결. Unnamed 열 = 엑셀에서 열 제목을 비워 둔 열. 열 이름은 print(df) 첫 줄을 복사해 그대로(띄어쓰기·괄호·기호까지)</li>
-  <li><span class="src">PPT 5차시</span>실제 공공데이터는 이미 깨끗한 경우가 많다 → 억지로 문제를 찾지 않아도 됨</li>
-  <li><b>판다스</b>: 데이터 분석 라이브러리(<code>import pandas as pd</code>). <b>데이터프레임</b>: 행(개별 관찰값)과 열(특성·변수)로 된 표. csv는 <code>read_csv</code>, xls·xlsx는 <code>read_excel</code></li>
+  <li>이상치는 점검 함수로 안 나온다 → <code>print(df)</code>로 표를 보며 찾기. 결측치는 비어 있는 값이라 코드로 쉽게 찾지만, 이상치는 기준을 세우기 어려워 더 어렵다</li>
+  <li><span class="src">PPT</span>수업에서 survey.csv(30명)로 한 점검·정리·저장 과정 전체는 <a href="#sr"><b>선형회귀 수행 1·2차시</b></a>에 있어요. 엑셀 편집은 4·5차시</li>
  </ul>
- <details class="more"><summary>교과서 실습(의료비 예측)은 어떻게 정리했나</summary>
-  <p class="mut">상황(p.72): 나산출 씨가 개인의 연간 의료비 지출을 예측하는 모델을 만들려고 받은 file1·file2 (계약번호, 나이, 성별, BMI, 자녀수, 흡연여부, 연락처, 의료비)</p>
-  <ul>
-   <li>성별 '여·남·남자·여자' 제각각 → <b>변환</b> (replace)</li>
-   <li>파일 2개 → <b>통합</b> (concat은 범위 밖). 통합할 때는 <b>데이터 중복·단위 불일치</b>가 없는지 확인</li>
-   <li>계약 번호 중복 → duplicated().any() → drop_duplicates(subset='계약번호', keep='first')</li>
-   <li>BMI 빈칸 1개 → <b>정제</b> isnull().sum(), dropna(): (12, 8) → (11, 8). 이 예제에서는 행 단위로 삭제</li>
-   <li>나이 288세 → 200세 넘는 값 제거 (boxplot·조건식 코드는 범위 밖)</li>
-   <li>연락처는 의료비와 상관없고, 계약 번호는 중복 거르기에만 썼으므로 삭제. 나이·성별·BMI·자녀 수·흡연 여부는 건강에 영향을 줄 수 있어 남김. 연락처·계약 번호는 의료비와 무관 → <b>축소</b> drop(axis=1) → 9개 데이터를 to_csv(index=False)</li>
-   <li class="mut">matplotlib으로 그릴 수 있는 그래프: 막대, 산점도, 꺾은선, 히스토그램, 원그래프 (상자그림 코드는 범위 밖)</li>
-  </ul>
- </details>
- <details class="more"><summary>코랩·CSV 기초 (1차시)</summary>
-   <li>중간고사 전: 딕셔너리로 코드에 직접 입력한 작은 표 → 이번: 설문 결과가 담긴 <b>파일</b>을 불러옴</li>
-   <li><code>files</code>: 내 컴퓨터의 파일을 코랩에 올리고 내려받는 기능 (<code>from google.colab import files</code>)</li>
-   <li>쓰는 순서: 변수 이름 → 점(.) → 함수. 예) <code>df.shape</code>, <code>df.head()</code>(앞 5행)</li>
-   <li>FileNotFoundError 원인: 확장자 .csv 빠짐, 대소문자 다름, 같은 파일을 두 번 올려 이름이 'survey (1).csv'로 바뀜 → 파일 패널의 이름 그대로</li>
-   <li>isnull().sum() 결과 마지막 줄 'dtype: int64'는 값의 종류 표시라 신경 쓰지 않아도 됨</li>
-   <li>막히면: [런타임] → [모두 실행], 또는 [런타임 연결 해제 및 삭제] 후 다시</li>
-  <ul>
-   <li>코랩: 설치 없이 브라우저에서 파이썬. 노트북 확장자 <b>.ipynb</b>, 구글 드라이브에 자동 저장. 텍스트 셀 / 코드 셀</li>
-   <li>실행 Shift+Enter, 셀은 <b>위에서부터 차례대로</b>. import 셀을 안 하면 NameError</li>
-   <li>CSV = 쉼표로 값을 구분한 표. 반드시 <b>UTF-8</b>로 저장 (아니면 UnicodeDecodeError)</li>
-   <li><code>import … as</code>(별명), <code>from … import</code>(일부만). 파일 이름이 다르면 FileNotFoundError</li>
-   <li>런타임이 끊기면 올린 csv는 사라지고 ipynb는 드라이브에 남음</li>
-  </ul>
- </details>
- <details class="more"><summary>엑셀 편집 5단계와 주의 (4·5차시)</summary>
-  <div class="tw"><table class="t plain"><thead><tr><th>연습 가설</th><th>공공데이터</th></tr></thead><tbody>
-   <tr><td>스크린 수가 많은 영화일수록 관객 수가 많을 것</td><td>KOBIS 영화관 입장권 통합전산망 (2025 연도별 박스오피스)</td></tr>
-   <tr><td>패딩 검색이 많은 주일수록 붕어빵 검색도 많을 것</td><td>네이버 데이터랩 (주제어 2개를 <b>한 번에</b> 조회, 주 단위 199행)</td></tr>
-   <tr><td>물가상승률이 높은 해일수록 음식·숙박 상승률도 높을 것</td><td>e-나라지표 (행렬 전환 → 연도가 왼쪽)</td></tr>
-   <tr><td>공장 가격(생산자)이 많이 오른 해일수록 가게 가격(소비자)도 많이 오를 것</td><td>e-나라지표 파일 2개 (2011~2025로 기간을 맞춰 합침 = 데이터 통합)</td></tr>
-   <tr><td>기온이 높은 날일수록 상대습도가 높을 것</td><td>기상자료개방포털 (로그인 필요, ASOS 일자료, 원본 cp949, 365행)</td></tr>
-  </tbody></table></div>
-  <ol>
-   <li>위쪽 설명 행 삭제</li><li>아래쪽 출처·합계 행 삭제 (합계를 남기면 아주 큰 이상치)</li><li>행/열 바꿈</li><li>열 이름 짧게 (안 보이는 특수 공백 → KeyError)</li><li>CSV UTF-8로 저장</li>
-  </ol>
-  <p class="mut">수행 방식: 4~6차시는 선생님 후보 가설로 연습(평가 안 함), 수행평가는 가설을 직접 세우고 데이터를 직접 찾음. 한 행 = 대상 하나, 한 열 = 값 하나. 숫자 서식은 '일반'(쉼표 서식이면 글자로 저장), 기호·단위 지우기. 데이터랩 값은 검색 횟수가 아니라 최댓값 = 100인 상대값.</p>
-  <ul class="mut">
-   <li>엑셀 주의 6가지(5차시): ① 숫자 열 표시 형식 '일반'(통화·회계·쉼표 서식 X) ② 기호(-, …, △)·단위(%, 원, ℃) 지우기 ③ 제목·단위·출처·주석·합계 행 삭제 ④ 첫 줄 한 줄에만 짧은 열 이름(두 줄 제목·병합 셀 풀기) ⑤ 숨긴 행은 삭제하고 필터는 해제(숨긴 행도 CSV에 저장됨) ⑥ 저장 후 메모장으로 열어 확인</li>
-   <li>엑셀 오류: "파일 형식과 확장명이 일치하지 않습니다"(KOBIS는 웹페이지 형식) → [예] / 날짜가 ####### → 열 너비가 좁음 / "일부 기능이 손실될 수 있음" → CSV는 서식을 저장하지 않으므로 [예]</li>
-   <li>파일 이름 규칙: 4_원본 → 4_편집.csv. 박스오피스는 101행부터 합계 행까지, 위쪽 안내 4줄 삭제(실제는 11개 열 100행 → 필요 없는 열은 코랩 drop으로)</li>
-  </ul>
- </details>
- <details class="more"><summary>오류 해결 카드 모음</summary>
-  <div class="tw"><table class="t plain"><tbody>
-   <tr><td>NameError: 'pd' / 'df'</td><td>위쪽 셀을 실행 안 함, 런타임 끊김</td></tr>
-   <tr><td>FileNotFoundError</td><td>파일을 안 올렸거나 이름이 다름</td></tr>
-   <tr><td>TypeError: 'tuple' not callable</td><td>shape에 괄호</td></tr>
-   <tr><td>180이 그대로 / 크기가 그대로</td><td>df = 를 빠뜨림</td></tr>
-   <tr><td>KeyError … not found in axis</td><td>이미 지웠거나 열 이름 오타</td></tr>
-   <tr><td>엑셀에서 한글이 깨짐</td><td>encoding='utf-8-sig' 빠짐</td></tr>
-   <tr><td>Unnamed: 0 열</td><td>index=False 빠짐</td></tr>
-   <tr><td>UnicodeDecodeError</td><td>CSV UTF-8로 저장 안 함</td></tr>
-   <tr><td>그래프 한글이 □□</td><td>0번 글꼴 셀(koreanize)을 실행 안 함</td></tr>
-   <tr><td>그래프 대신 &lt;matplotlib…&gt; 글자</td><td>마지막 줄 plt.show() 빠짐</td></tr>
-   <tr><td>marker 오류</td><td>'o', 's', '^', '*', 'x' 중 하나만</td></tr>
-   <tr><td>[확인 필요] … 열이 없음 / 파일이 없음</td><td>내 표의 열 이름 그대로 입력 / 다시 업로드</td></tr>
-   <tr><td>[경고] 천 단위 쉼표가 붙은 숫자</td><td>엑셀 표시 형식을 '일반'으로 바꿔 다시 저장</td></tr>
-  </tbody></table></div>
- </details>
+ <h4>교과서 실습: 의료비 예측 데이터 정리 (p.72–78)</h4>
+ <p class="mut">상황(p.72): 나산출 씨가 개인의 연간 의료비 지출을 예측하는 모델을 만들려고 받은 file1·file2 (계약번호, 나이, 성별, BMI, 자녀수, 흡연여부, 연락처, 의료비). 문제: 파일이 2개, 빈칸, 288세 나이, 연락처 같은 관계없는 항목, 성별 표현이 '여·남·남자·여자'로 제각각</p>
+ <ol class="vs">
+  <li>성별 표현 통일 → <b>변환</b>: <code>replace({'남자':'남', '여자':'여'})</code></li>
+  <li>파일 2개 합치기 → <b>통합</b> (<code>concat</code>은 범위 밖). 통합할 때는 <b>데이터 중복·단위 불일치</b>가 없는지 확인</li>
+  <li>계약 번호 6 중복 → <code>df['계약번호'].duplicated().any()</code> True → <code>drop_duplicates(subset='계약번호', keep='first')</code></li>
+  <li>BMI 빈칸 1개 → <b>정제</b>: <code>isnull().sum()</code> → <code>dropna()</code>, shape (12, 8) → (11, 8). 이 예제에서는 행 단위로 삭제</li>
+  <li>나이 288세 → 200세를 최대 수명으로 보고 200세 넘는 값 제거 (boxplot·조건식 코드는 범위 밖)</li>
+  <li>저장 → <code>to_csv('combined_file.csv', index=False)</code>: 총 9개 데이터</li>
+ </ol>
 
  <h3>핵심 속성 추출 <small>p.78–79</small></h3>
  <p class="key"><b class="k">데이터 축소</b>로 목표와 관련 없는 속성을 빼고 <b class="k">핵심 속성</b>만 남긴다 → 정확성 유지·향상, 처리 시간 감소, 저장 공간 절약</p>
+ <ul>
+  <li>교과서 실습: <b>연락처</b>는 의료비와 상관없고, <b>계약 번호</b>는 중복을 거르는 데만 썼으므로 예측엔 필요 없음 → <code>drop(…, axis=1)</code>로 열 삭제 (axis=1 = 열 단위)</li>
+  <li>나이·성별·BMI·자녀 수·흡연 여부는 건강에 영향을 줄 수 있어 남김 → 이 중 무엇이 핵심 속성인지 찾기</li>
+ </ul>
  <ol class="vs">
   <li>각 변수와 목표(의료비)의 관계를 <b class="k">산점도</b>(두 변수의 관계를 점으로 표현한 그래프)로 본다.</li>
   <li>눈으로 알기 어려우면 <b class="k">상관계수</b>로 수치화한다.</li>
   <li>연관성이 뚜렷하면 핵심 속성, 없으면 뺀다.</li>
  </ol>
+<pre><code>plt.scatter(df['나이'], df['의료비'])
+plt.xlabel('age')
+plt.ylabel('cost')
+plt.show()</code></pre>
+ <p class="mut">교과서 p.79: 나이와 의료비의 산점도만으로는 연관성을 찾기 어려워 상관계수로 정량화한다(<code>corr()</code> 코드는 범위 밖). matplotlib으로 그릴 수 있는 그래프: 막대, 산점도, 꺾은선, 히스토그램, 원그래프. 수업의 산점도 꾸미기는 <a href="#sr">수행 3차시</a>.</p>
  <ul>
   <li>상관계수: 두 변수의 <b>선형 관계 강도</b>. <b class="k">−1 이상 1 이하</b>, <b class="k">절댓값</b>이 클수록 뚜렷</li>
   <li>양수: 같이 늘거나 줄어듦 / 음수: 하나가 늘면 다른 하나는 줄어듦 (수행: 스마트폰–수면 −0.88)</li>
@@ -394,16 +356,32 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
 <section class="u2" id="s4"><div class="col">
  <div class="uh"><span class="un">II-03</span><span class="pg">교과서 p.84–91 · PPT 10·11차시</span><button class="dn" data-s="s4" type="button" aria-pressed="false">다 봤어요</button></div>
  <h2>기계학습의 유형</h2>
- <p class="intro">생각 열기: 말, 놀이, 게임, 코딩은 배우는 방법이 다르다. <span class="src">PPT</span>받아쓰기(정답과 맞춰 봄) = 지도, 플레이리스트(비슷한 곡끼리) = 비지도, 테트리스(점수 보며 익힘) = 강화.</p>
+ <p class="intro">생각 열기: 말은 누군가의 입 모양을 따라 하며, 놀이(도형 맞추기)·게임(테트리스)·코딩은 해 보며 배운다. 무엇을 배우느냐에 따라 학습 방법과 과정이 다르다. <span class="src">PPT</span>받아쓰기(정답과 맞춰 봄) = 지도, 플레이리스트(비슷한 곡끼리) = 비지도, 테트리스(점수 보며 익힘) = 강화.</p>
 
+  <p class="key"><b class="k">인공지능 ⊃ 기계학습 ⊃ 딥러닝</b>. 기계학습 = 데이터에서 규칙을 스스로 찾는 것, 무엇을 기준으로(<b>정답, 비슷함, 보상</b>) 찾느냐에 따라 세 유형으로 나뉜다 <a href="#s6">(II-06 p.117)</a></p>
+ <div class="incl" role="img" aria-label="인공지능 안에 기계학습, 기계학습 안에 지도학습·비지도학습·강화 학습과 딥러닝">
+  <div class="b0"><span>인공지능</span>
+   <div class="b1"><span>기계학습</span>
+    <div class="r3">
+     <div class="b2"><span>지도학습</span>k-최근접 이웃<br>선형회귀</div>
+     <div class="b2"><span>비지도학습</span>k-평균</div>
+     <div class="b2"><span>강화 학습</span>탐험과 이용</div>
+    </div>
+    <div class="b3"><span>딥러닝</span>세 유형 모두에 쓰는 두뇌 (퍼셉트론 여러 층)</div>
+   </div>
+  </div>
+ </div>
+ <ul class="mut"><li><span class="src">PPT 10차시 한 줄 정리</span><b>기계학습 ⊃ 지도학습 ⊃ k-최근접 이웃</b>: 정답이 있는 데이터에서 가장 가까운 이웃으로 분류함. 같은 식으로 기계학습 ⊃ 지도학습 ⊃ 선형회귀(예측), 기계학습 ⊃ 비지도학습 ⊃ k-평균(군집화)</li>
+  <li><span class="src">PPT 11차시 마무리</span>직선 찾기(오차가 가장 작은 직선, 선형회귀) → 경사하강법(오차 점수가 줄어드는 쪽으로 조금씩) → 딥러닝(퍼셉트론 = 선형회귀 + 활성화 함수 + 임계값을 층으로 쌓음) → 기계학습의 종류(정답, 비슷함, 보상 중 무엇으로 배우는가)</li></ul>
  <h3>무엇으로 배우는가 <small>p.85</small></h3>
  <p class="key">정답으로 배우면 <b class="k">지도학습</b>, 정답 없이 비슷함으로 배우면 <b class="k">비지도학습</b>, 보상으로 배우면 <b class="k">강화 학습</b></p>
  <div class="tw"><table class="t"><tbody>
   <tr><td>지도학습</td><td>문제와 <b>정답을 모두 알려 주고</b> 공부시킴<br>주는 것: 속성 + 정답 · 작업: <b class="k">분류, 예측</b> · 기준: 오차를 줄임<br><span class="mut">포도 색깔 → 당도, 개·고양이 사진, 스팸 메일</span></td></tr>
   <tr><td>비지도학습</td><td><b>답을 가르쳐 주지 않고</b> 공부시킴<br>주는 것: 속성만 · 작업: <b class="k">군집화</b> · 기준: 묶음 안 거리를 줄임<br><span class="mut">비슷한 고객 묶기, 비슷한 동영상 그룹, 함께 사는 상품</span></td></tr>
   <tr><td>강화 학습</td><td><b>보상</b>으로 상은 최대화, 벌은 최소화하도록 행위를 강화<br>주는 것: 보상 · 작업: 가장 좋은 행동 찾기 · 기준: 보상을 늘림<br><span class="mut">선택에 따라 점수가 달라지는 게임, 바둑</span></td></tr>
+  <tr><td>우리가 배운 것</td><td><span class="src">PPT 11차시</span>지도: 선형회귀, k-최근접 이웃, 퍼셉트론·신경망 · 비지도: k-평균 · 강화: 탐험과 이용<br><span class="mut">예: 쇼츠 추천·스팸 구분·수면 시간 예측 / 플레이리스트 나누기·비슷한 사람끼리 묶는 추천 / 반려견 훈련·바둑·챗봇 답변 다듬기. 세 유형 모두 숫자로 된 목표가 있다: 줄이거나(오차, 거리) 늘리거나(보상)</span></td></tr>
  </tbody></table></div>
- <ul><li><span class="src">PPT 10차시</span>신경망은 예측 → <b>정답과 비교</b> → 가중치 고치기 → 반복으로 배운다. 정답이 없으면? 그래서 유형이 셋.</li></ul>
+ <ul><li><span class="src">PPT 10차시</span>가중치는 누가 정할까? 신경망은 가중치가 수백·수천 개라 사람이 하나씩 정할 수 없어 데이터를 보고 스스로 찾는다: ① 예측하기(지금 가중치로 답) → ② <b>정답과 비교하기</b>(얼마나 틀렸나) → ③ 가중치 고치기(틀린 만큼 조금) → ④ 반복하기. ②는 정답이 있어야만 할 수 있다 → 정답이 없는 데이터로는 어떻게 배울까? 그래서 유형이 셋</li></ul>
  <p class="mut">그림 II-5: 코끼리·기린 사진으로 본 세 유형. 지도는 사진마다 정답 이름, 비지도는 정답 없이 비슷한 것끼리, 강화는 맞히면 +1·틀리면 −1 같은 보상.</p>
 
  <h3>지도학습 <small>p.86–87</small></h3>
@@ -411,11 +389,22 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
  <ul>
   <li><b class="k">레이블</b> = 정답 데이터의 다른 이름 (강아지 사진의 '강아지' 표시)</li>
   <li><b>분류</b>: 기준에 따라 대상이 속할 <b class="k">집단을 결정</b>. 집단은 <b class="k">미리 정해져</b> 있어야 함
-   <ul><li><b class="k">이진 분류</b> 두 범주(스팸/정상, 마스크 착용) · <b class="k">다중 분류</b> 셋 이상(과일 종류, 꽃 품종)</li><li>새 그림을 "88% 개, 12% 고양이"로 판단 / OCR: 이미지 속 글자 → 텍스트</li></ul></li>
+   <ul><li><b class="k">이진 분류</b> 두 범주(스팸/정상, 마스크 착용) · <b class="k">다중 분류</b> 셋 이상(과일 종류, 꽃 품종)</li><li>새 그림을 "88% 개, 12% 고양이"로 판단 / <b class="k">OCR</b>(광학 문자 인식): 이미지 속 문자를 인식해 텍스트로. 다양한 글꼴·크기·스타일의 문자 이미지와 실제 값(정답)으로 학습</li></ul></li>
   <li><b>예측</b>: <b class="k">과거 데이터</b>로 미래를 짐작
-   <ul><li>기온(속성) = <b class="k">독립변수</b>, 아이스크림 판매량(정답) = <b class="k">종속변수</b></li><li class="mut">독립변수: 스스로 변하며 다른 변수를 결정 / 종속변수: 독립변수에 따라 결정. 운동 횟수 → 수명, 인구 → 전기 이용량</li></ul></li>
+   <ul><li>기온(속성) = <b class="k">독립변수</b>, 아이스크림 판매량(정답) = <b class="k">종속변수</b></li><li class="mut">독립변수: 스스로 변하며 다른 변수를 결정 / 종속변수: 독립변수에 따라 결정. 주당 운동 횟수 → 예상 수명, 시간 → 강수량, 인구 변화 → 전기 이용량</li></ul></li>
   <li><span class="src">PPT</span>정답이 <b>종류</b>면 분류, <b>숫자</b>면 예측(회귀). AI의 답이 '정해진 몇 가지 중 하나'면 분류, '어떤 숫자든 될 수 있으면' 예측. '한다/안 한다'는 분류, '몇 도·몇 분·몇 번'은 예측</li>
+  <li><span class="src">PPT 10차시</span>지도학습 = <b>속성과 정답(레이블)을 함께 제공</b>하여 컴퓨터가 둘 사이의 패턴을 찾게 하는 방법. <b class="k">속성</b> = 판단의 근거가 되는 특징(AI에 입력으로 주는 값) · <b class="k">레이블</b> = 정답 데이터의 다른 이름 · <b class="k">패턴</b> = AI가 스스로 찾는 규칙</li>
   <li><span class="src">PPT</span>쇼츠 추천 AI의 문제집: 속성(영상 길이·주제·비슷한 영상을 본 횟수) + 레이블('끝까지 봤나?') → 패턴("짧은 축구 영상은 끝까지 본다"). '지도' = 정답을 알려 주며 가르친다는 뜻</li>
+ </ul>
+ <div class="tw"><table class="t"><thead><tr><th>영상 길이</th><th>주제</th><th>비슷한 영상 본 횟수</th><th>끝까지 봤나? (레이블)</th></tr></thead><tbody>
+  <tr><td>30초</td><td>축구</td><td>12번</td><td>O</td></tr>
+  <tr><td>55초</td><td>요리</td><td>0번</td><td>X</td></tr>
+  <tr><td>20초</td><td>축구</td><td>8번</td><td>O</td></tr>
+  <tr><td>45초</td><td>뉴스</td><td>1번</td><td>X</td></tr>
+  <tr><td>25초</td><td>축구</td><td>10번</td><td>? → 새 영상, 끝까지 볼 것 같으면 추천</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li><span class="src">PPT</span>분류 = 정해진 집단 중 어디에 속하는지 고름(얼굴 잠금: 주인 얼굴인가 · 쇼츠: 끝까지 볼 영상인가 · 사진 앱: 음식·풍경·사람 · OCR) / 예측 = 과거 데이터로 숫자를 짐작(배달 도착 시간 · 중고 물건 가격 · 기온 → 매점 아이스크림 판매량 · <b>스마트폰 사용 시간 → 수면 시간</b>(직선 찾기 시간))</li>
  </ul>
  <details class="more"><summary>PPT: 오늘 하루 만난 지도학습과 '배운 정답'</summary>
   <ul>
@@ -427,6 +416,16 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
    <li>포켓몬 능력치("얼마나 셀까?") ← 포켓몬들의 능력치 기록 (예측)</li>
   </ul>
  </details>
+ <h4>PPT 10차시: 앱 속 AI 맞히기, 분류일까 예측일까?</h4>
+ <div class="tw"><table class="t"><thead><tr><th>앱</th><th>AI가 맞히는 것</th><th>답</th><th>이유 · 배운 정답</th></tr></thead><tbody>
+  <tr><td>웹툰 앱</td><td>다음 화를 미리 보기로 결제할까?</td><td><b>분류</b></td><td>"결제한다/안 한다" 두 가지 중 하나 · 다른 독자들의 실제 결제 여부</td></tr>
+  <tr><td>날씨 앱</td><td>내일 낮 최고 기온은 몇 도?</td><td><b>예측</b></td><td>23도, 24.5도처럼 어떤 숫자든 · 지난날들의 실제 최고 기온</td></tr>
+  <tr><td>온라인 게임</td><td>이 플레이어는 불법 프로그램을 쓸까?</td><td><b>분류</b></td><td>"쓴다/안 쓴다", 스팸/정상과 같은 구조 · 실제 적발된 플레이어 기록</td></tr>
+  <tr><td>음악 앱</td><td>이 노래를 이번 주에 몇 번 반복 재생할까?</td><td><b>예측</b></td><td>0번, 3번, 7번 같은 횟수. '좋아할까?'로 물으면 분류 · 실제 재생 횟수</td></tr>
+  <tr><td>지도 앱</td><td>학교까지 버스로 몇 분?</td><td><b>예측</b></td><td>18분, 25분 같은 시간, 배달 도착 시간과 같은 구조 · 버스가 실제로 걸린 시간</td></tr>
+  <tr><td>카메라 앱</td><td>사진 속 동물은 개일까, 고양이일까?</td><td><b>분류</b></td><td>정해진 동물 종류 중 하나 · 이름표가 붙은 동물 사진</td></tr>
+ </tbody></table></div>
+ <p class="mut">헷갈리면 정답을 직접 써 보기: '한다/안 한다, 개/고양이'면 분류, '몇 도, 몇 분, 몇 번'이면 예측. 같은 앱이라도 AI가 무엇을 맞히느냐에 따라 분류도, 예측도 될 수 있다.</p>
  <p class="warn">정답이 있는 데이터를 충분히 모으기 어려우면 지도학습을 쓸 수 없을 수도 있다.</p>
 
  <h3>비지도학습 <small>p.88</small></h3>
@@ -436,19 +435,21 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
   <tr><td>정답</td><td>있음</td><td>없음</td></tr>
   <tr><td>그룹</td><td>미리 정해 둠</td><td>미리 정할 필요 없음</td></tr>
   <tr><td>대표</td><td>k-NN</td><td>k-평균</td></tr>
+  <tr><td>목표</td><td>새 데이터를 기존 그룹 중 하나로 분류</td><td>데이터 속 숨은 구조·패턴을 찾아 나누기</td></tr>
   <tr><td>예</td><td>스팸 구분</td><td>플레이리스트 나누기</td></tr>
  </tbody></table></div>
  <ul>
   <li>집단 안은 비슷하게, 집단끼리는 다르게. 그룹 이름은 사람이 나중에 붙인다.</li>
   <li>교과서 예: 레이블 없는 개·고양이 사진 수백 장 → 닮은 것끼리 두 집단으로, 새 사진도 어느 집단인지 찾음</li>
-  <li><span class="src">PPT</span>분류 = <b>정해진 정답 중 하나 고르기</b>(답이 미리 정해져 있고 새 데이터를 알맞은 답에 넣음) · 군집화 = <b>스스로 그룹 만들기</b>(비슷한 것끼리 먼저 모으고 이름은 나중에 사람이). 노래 묶음 A·B·C → 나중에 '잔잔할 때', '공부할 때', '운동할 때'로 이름 붙임</li>
-  <li><b class="k">추천 시스템</b>은 군집 알고리즘의 대표 예. <b class="k">협업 필터링</b>: A가 라면·콜라·생수, B가 라면·콜라를 샀으면 B에게 생수 추천</li>
-  <li><span class="src">PPT</span>노래 추천은 둘 다 가능(차이는 정답을 기반으로 추천하느냐, 비슷한 사용자 데이터를 기반으로 추천하느냐): 친구들의 '좋아함' 정답으로 다수결 = 지도(k-NN), 듣는 습관이 비슷한 사람끼리 묶기 = 비지도</li>
+  <li><span class="src">PPT</span>분류 = <b>정해진 정답 중 하나 고르기</b>(답이 미리 정해져 있고 새 데이터를 알맞은 답에 넣음) · 군집화 = <b>스스로 그룹 만들기</b>(비슷한 것끼리 먼저 모으고 이름은 나중에 사람이). 노래 묶음 A·B·C → 나중에 A는 '잠잘 때', B는 '공부할 때', C는 '운동할 때'. 컴퓨터는 '곡 분류'를 모른 채 비슷함만 보고 묶는다(묶음 안 노래끼리는 비슷하게, 묶음끼리는 다르게)로 이름 붙임</li>
+  <li>기준을 직접 제시하지 않고 집단을 나눠야 하는 문제에 쓴다. <b class="k">추천 시스템</b>(쇼핑 앱이 결제·조회한 품목으로 추천)은 군집 알고리즘의 대표 예. <b class="k">협업 필터링</b>: A가 라면·콜라·생수, B가 라면·콜라를 샀으면 B에게 생수 추천</li>
+  <li><span class="src">PPT</span>노래 추천은 둘 다 가능(차이는 정답을 기반으로 추천하느냐, 비슷한 사용자 데이터를 기반으로 추천하느냐): 친구들의 '좋아함' 정답으로 다수결 = 지도(k-NN), 듣는 습관이 비슷한 사람끼리 묶기 = 비지도(같은 묶음 친구들이 많이 듣는 노래를 추천). 실제 음악·쇼핑·동영상 앱은 두 방법을 함께 섞어 씀</li>
  </ul>
 
  <h3>강화 학습 <small>p.89</small></h3>
  <p class="key">에이전트가 <b class="k">환경</b>과 상호작용하며 <b class="k">보상을 최대화</b>하는 행동을 배운다. 복잡한 환경에서 최적의 행동을 배우는 데 유용</p>
  <ul>
+  <li>그림 II-10: 게이머는 관찰·판단·행동, 게임은 상태·상/벌·변화를 돌려줌</li>
   <li><span class="src">PPT</span>에이전트 = 행동하는 주인공(게이머, 강아지, 로봇) · 환경 = 행동하는 세상 · 상태 = 지금 상황(바둑판 모양) · 보상 = 행동의 결과로 받는 점수. 에이전트(게이머) → <b>행동</b> → 환경(게임)이 <b>상태 변화</b>와 <b>보상(상·벌)</b>을 돌려줌</li>
   <li>바둑: 둘 때마다 상태가 바뀌고, 승패로 보상 → 행동을 개선해 전략을 익힘</li>
   <li>지도·비지도보다 <b>구현은 어렵지만</b>, 복잡하고 예측하기 어려운 환경에서도 잘 작동해 중요성이 커짐</li>
@@ -462,6 +463,16 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
   <li>미로 로봇: 탐험만 하면 방황, 이용만 하면 더 빠른 길을 못 찾음</li>
   <li><span class="src">PPT</span>자주 시키는 메뉴 = 이용, 처음 보는 신메뉴 = 탐험. 음악 앱이 늘 듣던 노래만 틀면 새 취향을 못 찾고, 새 노래만 틀면 싫은 곡이 많아짐 → 가끔 새 장르를 섞음</li>
  </ul>
+ <h4>PPT 11차시 활동: 지도? 비지도? 강화?</h4>
+ <div class="tw"><table class="t"><thead><tr><th>사례</th><th>유형</th><th>단서</th></tr></thead><tbody>
+  <tr><td>메일 앱: '스팸 신고'를 누른 메일로 학습해 새 메일이 스팸인지 가려냄</td><td><b>지도</b></td><td>신고 기록 = 정답(레이블), 스팸/정상 분류</td></tr>
+  <tr><td>사진 앱: 이름표 없이 비슷한 얼굴끼리 모아 인물 앨범</td><td><b>비지도</b></td><td>이름표 없이 비슷한 얼굴끼리 = 군집화, 이름은 나중에 내가</td></tr>
+  <tr><td>게임 AI: 레이싱을 수없이 달려 보며 빨리 들어오면 받는 점수로 운전법을 익힘</td><td><b>강화</b></td><td>정답 주행을 알려 주지 않음, 점수(보상)</td></tr>
+  <tr><td>번역 앱: 사람이 번역한 한국어-영어 문장으로 학습해 새 문장을 번역</td><td><b>지도</b></td><td>문장마다 정답 번역이 붙어 있음</td></tr>
+  <tr><td>쇼핑 앱: 구매 기록이 비슷한 손님끼리 '캠핑족', '홈카페족' 그룹</td><td><b>비지도</b></td><td>묶은 뒤 이름은 사람이 붙임 = 군집화</td></tr>
+  <tr><td>청소 로봇 AI: 부딪히면 감점, 먼지를 치우면 점수 → 청소 경로를 익힘</td><td><b>강화</b></td><td>행동마다 상과 벌</td></tr>
+ </tbody></table></div>
+ <p class="mut">단서 찾기: '정답 기록'이 보이면 지도, '비슷한 것끼리'면 비지도, '점수·보상'이면 강화.</p>
  <p class="key">헷갈리면 "이 AI는 <b>무엇을 보고</b> 배웠나?"부터. 정답이 있나? → 있으면 지도. 없으면 비슷한 것끼리 묶나(비지도), 보상을 보며 익히나(강화)?</p>
  <p class="mut">읽을거리(p.91): 딥마인드 <b>DQN</b>이 강화 학습으로 벽돌 깨기(Breakout)를 배워, 공을 벽돌 뒤로 보내는 전략까지 찾음. 「네이처」 게재.</p>
  <div class="blanks"><b class="h">30초 개념 정리</b><ol>
@@ -469,6 +480,10 @@ details.more summary{cursor:pointer;color:var(--c);font-weight:700;font-size:15p
   <li>스팸 메일을 구분하려면 <span class="bl">지도</span>학습으로 <span class="bl">분류</span> 모델을 만든다.</li>
   <li>레이블 없는 이미지를 비슷한 것끼리 묶는 작업은 분류가 아닌 <span class="bl">군집화</span>이다.</li>
   <li>강화 학습은 개체가 <span class="bl">환경</span>과 상호작용하며 <span class="bl">보상</span>을 최대화하는 행동을 배우는 것이다.</li>
+  <li>비지도학습을 할 때는 정답 데이터 없이 입력 데이터만 주면 된다. (<span class="bl">O</span>)</li>
+  <li>강화 학습은 입력 데이터와 그에 대응하는 정답이 함께 필요하다. (<span class="bl">X</span>)</li>
+  <li>분류와 군집화 알고리즘은 모두 지도학습이다. (<span class="bl">X</span>)</li>
+  <li>반복문으로 같은 작업을 반복하면 자연스럽게 학습되는 것이 강화 학습이다. (<span class="bl">X</span>)</li>
  </ol></div>
  <div class="qz" data-set="s4" data-t="II-03 확인 문제"></div>
 </div></section>
@@ -486,12 +501,12 @@ svg text{font-family:inherit;font-size:13px;fill:var(--ink);paint-order:stroke;s
 input[type=range]{width:100%;accent-color:var(--c);height:32px}
 </style>
 <section class="u2" id="s5"><div class="col">
- <div class="uh"><span class="un">II-04</span><span class="pg">교과서 p.92–99 · PPT 3·5·8·10·11차시</span><button class="dn" data-s="s5" type="button" aria-pressed="false">다 봤어요</button></div>
+ <div class="uh"><span class="un">II-04</span><span class="pg">교과서 p.92–99 · PPT 3·8·10·11차시</span><button class="dn" data-s="s5" type="button" aria-pressed="false">다 봤어요</button></div>
  <h2>기계학습 알고리즘</h2>
  <p class="intro">분류는 k-최근접 이웃, 예측은 선형 회귀분석, 군집화는 k-평균. 정답 데이터만 주는 게 아니라 구체적인 학습 방법(알고리즘)을 알려 줘야 한다(p.92).</p>
 
  <h3>k-최근접 이웃 (k-NN) <small>p.93 · PPT 10차시</small></h3>
- <p class="key">새 데이터와 <b class="k">가장 가까운 이웃 k개</b>를 보고, 그중 <b class="k">많은 쪽</b>의 종류로 정한다. 정답이 있는 데이터를 쓰므로 <b class="k">지도학습</b></p>
+ <p class="key"><span class="src">PPT 정의</span>정답이 있는 데이터 중 새 데이터와 <b class="k">가장 가까운 이웃 k개</b>를 찾아, 그중 <b class="k">많은 쪽</b>의 종류로 그룹을 정한다. 정답이 있는 데이터를 쓰므로 <b class="k">지도학습</b></p>
  <ol class="vs">
   <li>새 데이터를 중심으로 원을 그린다.</li>
   <li>원을 넓히며 들어오는 이웃을 본다.</li>
@@ -499,13 +514,15 @@ input[type=range]{width:100%;accent-color:var(--c);height:32px}
   <li>k개 중 가장 많은 그룹으로 정한다.</li>
  </ol>
  <ul>
-  <li>k = 살펴볼 <b class="k">이웃의 수</b> = <b class="k">하이퍼파라미터</b>(학습으로 정해지지 않고 <b>사용자가 직접</b> 정하는 값). 보통 홀수. k에 따라 성능이 크게 달라짐</li>
-  <li>실제로는 모든 데이터와의 거리를 구해 가까운 순으로 정렬. 데이터를 저장해 두고 비교하므로 <b>데이터가 많을수록 느림</b></li>
+  <li><span class="src">PPT</span><b>최근접</b> = 가장 가까운 = <b>속성이 가장 비슷한</b> · <b>이웃</b> = 주변에 있는 데이터(정답이 붙어 있음)</li>
+  <li>k = 살펴볼 <b class="k">이웃의 수</b> = <b class="k">하이퍼파라미터</b>(학습으로 정해지지 않고 <b>사용자가 직접</b> 정하는 값). 두 종류를 나눌 때는 동률이 나오지 않도록 보통 홀수. k에 따라 성능이 크게 달라짐</li>
+  <li>실제로는 모든 데이터와의 거리를 구해 가까운 순으로 정렬. <b>가중치 같은 숫자를 찾지 않고</b> 데이터를 저장해 두었다가 새 데이터가 오면 거리를 비교하므로 <b>데이터가 많을수록 느림</b></li>
   <li class="mut">다른 분류 알고리즘: 로지스틱 회귀, 의사결정트리, 나이브 베이즈, 서포트 벡터 머신(SVM)</li>
   <li>교과서: 데이터 주변의 정보를 활용해 예측하므로 <b>복잡한 분류 문제도 쉽게</b> 풀 수 있지만, k 설정에 따라 성능이 크게 달라진다</li>
   <li><span class="src">PPT</span>처음 보는 과일을 이미 아는 과일 중 가장 닮은 것으로 짐작하는 것과 같다("사과랑 비슷하네!")</li>
   <li><span class="src">PPT</span>같은 새 동물이라도 k = 1이면 고양이, k = 3이면 개처럼 <b>k에 따라 결과가 달라질 수 있다</b> → k를 적절히 정하는 것이 중요</li>
-  <li><span class="src">PPT</span>예: 게임 캐릭터의 소속 예측(k = 5) → 가장 친한 캐릭터 5명의 소속을 다수결 → '탈론' 소속일 가능성이 높음</li>
+  <li><span class="src">PPT</span>예: 오버워치 캐릭터 관계 분석(k = 5): 솜브라와 가장 가까운(유사도가 높은) 캐릭터 5명의 소속을 다수결 → '탈론' 소속일 가능성이 높음</li>
+  <li><span class="src">PPT</span>노래 추천(k = 3): 친구들이 힙합·발라드를 듣는 시간(속성)과 노래를 좋아했는지(정답)를 모음 → 그래프에서 나와 가장 가까운(듣는 습관이 비슷한) 친구 3명 → 좋아함 2명 > 별로 1명 → 추천! (k를 5로 늘리면 결과가 바뀔까?)</li>
  </ul>
  <div class="wg">
   <p class="lbl">교과서 예제 1: 새 동물 E(꼬리 12cm, 체중 10kg)는 개일까?</p>
@@ -517,68 +534,32 @@ input[type=range]{width:100%;accent-color:var(--c);height:32px}
   <p class="warn" style="margin:8px 0 0">교과서 예제 1 문제에는 "(단, k는 군집의 수)"라고 적혀 있지만, k-NN의 k는 <b>살펴볼 이웃의 수</b>다.</p>
  </div>
 
- <h3>선형 회귀분석 <small>p.95 · 수행 3·5차시</small></h3>
- <p class="key">속성과 레이블 사이의 <b class="k">직선 관계</b>를 찾아, 새 속성값의 레이블을 예측한다. 레이블이 있으니 <b class="k">지도학습</b></p>
+<h3>선형 회귀분석 <small>p.95</small></h3>
+ <p class="key"><b class="k">회귀분석</b>으로 속성과 레이블 사이에 보이는 <b class="k">직선 관계</b>를 밝혀, 새 속성값에 대응하는 레이블을 예측한다. 레이블이 포함된 데이터로 배우니 <b class="k">지도학습</b></p>
+ <ul>
+  <li>교과서 예: 공부 시간(속성)과 성적(레이블) 사이의 직선을 찾으면, 새 공부 시간으로 성적을 예측</li>
+ </ul>
  <div class="tw"><table class="t"><tbody>
   <tr><td>y</td><td>알고 싶은 값 (수면 시간)</td></tr>
   <tr><td>x</td><td>기준이 되는 값 (스마트폰 사용 시간)</td></tr>
   <tr><td>a 기울기</td><td><b class="k">x가 1 늘 때 y가 변하는 양</b></td></tr>
   <tr><td>b 절편</td><td><b class="k">x가 0일 때 y의 값</b></td></tr>
  </tbody></table></div>
- <p class="mut"><span class="src">PPT 3차시</span>산점도에서 점들이 왼쪽 위 → 오른쪽 아래로: 스마트폰을 오래 쓸수록 수면이 짧은 경향. 상관계수 −0.88(1에 가까우면 비례, −1에 가까우면 반비례) → 뚜렷한 반비례. 이 경향을 식 하나로 나타낸 것이 선형회귀.</p>
- <p>수행 결과 <b>sleep = −0.46 × phone + 9.22</b></p>
- <ul>
-  <li>기울기 −0.46: 스마트폰을 1시간 더 쓰면 수면이 약 0.46시간(28분) <b>줄어드는 경향</b></li>
-  <li>절편 9.22: 스마트폰을 안 쓰면 수면 약 9.2시간</li>
-  <li>결정계수 0.77, 예측: x = 2 → 약 8.29시간, x = 6 → 약 6.44시간, x = 15 → 약 2.29시간, x = 20 → 약 −0.02시간</li>
-  <li>그래프: 주황 직선 = 회귀 직선, 빨간 별 = 예측값. 결과 그림은 files.download('result.png')로 내려받아 제출</li>
- </ul>
- <div class="wg">
-  <p class="lbl">예측해 보기: 스마트폰 사용 시간을 움직여 보세요</p>
-  <div class="fig" id="lrFig"></div>
-  <input type="range" id="lrX" min="0" max="20" step="0.5" value="6" aria-label="스마트폰 사용 시간">
-  <div class="row"><div><p class="lbl" id="lrXl">x = 6시간</p><div class="big" id="lrY"></div></div></div>
-  <p class="mut" id="lrCalc" style="margin:0"></p>
-  <p class="msg" id="lrMsg"></p>
- </div>
- <h4>결정계수 R²</h4>
- <ul>
-  <li>직선이 데이터를 얼마나 잘 설명하는지. <b class="k">0~1</b>, 1에 가까울수록 잘 설명</li>
-  <li><b class="k">상관계수의 제곱</b>: (−0.88)² ≈ 0.77</li>
-  <li>수업 기준: <b>0.7 이상</b> 잘 · <b>0.3~0.7</b> 어느 정도 · <b>0.3 미만</b> 잘 못</li>
-  <li class="mut">연습 가설: 패딩·붕어빵 0.88, 물가·음식숙박 0.65, 스크린·관객 0.64, 생산자·소비자 0.64, 기온·습도 0.18</li>
- </ul>
- <p class="warn"><b class="k">경향이지 원인이 아니다</b>. "~때문에"가 아니라 "~일수록 ~한 경향". 데이터 <b class="k">범위 밖</b> 예측은 믿기 어렵다(x = 20이면 수면이 음수). 27명으로 모든 학생을 설명할 수 없다. <b>AI의 예측은 데이터로 만든 그럴듯한 추측이지, 정답이 아니다.</b></p>
- <details class="more"><summary>가설과 결과 보고서 문장 (4~6차시)</summary>
-  <p class="mut">결과 보고서(6차시 양식): ① 가설 문장과 X·Y의 이름·뜻·단위 ② 가설을 세운 이유(관심 계기, "~하면 ~하기 때문에 ~할 것 같다") ③ 데이터 찾기와 점검(사이트·표 이름·URL·기간 / 수치인가, 15개 이상인가, 같은 기준으로 짝지어지는가 / 편집 계획: 설명 행 삭제, 행렬 전환, 두 파일 합치기, 열 이름 바꾸기) ④ 데이터 준비 과정(진단·정리, 없으면 "없음", 표 크기 변화) ⑤ result.png와 직선의 식 Y = 기울기 × X + 절편, 결정계수, 예측, 해석 ⑥ 한계점(데이터 개수·기간, Y에 영향을 주는 다른 요인, 경향이지 원인은 아님)과 더 알아보고 싶은 것(다른 기간·지역·X)</p>
-  <p class="mut">평가 계획(3차시 안내): 수행평가 2차 '파이썬 프로그래밍을 활용한 데이터 선형회귀 분석' 30%(11월, 30점). 평가 요소 3가지: 주제 및 데이터 선정 · 데이터 전처리 및 시각화 · 선형회귀 결과 분석(각 10점 만점)</p>
-  <ul>
-   <li>가설: "X가 클수록 Y가 (클/작을) 것이다". X 가로축, Y 세로축</li>
-   <li>좋은 가설: X·Y 모두 <b>숫자</b>, 데이터 <b>15개 이상</b>, "때문에" 말고 "<b>일수록</b>", 공공데이터가 있음, X와 Y가 같은 기준(연도 등)으로 짝지어짐</li>
-   <li>해석: X가 1 늘 때 Y는 약 ___ (늘어나는/줄어드는) 경향 · 결정계수 ___로 (잘/어느 정도/잘 못) 설명 · 가설과 (같은/다른) 경향이 (뚜렷/약하게)</li>
-   <li>박스오피스: 기울기 2060.38, 절편 −994369.94, R² 0.64, 예측(x = 1000) 약 106만 명 → 스크린 1개당 관객 약 2060명 증가 경향. 스크린 200개를 넣으면 약 −58만 명 → 관객 수는 음수가 될 수 없음(범위 밖). 스크린이 많아서 관객이 많은지, 관객이 많이 올 영화에 스크린을 많이 준 건지는 선형회귀로 알 수 없음</li>
-  </ul>
- </details>
- <details class="more"><summary>그래프 코드 (3차시)</summary>
-<pre><code>plt.scatter(df['phone'], df['sleep'], color='green', s=100, marker='o')
-plt.xlabel('스마트폰 사용 시간')   # ylabel은 세로축
-plt.title('스마트폰과 수면')
-plt.grid(True)                    # 눈금선, show 앞
-plt.show()</code></pre>
-  <p class="mut">한글 글꼴은 koreanize-matplotlib(안 하면 □로 깨짐). color·marker는 따옴표, s(점 크기)는 숫자. marker: 'o' 동그라미 's' 네모 '^' 세모 '*' 별 'x' 엑스. show()를 빠뜨리면 그래프 대신 글자가 나옴.</p>
- </details>
-
+ <p><span class="src">PPT 3차시</span>수행 결과 <b>sleep = −0.46 × phone + 9.22</b> (스마트폰 1시간당 수면 약 28분 감소 경향), 결정계수 0.77.</p>
+ <p class="mut">산점도 그리기, 설정칸, 예측 표, 결정계수 기준, 해석 문장, 박스오피스 결과는 <a href="#sr"><b>선형회귀 수행 1~6차시</b></a>에 차시 순서대로 모아 두었어요.</p>
+ <p class="warn"><b class="k">경향이지 원인이 아니다</b>. "~때문에"가 아니라 "~일수록 ~한 경향". 데이터 <b class="k">범위 밖</b> 예측은 믿기 어렵다.</p>
  <h3>가장 좋은 직선: MSE와 최소제곱법 <small>p.95 · PPT 8차시</small></h3>
  <p class="key">가장 좋은 직선 = <b class="k">평균제곱오차(MSE)</b>가 가장 작은 직선. MSE를 최소화하는 방법이 <b class="k">최소제곱법</b></p>
  <ol class="vs">
   <li><b class="k">오차</b> = 실제 점과 직선의 <b class="k">세로(y) 거리</b>. 몇 시간 틀렸는지 알고 싶고, 수직 거리는 계산이 복잡해서.</li>
   <li>오차를 <b>제곱</b>한다. 음수·양수가 섞여 있어서 모두 양수로 만들려고.</li>
-  <li>제곱한 오차의 <b>평균</b> = MSE.</li>
+  <li>제곱한 오차의 <b>평균</b> = MSE. <span class="mut">(점1의 오차)² + (점2의 오차)² + … 의 평균. 컴퓨터는 이 점수가 가장 작은 직선(기울기 −0.46, 절편 9.22)을 어떻게 찾았을까?</span></li>
  </ol>
  <p class="mut">절편도 실제로는 임의의 값으로 시작하지만, 계산을 쉽게 하려고 여기서는 9.22로 고정하고 기울기만 바꿔 본다.</p>
  <div class="tw"><table class="t"><thead><tr><th>기울기 (절편 9.22 고정)</th><th>오차 점수(MSE)</th></tr></thead><tbody>
   <tr><td>−0.2</td><td>1.99</td></tr><tr><td>−0.46</td><td><b>0.27 (가장 작음)</b></td></tr><tr><td>−0.8</td><td>3.14</td></tr>
  </tbody></table></div>
+ <p class="mut">임의의 직선마다 MSE를 구하면 가운데 직선(기울기 −0.46)의 오차 점수가 가장 작다 = 데이터를 가장 잘 대표함.</p>
  <ul>
   <li>왜 2차함수? 점 하나의 오차 = 실제값 − (기울기 × 입력 + 절편)은 1차식 → 제곱하면 기울기²이 생겨 2차식 → 모두 더해 평균해도 2차식(y = ax² + bx + c, a > 0이면 아래로 볼록)</li>
   <li>가로 = 기울기, 세로 = 오차 점수로 그리면 <b>아래로 볼록한 2차함수</b>. <b>꼭짓점</b>이 MSE가 가장 작은 곳</li>
@@ -599,7 +580,14 @@ plt.show()</code></pre>
   <li>경사 <b>양수</b> → 꼭짓점보다 오른쪽 → 기울기 <b class="k">감소</b> · 경사 <b>음수</b> → 왼쪽 → 기울기 <b class="k">증가</b>. 바닥(꼭짓점)에서는 경사 0. 경사 = 기울기를 아주 조금 바꿨을 때 오차 점수가 변하는 정도(그래프의 주황 접선이 기울어진 정도)</li>
   <li>경사 구하기: 기울기 −0.005 → 5.5234, +0.005 → 5.7553. 0.01 움직이니 0.2319 변함 → 경사 ≈ 0.2319 ÷ 0.01 = 23.2</li>
   <li>교과서: 경사하강법 = 그래프의 <b>저점</b>을 찾기 위해 조금씩 이동하기를 반복하는 방법. 그림 II-14: 기존 a에서 경사 반대쪽으로 새로운 a</li>
-  <li>샤워기 비유: 뜨거우면 찬물 쪽으로, 많이 다르면 많이, 너무 돌리면 오히려 반대로 넘어감</li>
+  <li>샤워기 온도 맞추기로 이해하기
+   <ul>
+    <li>물이 뜨거우면 찬물 쪽으로 = 경사 양수 → 꼭짓점보다 오른쪽 → 기울기 감소(왼쪽으로)</li>
+    <li>물이 차가우면 뜨거운 물 쪽으로 = 경사 음수 → 꼭짓점보다 왼쪽 → 기울기 증가(오른쪽으로)</li>
+    <li>많이 다르면 많이, 조금 다르면 조금 = 경사가 크면 많이, 작으면 조금 조절</li>
+    <li>너무 많이 돌리면 뜨거움과 차가움을 오감 = 학습률이 너무 크면 바닥을 지나쳐 반대로 넘어감</li>
+    <li>딱 좋은 온도가 되면 멈춤 = 바닥(경사 0)에 도착하면 멈춤</li>
+   </ul></li>
   <li>갱신식 읽기: 현재 기울기 = 지금 샤워기 위치 · 경사 = 어느 쪽으로 돌릴지 · 학습률 = 얼마나 돌릴지(예: 0.01) · 빼기(−) = 틀어진 쪽의 <b>반대로</b> 돌리기 위해. 한 번에 돌리는 양 = 학습률 × 경사(많이 틀어지면 많이, 약간이면 살짝). <b>빼기 하나로 두 방향이 모두 처리됨</b>: 음수를 빼면 더하는 것과 같다</li>
  </ul>
  <div class="wg">
@@ -619,6 +607,7 @@ plt.show()</code></pre>
   <tr><td>3</td><td>−0.348 − 0.01 × 5.8</td><td><span class="bl">−0.406</span></td><td>0.058</td></tr>
  </tbody></table></div>
  <p class="mut">바뀌는 크기가 절반씩 줄어든다(바닥에 가까울수록 경사가 작아서). 경사가 음수일 때: −0.8 − 0.01 × (−16.9) = −0.631 (증가). 계속하면 −0.46에 도착.</p>
+ <p class="mut"><span class="src">PPT 8차시 실습</span>리로스쿨에서 경사하강법_실습.ipynb → 코랩 [노트북 업로드] → 0번 셀부터. 데이터가 셀 안에 들어 있어 CSV 파일을 올리지 않아도 됨. 학습률과 반복 횟수를 바꿔 보며 관찰.</p>
  <h4>학습률과 반복 횟수</h4>
  <ul>
   <li><b class="k">학습률</b>: <b>0과 1 사이</b>, 한 번에 움직이는 정도(교과서: 경사하강법에서 이동 정도를 갱신하는 속도를 조절). 컴퓨터가 아니라 <b>사람이 정함</b></li>
@@ -627,7 +616,7 @@ plt.show()</code></pre>
  </ul>
 
  <h3>k-평균 <small>p.97–98 · PPT 11차시</small></h3>
- <p class="key">데이터를 <b class="k">k개의 군집</b>으로 묶는다. 레이블을 쓰지 않으므로 <b class="k">비지도학습</b>. 각 군집의 <b class="k">중심</b> = 속한 데이터의 <b class="k">산술 평균</b></p>
+ <p class="key">데이터를 <b class="k">k개의 군집</b>으로 묶는다. 레이블을 쓰지 않으므로 <b class="k">비지도학습</b>. 각 군집의 <b class="k">중심</b> = 속한 데이터의 <b class="k">산술 평균</b><br><span class="src">PPT 정의</span>데이터를 미리 정한 k개의 <b>중심</b>(각 묶음을 대표하는 점)을 기준으로 나누는 알고리즘. 각 데이터는 가장 가까운 중심의 묶음에 넣고, 중심을 묶음의 평균(한가운데)으로 옮김</p>
  <ol class="vs">
   <li><b>초기 중심 설정</b>: 중심 k개를 무작위로 고르거나 임의로 정함</li>
   <li><b>할당</b>: 각 데이터를 가장 가까운 중심에 넣음</li>
@@ -647,7 +636,10 @@ plt.show()</code></pre>
   <tr><td>정답</td><td>꼭 필요</td><td>필요 없음</td></tr>
   <tr><td>k의 뜻</td><td><b>살펴볼 이웃의 수</b></td><td><b>만들 군집의 수</b></td></tr>
   <tr><td>거리</td><td>새 데이터 ↔ 저장된 데이터</td><td>각 데이터 ↔ 중심</td></tr>
+  <tr><td>하는 일</td><td>새 데이터의 종류를 정함(분류)</td><td>비슷한 것끼리 묶음(군집화)</td></tr>
+  <tr><td>일상 예</td><td>새 노래, 내 취향일까?</td><td>플레이리스트 나누기</td></tr>
  </tbody></table></div>
+ <p class="mut"><span class="src">PPT 11차시</span>공통점: 둘 다 '가까울수록 비슷하다'는 생각으로 거리를 재고, k는 사람이 정함(하이퍼파라미터). 구별법: <b>정답이 있으면 k-최근접 이웃, 정답이 없으면 k-평균</b>.</p>
  <h4>문제에 맞는 알고리즘 <small class="mut">p.98</small></h4>
  <ul>
   <li>하루 보행량과 의료비의 선형 관계 → 선형 회귀분석</li>
@@ -656,14 +648,6 @@ plt.show()</code></pre>
  </ul>
  <div class="blanks"><b class="h">30초 개념 정리</b><ol><li>k-평균 알고리즘은 비지도학습에 해당한다. (<span class="bl">O</span>)</li><li>k-평균 알고리즘은 분류 알고리즘 중 하나이다. (<span class="bl">X, 군집화</span>)</li></ol></div>
  <div class="qz" data-set="s5" data-t="II-04 확인 문제"></div>
- <details class="more"><summary>참고: 7차시 '수행평가 돌아보기와 후속탐구' (기말 이후라 범위 밖 예상)</summary>
-  <ul>
-   <li>생성형 AI 사용 기준: 자기평가서·결과보고서 PPT 작성엔 사용 금지, 후속탐구 방향 상의엔 사용 가능</li>
-   <li>다중회귀 미리보기: y = a1 × x1 + a2 × x2 + b (입력 변수가 2개 이상, 변수마다 기울기). 변수를 늘리면 결정계수는 대부분 오르므로 결정계수만 보고 좋은 모델이라 판단하지 않음</li>
-   <li>AI에게 좋은 질문: 가설, 데이터(무엇을, 어느 기간), 결과 수치(글로 적기), 원하는 것</li>
-   <li>AI의 답을 믿기 전에: 그럴듯한 추측일 뿐 / 요인은 데이터로 확인 / 출처는 직접 확인 / 결정은 내가</li>
-  </ul>
- </details>
  <p class="out">범위 밖: p.94 로지스틱 회귀, p.96, 7차시 다중회귀·후속탐구</p>
 </div></section>
 
@@ -682,6 +666,582 @@ plt.show()</code></pre>
 .pc span{color:var(--mut);font-size:14px}
 .pc b{font-variant-numeric:tabular-nums}
 </style>
+<!-- 수행 1~7차시 -->
+<section class="u2" id="sr"><div class="col">
+ <div class="uh"><span class="un">PPT 수행</span><span class="pg">선형회귀 수행평가 1~6차시 (+7차시 참고) · 교과서 II-02·II-04와 연결</span><button class="dn" data-s="sr" type="button" aria-pressed="false">다 봤어요</button></div>
+ <h2>선형회귀 수행평가 1~6차시</h2>
+ <p class="intro">수업 PPT를 차시 순서대로 모았어요. 교과서 개념은 <a href="#s3">II-02 데이터 가공</a>, <a href="#s5">II-04 선형 회귀분석</a>에 있고, 여기는 수업에서 직접 한 과정과 코드예요.</p>
+
+ <h3>한눈에 보기</h3>
+ <p class="key">가설 세우기 → 공공데이터 찾고 편집 → <b class="k">데이터 확인 → 데이터 정리 → 산점도 → 선형회귀</b> → 해석·제출</p>
+ <div class="tw"><table class="t"><thead><tr><th>차시</th><th>한 일</th><th>데이터</th></tr></thead><tbody>
+  <tr><td>1차시</td><td>코랩 사용법, CSV 불러오기, 데이터 <b>점검</b></td><td rowspan="3">선생님이 만든 설문 survey.csv (30명)</td></tr>
+  <tr><td>2차시</td><td>정리 함수 4가지로 <b>정리</b>, clean.csv 저장·제출</td></tr>
+  <tr><td>3차시</td><td><b>산점도</b> 꾸미기, <b>선형회귀</b> 실행·해석, result.png 제출</td></tr>
+  <tr><td>4차시</td><td>공공데이터 내려받기, <b>엑셀 편집</b>, 후보 가설 고르기</td><td rowspan="3">선생님 후보 가설 5개 (연습, 평가 안 함)</td></tr>
+  <tr><td>5차시</td><td>내 데이터(mydata.csv)로 1~3차시 순서 그대로</td></tr>
+  <tr><td>6차시</td><td>4~5차시 보완, 나만의 가설 세우고 자료 조사 (보고서 1~3 작성)</td></tr>
+  <tr><td>7~9차시</td><td>수행평가: 나만의 가설로 편집 → 전처리·선형회귀 → 결과 보고서</td><td>내가 직접 찾은 공공데이터 (평가함)</td></tr>
+ </tbody></table></div>
+ <ul class="mut">
+  <li>4차시 PPT 세부 일정: 4차시 공공데이터 편집·준비 → 5차시 전처리·선형회귀 분석 → 6차시 보완·나만의 가설 → 7차시 공공데이터 편집·준비 → 8차시 전처리·선형회귀 분석 → 9차시 결과 보고서</li>
+  <li>'나만의 가설' 내용을 평가해 생기부에 쓸 예정 → 어떤 가설을 세울지, 데이터가 있는지 미리 찾아 두기</li>
+ </ul>
+ <details class="more"><summary>평가 계획과 채점 기준 (3차시 PPT)</summary>
+  <ul>
+   <li>지필: 중간고사 25%(9월 5주), 기말고사 25%(12월 2주) · 수행: 1차 '파이썬 프로그래밍 실습' 20%(9월), <b>2차 '파이썬 프로그래밍을 활용한 데이터 선형회귀 분석' 30%(11월, 30점)</b>. 수행은 서·논술형. 계획은 학사 운영에 따라 바뀔 수 있음</li>
+   <li>진행: 수행평가 연습 2차시(선생님 공공데이터 예시 선택 → clean.csv 만들기 → 산점도·선형회귀 → 제출: ipynb, clean.csv, 결과 png) + 수행평가 3차시(스스로 가설·공공데이터, 연습과 중복 X → 같은 과정 → 제출: ipynb, clean.csv, 결과 png, <b>결과 분석 발표 자료(ppt)</b>)</li>
+  </ul>
+  <div class="tw"><table class="t plain"><thead><tr><th>평가 요소 (각 10점)</th><th>10점</th><th>9.5점</th></tr></thead><tbody>
+   <tr><td><b>주제 및 데이터 선정</b></td><td>선형회귀 분석에 적절한 주제·문제 상황, 관련 공공데이터를 올바르게 찾아 사용</td><td>적절하지 않은 주제, 또는 주제와 연관성이 불명확한 데이터</td></tr>
+   <tr><td><b>데이터 전처리 및 시각화</b></td><td>전처리를 적절히 하고 시각화 모듈로 적절한 그래프 표현</td><td>결측치·이상치가 남아 있거나 그래프에 데이터 특성이 드러나지 않음 (전처리·시각화 둘 다 못하면 9점)</td></tr>
+   <tr><td><b>선형회귀 결과 분석</b></td><td>선형회귀를 적절히 하고 모델 분석 결과를 올바르게 시각화</td><td>수행 중 오류, 또는 결과를 적절히 시각화하지 못함</td></tr>
+  </tbody></table></div>
+  <p class="mut">세 요소 모두 기본점수 7점(참여했으나 어떤 요소도 못 채움), 본인 의사로 불참·미인정 장기 결석 6점(기본점수의 차하점 −1점).</p>
+ </details>
+
+ <!-- 1차시 -->
+ <h3>1차시 · 코랩으로 데이터 불러와 점검하기</h3>
+ <p class="key">목표 ① 코랩 사용법(노트북 열기, 셀 실행, 셀 추가) ② CSV 파일을 코랩에 올려 <b>df</b>에 저장 ③ 크기·빈칸·중복·이상한 값 <b>점검</b>. 고치는 건 다음 시간</p>
+ <div class="tw"><table class="t"><thead><tr><th></th><th>중간고사 이전</th><th>1차시</th></tr></thead><tbody>
+  <tr><td>표 만들기</td><td>딕셔너리로 코드에 직접 입력<br><code>pd.DataFrame({'name': ['가온', '서준'], 'phone': [2.0, 5.0]})</code></td><td><b>파일</b>로 만들어진 데이터를 불러옴<br><code>pd.read_csv('survey.csv')</code></td></tr>
+  <tr><td>크기</td><td>몇 명 정도의 작은 표</td><td>30명의 스마트폰·수면 시간 (실제 데이터 분석과 같은 방식)</td></tr>
+ </tbody></table></div>
+ <h4>코랩(Colab)</h4>
+ <ul>
+  <li><b class="k">Google Colaboratory</b>의 줄임말. 설치 없이 <b>인터넷 브라우저에서 파이썬</b> 코드를 실행하는 도구</li>
+  <li>pandas, matplotlib 같은 모듈이 <b>이미 설치</b>되어 있어 가져다 쓰기만 하면 됨</li>
+  <li>작성한 파일 = <b class="k">노트북</b>, 확장자 <b class="k">.ipynb</b>, 내 <b>구글 드라이브에 자동 저장</b></li>
+  <li>노트북 구성: <b>텍스트 셀</b>(설명) · <b>코드 셀</b>(코드 입력·실행) · <b>실행 결과</b>(코드 셀 바로 아래 출력)</li>
+  <li>준비: colab.research.google.com(또는 '구글 코랩' 검색) → 오른쪽 위 [로그인] → 쎈스쿨(학교) 계정으로 로그인(개인 계정은 갑자기 2차 인증이 필요할 수 있어 비추천) → 리로스쿨에서 <code>데이터전처리_실습.ipynb</code>와 <code>survey.csv</code>(30명) 내려받기 → 코랩 [파일] → [노트북 업로드]. 학교 PC는 재부팅하면 파일이 지워짐</li>
+ </ul>
+ <div class="tw"><table class="t"><thead><tr><th>화면</th><th>하는 일</th></tr></thead><tbody>
+  <tr><td>① 메뉴</td><td>저장, 다운로드</td></tr>
+  <tr><td>② 파일 패널</td><td>업로드한 파일 확인</td></tr>
+  <tr><td>③ 코드 셀</td><td>코드를 입력하는 칸</td></tr>
+  <tr><td>④ 실행 버튼</td><td>셀 하나 실행</td></tr>
+  <tr><td>⑤ 실행 결과</td><td>셀 바로 아래 출력</td></tr>
+  <tr><td>⑥ 연결 상태</td><td>코랩 연결 여부, RAM/디스크</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>셀 실행: 셀 왼쪽 ▶ 버튼 또는 <b>Shift + Enter</b>. 처음 경고 창이 뜨면 [무시하고 계속하기]. 처음엔 런타임이 자동 연결돼 몇 초 걸림. 끝나면 실행 순서 번호 [1], [2] … 표시 (예: <code>print('안녕, 코랩!')</code>)</li>
+  <li>[+ 코드] 버튼으로 셀 추가. 셀은 <b>위에서부터 순서대로</b> 실행해야 함</li>
+  <li>예: 셀1 <code>import pandas as pd</code>를 실행하지 않고 셀2 <code>df = pd.read_csv('survey.csv')</code>를 실행 → <code>NameError: name 'pd' is not defined</code> (pd가 무엇인지 모름)</li>
+  <li>막혔을 때: 오류 해결 카드 → 멘토 → [런타임] → [런타임 연결 해제 및 삭제](초기화) → 선생님</li>
+ </ul>
+ <h4>CSV 파일</h4>
+ <ul>
+  <li><b class="k">Comma-Separated Values</b>: <b>쉼표로 값을 구분</b>한 표 데이터. 엑셀로 열면 표, 메모장으로 열면 쉼표로 구분된 글자</li>
+  <li>survey.csv는 한글이 깨지지 않는 <b class="k">UTF-8</b> 형식. 수행평가 때 UTF-8이 아닌 형식으로 저장하면 오류 → 엑셀 저장 메뉴에서 반드시 확인</li>
+ </ul>
+<pre><code>name,phone,sleep,memo
+가온,5.5,7.0,설문완료
+서준,7.5,5.0,설문완료
+하윤,180,6.0,설문완료</code></pre>
+ <h4>실습 순서</h4>
+ <ol class="vs">
+  <li><b>모듈 불러오기</b> <code>import pandas as pd</code>(pandas를 pd라는 별명으로, <code>import … as</code>) · <code>from google.colab import files</code>(google.colab에서 files만, <code>from … import</code>). files = 내 컴퓨터 파일을 코랩에 올리고 내려받는 기능. 이 셀은 노트북에 미리 입력되어 있어 실행만 하면 됨</li>
+  <li><b>CSV 업로드</b> <code>files.upload()</code> → [파일 선택] → survey.csv → "Saving survey.csv to survey.csv"면 완료. 버튼이 안 되면 파일 패널의 업로드 버튼. 업로드가 끝나기 전엔 다음 셀이 실행되지 않음</li>
+  <li><b>불러와 df에 저장</b> <code>df = pd.read_csv('survey.csv')</code>: CSV를 읽어 표로 만든 뒤 df에 저장. 파일 이름은 파일 패널에 보이는 이름과 똑같이</li>
+  <li><b>출력</b> <code>print(df)</code> 표 전체(30행) · <code>print(df.head())</code> 앞의 5행만(모양을 빠르게 확인). <b class="k">NaN</b> = 값이 비어 있다는 뜻</li>
+  <li><b>점검</b> 점검 함수 3가지(아래 표)를 직접 입력</li>
+  <li><b>진단 결과표</b> 채우기</li>
+ </ol>
+ <div class="tw"><table class="t"><thead><tr><th>잘못 쓴 파일 이름</th><th>무엇이 문제?</th></tr></thead><tbody>
+  <tr><td><code>'survey'</code></td><td>확장자 .csv가 빠짐</td></tr>
+  <tr><td><code>'Survey.csv'</code></td><td>대문자와 소문자가 다름</td></tr>
+  <tr><td><code>'survey (1).csv'</code></td><td>같은 파일을 두 번 올려 이름이 바뀜 → 파일 패널에서 이름 확인</td></tr>
+ </tbody></table></div>
+ <p class="mut">세 경우 모두 <b>FileNotFoundError</b>.</p>
+ <div class="tw"><table class="t"><thead><tr><th>점검 함수</th><th>알려 주는 것</th><th>survey.csv 결과</th></tr></thead><tbody>
+  <tr><td><code>df.shape</code></td><td><b>크기</b>: 몇 행 몇 열</td><td>(30, 4) → 30행 4열</td></tr>
+  <tr><td><code>df.isnull().sum()</code></td><td><b>빈칸</b>: 열마다 비어 있는 칸 수</td><td>phone 1, sleep 1 → 빈칸 2개</td></tr>
+  <tr><td><code>df.duplicated().any()</code></td><td><b>중복</b>: 완전히 같은 행이 하나라도 있나</td><td>True → 같은 행이 있음</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>쓰는 순서: 변수 이름 → 점(.) → 함수. 예) <code>df.shape</code>. <b>.shape만 괄호 ( )를 붙이지 않음</b></li>
+  <li>각각 <code>print( )</code>로 감싸 실행. isnull 결과 마지막 줄 <code>dtype: int64</code>는 값의 종류 표시라 신경 쓰지 않아도 됨</li>
+ </ul>
+ <p class="warn">점검 함수 3가지는 크기·빈칸·중복만 알려 준다. <b>이상치</b>(정상 범위를 벗어난 값)는 <code>print(df)</code>로 표를 보며 <b>직접</b> 찾는다. 하윤의 phone 180: 하루 스마트폰 사용 시간은 24보다 클 수 없음 → 3시간을 분(180분)으로 입력한 값.</p>
+ <div class="tw"><table class="t"><thead><tr><th>문제</th><th>찾는 방법</th><th>위치</th><th>개수</th></tr></thead><tbody>
+  <tr><td>결측치(빈칸)</td><td><code>.isnull().sum()</code></td><td>phone 열, sleep 열</td><td>2개</td></tr>
+  <tr><td>중복값</td><td><code>.duplicated().any()</code> → True</td><td>같은 행 있음</td><td>1개</td></tr>
+  <tr><td>이상치</td><td><code>print(df)</code></td><td>하윤의 phone 180</td><td>1개</td></tr>
+  <tr><td>필요 없는 열</td><td>표 살펴보기</td><td>memo (모두 '설문완료')</td><td>1개</td></tr>
+ </tbody></table></div>
+ <p class="mut">정리: 리로스쿨에서 내려받기 → 노트북 업로드 → CSV 업로드 <code>files.upload()</code> → 불러오기 <code>pd.read_csv()</code> → 점검 <code>.shape</code> 등. 코랩 셀은 위에서부터, 파일 이름은 파일 패널 그대로, 결측치·중복값은 점검 함수로, 이상치는 print(df)로. 다음 시간 정리 함수: 이상치 <code>.replace()</code> · 결측치 <code>.dropna()</code> · 중복값 <code>.drop_duplicates()</code> · 필요 없는 열 <code>.drop()</code></p>
+ <details class="more"><summary>1차시 오류 해결 카드</summary>
+  <div class="tw"><table class="t plain"><thead><tr><th>화면에 보이는 것</th><th>원인 → 해결</th></tr></thead><tbody>
+   <tr><td>NameError: name 'pd' is not defined</td><td>위쪽 셀을 실행하지 않음 → [런타임] → [모두 실행]</td></tr>
+   <tr><td>NameError: name 'df' is not defined</td><td>read_csv 셀을 실행하지 않음 → 3번 셀부터 다시</td></tr>
+   <tr><td>FileNotFoundError</td><td>파일을 안 올렸거나 이름이 다름 → 파일 패널에서 이름 확인, 다시 업로드</td></tr>
+   <tr><td>[모두 실행] 중 업로드 셀에서 멈춤</td><td>업로드 셀이 파일을 기다리는 중 → [파일 선택] → survey.csv</td></tr>
+   <tr><td>[파일 선택] 버튼이 안 보임</td><td>브라우저 설정 문제 → 파일 패널의 업로드 버튼</td></tr>
+   <tr><td>TypeError: 'tuple' … not callable</td><td>shape 뒤에 괄호를 붙임 → df.shape ( ) 없이</td></tr>
+   <tr><td>AttributeError: … no attribute 'isnul'</td><td>함수 이름 오타 → isnull, duplicated 철자</td></tr>
+   <tr><td>SyntaxError</td><td>괄호·따옴표 짝이 안 맞음</td></tr>
+   <tr><td>올렸던 파일이 사라짐</td><td>런타임 연결이 끊김 → 다시 업로드 → [모두 실행]</td></tr>
+  </tbody></table></div>
+ </details>
+
+ <!-- 2차시 -->
+ <h3>2차시 · 데이터 정리하고 파일로 저장하기</h3>
+ <p class="key">정리 함수 4가지로 이상치·결측치·중복값·필요 없는 열을 처리 → 함수 하나마다 <b>점검 함수로 확인</b> → <b>clean.csv</b>로 저장해 노트북과 함께 제출 (clean.csv는 3차시에 다시 사용)</p>
+ <ul>
+  <li>1차시와 같은 노트북(.ipynb)을 리로스쿨에서 다시 내려받아 1차시 부분부터 차례대로 실행(1차시 코드는 복습으로 다시 입력). 결과가 (30, 4) / phone 1, sleep 1 / True로 나와야 함</li>
+  <li>왜 매번 다시? 창을 닫거나 오래 쓰지 않으면 <b>런타임 연결이 끊기고 올린 파일이 사라짐</b>. .ipynb는 구글 드라이브에 남지만 .csv는 남지 않음 → 다시 업로드</li>
+ </ul>
+ <div class="tw"><table class="t"><thead><tr><th>문제</th><th>위치</th><th>함수</th><th>하는 일</th></tr></thead><tbody>
+  <tr><td>이상치</td><td>하윤의 phone 180</td><td><code>.replace()</code></td><td>바꾸기: 특정 값을 다른 값으로</td></tr>
+  <tr><td>결측치</td><td>도현의 sleep, 민준의 phone</td><td><code>.dropna()</code></td><td>빈칸 제거: 빈칸이 있는 <b>행 전체</b>를 지움</td></tr>
+  <tr><td>중복값</td><td>서준 (1행 = 12행)</td><td><code>.drop_duplicates()</code></td><td>중복 제거: 같은 행은 하나만 남김</td></tr>
+  <tr><td>필요 없는 열</td><td>memo (모두 '설문완료')</td><td><code>.drop()</code></td><td>행·열 제거: 지정한 행이나 열을 지움</td></tr>
+ </tbody></table></div>
+ <p class="warn">핵심 규칙: <b class="k">df = 로 다시 저장</b>. <code>df.replace(180, 3)</code>은 바뀐 결과를 보여 주기만 하고 df는 그대로. <code>df = df.replace(180, 3)</code>처럼 써야 표가 바뀐다. 오늘 쓰는 정리 함수 4가지 모두 df = 로 시작.</p>
+ <div class="wg">
+  <p class="lbl">survey.csv(30명) 정리 순서를 눌러 보세요</p>
+  <div class="chips" id="pSteps"></div>
+  <div id="pView"></div>
+ </div>
+<pre><code>df = df.replace(180, 3)        # 180을 3으로 바꾼 뒤 df에 다시 저장
+print(df.head())               # 앞 5행에서 확인 (이상치가 3행이라 head로 보임)
+
+df = df.dropna()               # 빈칸이 있는 행 삭제
+print(df.isnull().sum())       # 모든 열이 0이면 성공
+
+df = df.drop_duplicates()      # 중복된 행 삭제
+print(df.duplicated().any())   # False면 중복 없음
+
+df = df.drop('memo', axis=1)   # memo 열 삭제
+print(df.shape)                # (27, 3)이면 정리 완료</code></pre>
+ <ul>
+  <li><b>replace(바꿀 값, 새 값)</b>: 하윤 180.0 → 3.0. 값만 바꾸므로 shape는 (30, 4) 그대로 → <code>print(df.head())</code>로 확인</li>
+  <li><b>dropna()</b>: 빈칸이 하나라도 있는 행 전체 삭제, 도현(3행)·민준(7행) → 30행 → 28행. 평균값 등으로 채우는 방법도 있지만 이번엔 삭제만</li>
+  <li><b>drop_duplicates()</b>: 완전히 같은 행은 <b>처음 나온 것만</b> 남김. 서준 1행은 남고 12행 삭제 → 28행 → 27행</li>
+  <li><b>drop('memo', axis=1)</b>: <code>axis=1</code> 열 삭제 / <code>axis=0</code> 행 삭제(기본값). 4열 → 3열. <b>두 번 실행하면 KeyError</b>(이미 지웠으니까) → print(df)에 memo가 없으면 그대로 진행</li>
+  <li>순서 주의: 함수를 실행할 때마다 df가 바뀌므로 위 셀부터 차례대로</li>
+ </ul>
+ <div class="tw"><table class="t"><thead><tr><th>순서</th><th>함수</th><th>바뀐 내용</th><th>크기</th></tr></thead><tbody>
+  <tr><td>1</td><td>replace(180, 3)</td><td>하윤의 phone 180 → 3</td><td class="nw">(30, 4)</td></tr>
+  <tr><td>2</td><td>dropna()</td><td>도현, 민준 행 삭제</td><td class="nw">(28, 4)</td></tr>
+  <tr><td>3</td><td>drop_duplicates()</td><td>서준 중복 행 삭제</td><td class="nw">(27, 4)</td></tr>
+  <tr><td>4</td><td>drop('memo', axis=1)</td><td>memo 열 삭제</td><td class="nw">(27, 3)</td></tr>
+ </tbody></table></div>
+ <h4>저장하고 제출하기</h4>
+ <ul>
+  <li>정리 함수는 <b>코랩 안의 df만</b> 바꾸고 원본 survey.csv(30행 4열)는 그대로 → 파일 패널의 survey.csv를 내려받으면 정리 전 원본 → 정리한 결과는 <b>새 파일로 저장</b>한 뒤 내려받아야 함</li>
+ </ul>
+<pre><code>df.to_csv('clean.csv', index=False, encoding='utf-8-sig')
+files.download('clean.csv')</code></pre>
+ <div class="tw"><table class="t"><tbody>
+  <tr><td><code>'clean.csv'</code></td><td>새로 만들 파일 이름</td></tr>
+  <tr><td><code>index=False</code></td><td>왼쪽 행 번호(0, 1, 2 …)는 저장하지 않음. 빼면 다음에 불러올 때 <b>Unnamed: 0</b> 열이 생김</td></tr>
+  <tr><td><code>encoding='utf-8-sig'</code></td><td>엑셀에서 열어도 <b>한글이 깨지지 않게</b></td></tr>
+  <tr><td><code>files.download('clean.csv')</code></td><td>PC의 [다운로드] 폴더에 저장. 허용 창이 뜨면 [허용]. 안 되면 파일 패널 새로 고침 → clean.csv 옆 ⋮ → [다운로드]</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>노트북 내려받기: [파일] → [다운로드] → [.ipynb 다운로드] (오늘 쓴 코드와 실행 결과가 모두 담김)</li>
+  <li>리로스쿨 제출 2개: <b>clean.csv</b>(전처리 완료, 27행 3열) + <b>데이터전처리_실습.ipynb</b></li>
+  <li>흐름: 업로드 <code>files.upload()</code> → 점검 <code>.shape</code> 등 → 정리 <code>.replace()</code> 등 → 확인(점검 함수) → 저장 <code>.to_csv()</code> → 제출(리로스쿨)</li>
+ </ul>
+ <details class="more"><summary>2차시 오류 해결 카드</summary>
+  <div class="tw"><table class="t plain"><thead><tr><th>화면에 보이는 것</th><th>원인 → 해결</th></tr></thead><tbody>
+   <tr><td>replace 후에도 180이 그대로</td><td>df = 를 빠뜨림 → <code>df = df.replace(180, 3)</code></td></tr>
+   <tr><td>KeyError: "['memo'] not found in axis"</td><td>이미 삭제했거나 열 이름 오타 → print(df)로 확인</td></tr>
+   <tr><td>shape가 (27, 3)이 아님</td><td>셀을 건너뛰거나 순서가 바뀜 → [런타임] → [모두 실행]</td></tr>
+   <tr><td>NameError / FileNotFoundError</td><td>런타임이 끊겨 df나 파일이 사라짐 → 다시 업로드 → [모두 실행]</td></tr>
+   <tr><td>파일 패널에 clean.csv가 없음</td><td>to_csv 미실행 또는 목록 미갱신 → 셀 실행 후 새로 고침</td></tr>
+   <tr><td>clean.csv가 내려받아지지 않음</td><td>브라우저가 막음 → [허용] 또는 파일 패널 ⋮ → [다운로드]</td></tr>
+   <tr><td>엑셀로 연 clean.csv의 한글이 깨짐</td><td>encoding='utf-8-sig' 빠짐 → to_csv 고쳐 다시 저장</td></tr>
+   <tr><td>다시 불러오면 Unnamed: 0 열</td><td>index=False 빠짐 → to_csv 고쳐 다시 저장</td></tr>
+   <tr><td>SyntaxError</td><td>괄호·따옴표 짝 확인</td></tr>
+  </tbody></table></div>
+ </details>
+
+ <!-- 3차시 -->
+ <h3>3차시 · 그래프와 선형회귀로 경향 찾기</h3>
+ <p class="key">2차시 clean.csv로 ① 선형회귀 이해 ② <b>그래프 꾸미기</b>(색, 점 크기, 모양, 격자, 한글 제목) ③ 선형회귀 실행·해석(기울기, 절편, 결정계수, 예측)</p>
+ <p class="mut">복습: (30, 4) → (27, 3). 이상치 수정, 결측치·중복값 삭제, memo 열 삭제 → clean.csv. 수행평가도 '내가 고른 데이터'라는 것 말고는 모두 같은 과정.</p>
+ <h4>선형회귀 간단히</h4>
+ <ul>
+  <li>산점도 복습: 점들이 <b>왼쪽 위 → 오른쪽 아래</b>로 내려감 → 스마트폰을 오래 쓸수록 수면이 짧은 경향. <b class="k">상관계수</b>(1에 가까우면 비례, −1에 가까우면 반비례) <b>−0.88</b> → 뚜렷한 반비례. 이 경향을 식 하나로 나타낼 수 있을까?</li>
+  <li><b class="k">선형회귀</b>: 점들 사이로 직선을 여러 개 그을 수 있는데, 그중 <b>점들의 흐름을 가장 잘 따라가는 직선 하나</b>를 찾는 방법. 이 직선으로 경향을 식으로 나타내고 값을 예측 (PPT 질문: A, B, C 중 데이터를 가장 잘 표현하는 직선은?)</li>
+ </ul>
+ <div class="tw"><table class="t"><thead><tr><th>y = ax + b</th><th>이름</th><th>뜻</th><th>데이터</th></tr></thead><tbody>
+  <tr><td>y</td><td>알고 싶은 값</td><td></td><td>sleep (수면 시간)</td></tr>
+  <tr><td>x</td><td>기준이 되는 값</td><td></td><td>phone (스마트폰 사용 시간)</td></tr>
+  <tr><td>a</td><td><b class="k">기울기</b></td><td>x가 1 늘어날 때 y가 변하는 양</td><td>−0.46</td></tr>
+  <tr><td>b</td><td><b class="k">절편</b></td><td>x가 0일 때 y의 값</td><td>9.22</td></tr>
+ </tbody></table></div>
+ <p><b>sleep = −0.46 × phone + 9.22</b>: 스마트폰을 1시간 더 쓸 때마다 수면이 약 0.46시간(<b>약 28분</b>) 줄어드는 경향 · 스마트폰을 전혀 안 쓰면(x = 0) 수면 약 9.2시간. 선형회귀는 데이터를 보고 가장 잘 맞는 a와 b를 찾는다.</p>
+ <ul>
+  <li>가장 적절한 직선 = <b>전체 오차가 가장 작은 직선</b>. <b class="k">오차</b> = 실제 점과 직선 사이의 <b>세로 거리</b>(점선). 수직 거리는 계산이 복잡해 잘 쓰지 않음 → 자세한 원리(경사하강법)는 8차시</li>
+  <li><b>경사하강법 맛보기</b>: 안개 낀 산에서 눈을 가리고 내려가기 → 발밑이 기울어진 쪽으로 한 걸음씩 가면 결국 가장 낮은 곳에 도착. ① 임의의 직선에서 시작 ② 오차 계산 ③ 오차가 줄어드는 쪽으로 기울기를 조금 수정 ④ 더 이상 줄지 않을 때까지 반복</li>
+  <li class="mut">수업 코랩 코드는 <b>공식으로 한 번에</b> 기울기를 계산한다. 데이터가 많고 복잡한 AI(딥러닝)는 위처럼 조금씩 고쳐 가며 학습</li>
+  <li><b class="k">결정계수(R²)</b>: 직선이 데이터를 얼마나 잘 설명하나. <b>0~1</b>, 1에 가까울수록 잘 설명(점이 직선 가까이 모임). 우리 데이터 <b>0.77</b> = 상관계수(−0.88)의 제곱</li>
+ </ul>
+ <h4>실습 준비와 한글 글꼴</h4>
+ <ul>
+  <li>리로스쿨에서 <code>선형회귀_실습.ipynb</code>와 clean.csv(2차시에 내가 낸 파일, 결석했으면 선생님 파일) → [노트북 업로드] → <b>0번 셀부터</b> 차례대로</li>
+ </ul>
+<pre><code>!pip install -q koreanize-matplotlib
+import koreanize_matplotlib</code></pre>
+ <ul>
+  <li>0번 셀: 그래프에 <b>한글</b>을 쓰기 위한 셀(미리 입력됨). 처음엔 10초쯤 걸림. <b>런타임이 끊기면 이 셀부터</b> 다시</li>
+  <li>한글 글꼴이 없으면 글자가 <b>□로 깨짐</b> → 지난 학기에 그래프에 영문을 썼던 이유</li>
+ </ul>
+ <h4>산점도 그리기 (노트북 4번 셀)</h4>
+<pre><code>plt.scatter(df['phone'], df['sleep'])
+plt.xlabel('phone')
+plt.ylabel('sleep')
+plt.title('phone and sleep')
+plt.show()</code></pre>
+ <div class="tw"><table class="t"><thead><tr><th>코드</th><th>하는 일</th></tr></thead><tbody>
+  <tr><td><code>scatter(가로, 세로)</code></td><td><b>산점도</b> 그리기 (첫째 = 가로축 x, 둘째 = 세로축 y)</td></tr>
+  <tr><td><code>xlabel</code> / <code>ylabel</code></td><td>가로축 / 세로축 이름</td></tr>
+  <tr><td><code>title</code></td><td>그래프 제목</td></tr>
+  <tr><td><code>show()</code></td><td>화면에 보여 주기 (빠뜨리면 그래프 대신 &lt;matplotlib… object at …&gt; 글자)</td></tr>
+ </tbody></table></div>
+ <h4>그래프 세부 속성</h4>
+<pre><code>plt.scatter(df['phone'], df['sleep'], color='green', s=100)
+plt.scatter(df['phone'], df['sleep'], color='purple', s=100, marker='^')
+plt.grid(True)</code></pre>
+ <div class="tw"><table class="t"><thead><tr><th>속성</th><th>뜻</th><th>넣을 수 있는 값</th></tr></thead><tbody>
+  <tr><td><code>color</code></td><td>점 색</td><td>'red' 'blue' 'green' 'orange' 'purple'</td></tr>
+  <tr><td><code>s</code></td><td>점 크기</td><td>숫자, 클수록 큰 점 (예: 20, 100, 200)</td></tr>
+  <tr><td><code>marker</code></td><td>점 모양</td><td>'o' 동그라미(기본) · 's' 네모 · '^' 세모 · '*' 별 · 'x' 엑스</td></tr>
+  <tr><td><code>plt.grid(True)</code></td><td>눈금선 표시</td><td><b>show() 앞</b>에 작성</td></tr>
+ </tbody></table></div>
+ <p class="warn">문자열은 따옴표 안에 <code>color='green'</code>, 숫자는 따옴표 없이 <code>s=100</code>.</p>
+ <p class="mut">실습(노트북 5번 셀): 한글 제목을 넣어 내 그래프 꾸미기. color, s, marker를 마음에 드는 값으로, 축 이름과 제목을 내 스타일대로.</p>
+<pre><code>plt.scatter(df['phone'], df['sleep'], color='green', s=100, marker='o')
+plt.xlabel('스마트폰 사용 시간(시간)')
+plt.ylabel('수면 시간(시간)')
+plt.title('스마트폰 사용 시간과 수면 시간')
+plt.grid(True)
+plt.show()</code></pre>
+ <h4>선형회귀 실행: 설정칸만 바꾸기</h4>
+ <div class="tw"><table class="t"><thead><tr><th>설정칸</th><th>넣을 값</th><th>뜻</th></tr></thead><tbody>
+  <tr><td>파일 이름</td><td>clean.csv</td><td>사용할 CSV 파일</td></tr>
+  <tr><td>x열 / y열</td><td>phone / sleep</td><td>가로축 열 / 세로축 열 이름</td></tr>
+  <tr><td>x이름 / y이름</td><td>스마트폰 사용 시간 / 수면 시간</td><td>그래프에 표시할 한글 이름</td></tr>
+  <tr><td>예측할_x</td><td>6</td><td>예측해 볼 x값</td></tr>
+ </tbody></table></div>
+ <p class="mut">코드는 숨겨져 있어 설정칸 값만 바꾸고 셀 실행. 5·7차시 수행에서도 같은 셀 사용(파일 이름과 열 이름만 바꿈).</p>
+ <div class="tw"><table class="t"><thead><tr><th>실행 결과</th><th>값</th></tr></thead><tbody>
+  <tr><td>직선의 식</td><td>sleep = −0.46 × phone + 9.22</td></tr>
+  <tr><td>기울기 / 절편</td><td>−0.46 / 9.22</td></tr>
+  <tr><td>결정계수(R²)</td><td>0.77</td></tr>
+  <tr><td>예측(x = 6)</td><td>약 6.44시간</td></tr>
+ </tbody></table></div>
+ <p class="mut">그래프: <b>주황 직선 = 회귀 직선</b>, <b>빨간 별 = 예측한 값</b>. 그래프는 <b>result.png</b>로 자동 저장. (식에 6을 넣으면 6.46이지만 코랩은 반올림 전 계수로 계산해 6.44)</p>
+ <h4>예측해 보기: 이 예측을 믿을 수 있을까?</h4>
+ <div class="tw"><table class="t"><thead><tr><th>예측할_x</th><th>예측된 수면</th><th>생각해 볼 점</th></tr></thead><tbody>
+  <tr><td>2</td><td>약 8.29시간</td><td>데이터 범위 안 → 그럴듯함</td></tr>
+  <tr><td>6</td><td>약 6.44시간</td><td>데이터 범위 안 → 그럴듯함</td></tr>
+  <tr><td>15</td><td>약 2.29시간</td><td>데이터 범위(1~8시간) <b>밖</b></td></tr>
+  <tr><td>20</td><td>약 −0.02시간</td><td>수면 시간이 <b>음수</b>?</td></tr>
+ </tbody></table></div>
+ <div class="wg">
+  <p class="lbl">예측해 보기: 스마트폰 사용 시간을 움직여 보세요</p>
+  <div class="fig" id="lrFig"></div>
+  <input type="range" id="lrX" min="0" max="20" step="0.5" value="6" aria-label="스마트폰 사용 시간">
+  <div class="row"><div><p class="lbl" id="lrXl">x = 6시간</p><div class="big" id="lrY"></div></div></div>
+  <p class="mut" id="lrCalc" style="margin:0"></p>
+  <p class="msg" id="lrMsg"></p>
+ </div>
+ <p class="warn">모델은 <b>학습한 데이터 범위 안</b>에서만 믿을 수 있다. <b>AI의 예측은 데이터로 만든 그럴듯한 추측이지, 정답이 아니다.</b></p>
+ <h4>결과 해석하기 (노트북 8번 칸)</h4>
+ <ul>
+  <li>직선의 식: 수면 시간 = ___ × 스마트폰 사용 시간 + ___</li>
+  <li>기울기: 스마트폰 사용 시간이 1시간 늘어날 때 수면 시간은 약 ___시간 (늘어나는/줄어드는) 경향</li>
+  <li>결정계수: ___로, 직선이 데이터를 (잘/어느 정도/잘 못) 설명함</li>
+ </ul>
+ <p class="warn"><b class="k">경향일 뿐</b>, 스마트폰 때문에 잠이 줄어든다고 <b>단정할 수 없다</b>. 27명의 데이터로 모든 학생을 설명할 수는 없다.</p>
+ <ul>
+  <li>제출: 6번 셀을 예측할_x = 6으로 다시 실행 → 9번 셀 <code>files.download('result.png')</code> → 리로스쿨에 result.png (수업 시간 안에, 재부팅하면 파일 지워짐)</li>
+  <li>다음 시간: 나만의 가설을 세우고 공공데이터 찾기 → 오늘 쓴 선형회귀 코드로 두 변수 사이의 경향 확인</li>
+ </ul>
+ <details class="more"><summary>3차시 오류 해결 카드</summary>
+  <div class="tw"><table class="t plain"><thead><tr><th>화면에 보이는 것</th><th>원인 → 해결</th></tr></thead><tbody>
+   <tr><td>그래프의 한글이 □□로 보임</td><td>0번 글꼴 셀을 실행하지 않음 → 0번 셀 실행 후 그래프 셀 다시</td></tr>
+   <tr><td>ModuleNotFoundError: koreanize…</td><td>pip 줄이 실행되지 않음 → 0번 셀 전체 다시</td></tr>
+   <tr><td>그래프 대신 &lt;matplotlib… object at …&gt;</td><td>plt.show()를 빠뜨림 → 마지막 줄에 추가</td></tr>
+   <tr><td>KeyError: 'phon'</td><td>열 이름 오타 → print(df)의 열 이름과 비교</td></tr>
+   <tr><td>ValueError: 'color' kwarg …</td><td>색 이름 오타 → 'red', 'green' 등 철자</td></tr>
+   <tr><td>ValueError: Unrecognized marker style</td><td>marker 값이 잘못됨 → 'o', 's', '^', '*', 'x' 중</td></tr>
+   <tr><td>[확인 필요] … 열이 없음</td><td>설정칸의 열 이름이 다름 → 메시지에 나온 열 이름 그대로</td></tr>
+   <tr><td>[확인 필요] … 파일이 없음</td><td>clean.csv를 안 올림 → 2번 셀에서 다시 업로드</td></tr>
+   <tr><td>result.png를 내려받을 수 없음</td><td>6번 선형회귀 셀을 실행하지 않음 → 6번 실행 후 9번</td></tr>
+  </tbody></table></div>
+ </details>
+
+ <!-- 4차시 -->
+ <h3>4차시 · 공공데이터 내려받고 엑셀로 편집하기</h3>
+ <p class="key">목표 ① 공공데이터 사이트 4곳에서 데이터 내려받기 ② 엑셀로 행·열을 정리해 <b>CSV로 저장</b> ③ 후보 5개를 다뤄 본 뒤 <b>내 가설 하나 고르기</b></p>
+ <h4>가설</h4>
+ <ul>
+  <li><b class="k">가설</b> = "<b>X</b>가 (클수록/작을수록) <b>Y</b>가 (크다/작다)". X = 가로축, Y = 세로축. 선형회귀로 가설이 맞는 <b>경향</b>인지 확인</li>
+  <li>예: 3차시 "스마트폰을 오래 쓸수록 수면 시간이 짧을 것이다" · 4차시 "패딩 검색이 많을수록 붕어빵 검색도 많을 것이다"</li>
+ </ul>
+ <div class="tw"><table class="t"><thead><tr><th>좋은 가설의 조건</th><th>이유</th></tr></thead><tbody>
+  <tr><td>X와 Y가 모두 <b>숫자</b></td><td>선형회귀는 숫자끼리의 관계만 계산</td></tr>
+  <tr><td>데이터 <b>최소 15개 이상</b></td><td>너무 적으면 경향을 파악하기 어려움</td></tr>
+  <tr><td>"~ 때문에"가 아니라 "<b>~일수록</b>"</td><td>선형회귀는 원인이 아니라 경향을 보여 줌</td></tr>
+  <tr><td>내려받을 수 있는 <b>공공데이터</b>가 있음</td><td>관련 데이터가 없으면 진행 불가</td></tr>
+ </tbody></table></div>
+ <div class="tw"><table class="t"><thead><tr><th>후보</th><th>X → Y</th><th>출처</th><th>행 수</th><th>편집 난이도</th></tr></thead><tbody>
+  <tr><td>1</td><td>물가상승률 → 음식·숙박 상승률</td><td>e-나라지표</td><td>21</td><td>★★</td></tr>
+  <tr><td>2</td><td>평균기온 → 상대습도</td><td>기상자료개방포털</td><td>365</td><td>★</td></tr>
+  <tr><td>3</td><td>패딩 검색량 → 붕어빵 검색량</td><td>네이버 데이터랩</td><td>199</td><td>★</td></tr>
+  <tr><td>4</td><td>스크린 수 → 관객 수</td><td>KOBIS</td><td>100</td><td>★</td></tr>
+  <tr><td>5</td><td>공산품 가격 상승률(생산자물가) → 공업제품 가격 상승률(소비자물가)</td><td>e-나라지표 (파일 2개)</td><td>15</td><td>★★★</td></tr>
+ </tbody></table></div>
+ <h4>내려받은 파일 그대로는 왜 안 될까?</h4>
+ <ul>
+  <li>1번 원본(통계표명 '소비자물가 총지수와 주요 품목별…', 단위 '2020=100, %', 출처 '국가데이터처…'): <b>위·아래 설명 행</b>은 데이터가 아님 → 삭제</li>
+  <li><b>연도가 가로로</b> 펼쳐짐(2005, 2006 … 2025) → 행과 열을 바꿔야 함</li>
+  <li>열 이름에 <b>보이지 않는 특수 공백</b> → 열 제목을 간단하게 수정</li>
+ </ul>
+ <p class="key">엑셀로 "<b>한 행 = 하나의 대상, 한 열 = 하나의 값</b>" 모양으로 바꿔야 코랩에서 분석할 수 있다</p>
+ <div class="tw"><table class="t"><thead><tr><th>엑셀 편집 공통 5단계</th><th>1번</th><th>2번</th><th>3번</th><th>4번</th><th>5번</th></tr></thead><tbody>
+  <tr><td>① 위쪽 설명 행 삭제</td><td>○</td><td></td><td>○</td><td>○</td><td>○</td></tr>
+  <tr><td>② 아래쪽 출처·합계 행 삭제</td><td>○</td><td></td><td></td><td>○</td><td>○</td></tr>
+  <tr><td>③ 행/열 바꿈</td><td>○</td><td></td><td></td><td></td><td>○</td></tr>
+  <tr><td>④ 열 이름 짧게 바꾸기</td><td>○</td><td>○</td><td></td><td></td><td>○</td></tr>
+  <tr><td>⑤ CSV UTF-8로 저장</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+ </tbody></table></div>
+ <p class="mut">파일 이름 규칙: 내려받으면 바로 이름 바꾸기. 4_원본 → 편집 후 4_편집.csv (숫자 = 후보 번호).</p>
+ <h4>따라 하기 ① 4번 박스오피스 (KOBIS 영화관 입장권 통합전산망, kobis.or.kr)</h4>
+ <ol>
+  <li>메뉴 [박스오피스] → [연도별 박스오피스] → 조회 연도 2025 → [조회] → [엑셀] 버튼 → 파일 이름 4_원본</li>
+  <li>엑셀로 열 때 "파일 형식과 확장명이 일치하지 않습니다" → [예](KOBIS 파일이 웹페이지 형식) → 위쪽 '편집 사용' 클릭</li>
+  <li>위쪽 안내 4줄(제목, 조회일, 출처, 검색 조건) 삭제(행 드래그 → 오른쪽 클릭 → 삭제) → 순위 101행부터 맨 아래 합계 행까지 삭제(불필요한 열도 삭제, 코랩에서 지워도 됨)</li>
+  <li>[다른 이름으로 저장] → CSV UTF-8 → 4_편집.csv</li>
+ </ol>
+ <p class="warn">합계 행을 남기면 아주 큰 값이 하나 생겨 그래프가 망가진다(이상치).</p>
+ <p class="mut">완성: 순위·영화명·개봉일·관객 수·스크린 수 … (1 주토피아2, 2025-11-26, 7705702명, 2383개 / 2 극장판 귀멸의 칼날: 무한성편 5691837 / 3 좀비딸 5639964 / 4 F1 더 무비 5214567). 실제로는 매출액·상영 횟수·국적 등 <b>11개 열 100행</b> → 필요 없는 열은 직접 지우거나 5차시 코랩에서 drop으로.</p>
+ <h4>따라 하기 ② 3번 패딩·붕어빵 (네이버 데이터랩, datalab.naver.com)</h4>
+ <ol>
+  <li>[검색어 트렌드] → 주제어 1 '패딩', 주제어 2 '붕어빵' → 기간 2023년~ → [데이터 조회] → 오른쪽 아래 다운로드</li>
+  <li>위쪽 설명 6줄(url, 주제, 범위, 기간, 성별, 연령대) 삭제 → 3번째 열의 '날짜'(C열, 두 번째 날짜 열) 삭제 → CSV UTF-8 → 3_편집.csv</li>
+ </ol>
+ <p class="mut">완성: 날짜 · 패딩 · 붕어빵 (2023-01-02, 27.70069, 16.53914 …), <b>199행(주 단위)</b>. 값은 검색 횟수가 아니라 <b>가장 많았던 주 = 100인 상대값</b>. 주제어 2개를 따로 조회하면 기준이 달라지므로 <b>한 번에</b> 조회.</p>
+ <h4>따라 하기 ③ 1번 물가·음식숙박 (e-나라지표, index.go.kr)</h4>
+ <ol>
+  <li>지표 페이지(idxCd=4226) → 기간 2005~2025 → <b>행렬 전환</b>(주기(연도)가 왼쪽 표측으로) → 연도가 왼쪽으로 간 것 확인 → [통계표 다운로드]</li>
+  <li>위쪽 2줄(통계표명, 단위)과 아래쪽 3줄(출처, 자료, 주석) 삭제 → 연도·소비자물가상승률(%)·음식 및 숙박 세 열만 남김</li>
+  <li>첫 줄 열 이름을 <b>연도, 물가상승률, 음식숙박</b>으로 다시 쓰기 → CSV UTF-8 → 1_편집.csv</li>
+ </ol>
+ <p class="warn">열 이름을 다시 써야 하는 이유: "음식 및 숙박"의 띄어쓰기는 <b>눈에 안 보이는 특수 공백</b>이라 코랩에서 직접 입력하면 열을 못 찾음(KeyError). 띄어쓰기·기호 없는 짧은 이름이 가장 안전.</p>
+ <p class="mut">완성: 연도 · 물가상승률 · 음식숙박 (2005, 2.8, 2.4 / 2006, 2.2, 1.9 / 2007, 2.5, 1.9 / 2008, 4.7, 4.8 …), 21행(2005~2025), 한 행 = 한 연도, 열 3개(연도, X, Y).</p>
+ <h4>따라 하기 ④ 5번 생산자·소비자 가격 (e-나라지표 파일 2개)</h4>
+ <ol>
+  <li>"소비자물가상승률" 검색 → 기간 2011~2025 → 행렬 전환 → 다운로드 → 5_소비자_원본 / "생산자물가지수" 검색 → 같은 방법 → 5_생산자_원본 → <b>두 파일의 기간이 같은지</b> 확인(다르면 합칠 때 연도가 어긋남)</li>
+  <li>소비자 파일: '연도', '공업제품' 열만 남기고 '공업제품' → '소비자가격'</li>
+  <li>생산자 파일의 '공산품' 열을 복사해 소비자 파일 왼쪽 열에 <b>같은 연도가 되도록</b> 붙여 넣고 '공산품' → '생산자가격' → 5_편집.csv (붙이기 전에 두 파일의 연도 순서가 같은지 꼭 확인)</li>
+ </ol>
+ <p class="mut">완성: 연도 · 생산자가격 · 소비자가격 (2011, 9.0, 4.9 / 2012, −0.4, 2.8 / 2013, −3.0, 0.9 / 2014, −2.1, 1.3 …), 15행(2011~2025).</p>
+ <p class="key">두 파일을 기준 열(연도)에 맞춰 하나로 합치는 것 = <b class="k">데이터 통합</b> (교과서 II-02 전처리 4가지)</p>
+ <h4>따라 하기 ⑤ 2번 기온·습도 (기상자료개방포털, data.kma.go.kr)</h4>
+ <ol>
+  <li>회원 가입·로그인해야 장기간 데이터 제공 → [기후통계분석] 또는 [데이터] → '지상'(종관기상관측, ASOS) → 일자료 → 지점 서울, 기간 2025-01-01~2025-12-31, 요소: 평균기온·평균상대습도 → [조회] → CSV 다운로드</li>
+  <li>2_기온습도_원본.csv 열기 → 열 이름 평균기온(°C) → <b>기온</b>, 평균상대습도(%) → <b>습도</b> → CSV UTF-8 → 2_편집.csv</li>
+ </ol>
+ <p class="warn">원본은 <b>cp949</b> 형식 → CSV UTF-8로 저장하지 않으면 코랩에서 오류. 365행, 지점·지점명 열은 5차시에 정리.</p>
+ <h4>내 후보 고르고 제출하기</h4>
+ <div class="tw"><table class="t"><thead><tr><th>후보</th><th>가설</th><th>행 수</th><th>예상 관계</th></tr></thead><tbody>
+  <tr><td>1</td><td>물가상승률이 높은 해일수록 음식·숙박 상승률이 높을 것이다</td><td>21</td><td>양(+)</td></tr>
+  <tr><td>2</td><td>기온이 높은 날일수록 상대습도가 높을 것이다</td><td>365</td><td>양(+)</td></tr>
+  <tr><td>3</td><td>패딩 검색이 많은 주일수록 붕어빵 검색도 많을 것이다</td><td>199</td><td>양(+)</td></tr>
+  <tr><td>4</td><td>스크린 수가 많은 영화일수록 관객 수가 많을 것이다</td><td>100</td><td>양(+)</td></tr>
+  <tr><td>5</td><td>공장 가격이 많이 오른 해일수록 가게 가격도 많이 오를 것이다</td><td>15</td><td>양(+)</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>같은 후보를 골라도 괜찮음. 5차시에 결과가 얼마나 뚜렷한지 서로 비교</li>
+  <li>고른 파일의 이름을 <b>mydata.csv</b>로 바꿔 리로스쿨 4차시 과제에 제출(수업 시간 안에)</li>
+ </ul>
+ <details class="more"><summary>4차시 오류 해결 카드 (엑셀)</summary>
+  <div class="tw"><table class="t plain"><thead><tr><th>화면에 보이는 것</th><th>원인 → 해결</th></tr></thead><tbody>
+   <tr><td>"파일 형식과 확장명이 일치하지 않습니다"</td><td>KOBIS 파일이 웹페이지 형식 → [예]를 눌러 열기</td></tr>
+   <tr><td>[행/열 바꿈]이 회색으로 안 눌림</td><td>잘라내기로 복사함 → [복사]로 다시 → 선택하여 붙여넣기</td></tr>
+   <tr><td>날짜가 ####### 로 보임</td><td>열 너비가 좁음 → 열 경계를 더블클릭</td></tr>
+   <tr><td>저장 시 "일부 기능이 손실될 수 있음"</td><td>CSV는 서식을 저장하지 않음 → [예]</td></tr>
+   <tr><td>저장 형식 목록이 헷갈림</td><td>비슷한 이름이 여러 개 → "CSV UTF-8(쉼표로 분리)"</td></tr>
+   <tr><td>붙인 두 연도 열이 서로 다름</td><td>두 파일의 기간이 다름 → 둘 다 2011~2025로 다시 받기</td></tr>
+   <tr><td>데이터랩 값의 기준이 이상함</td><td>두 검색어를 따로 조회함 → 주제어 2개를 한 번에</td></tr>
+   <tr><td>어떤 파일인지 모르겠음</td><td>이름이 비슷한 파일이 여러 개 → ○_원본, ○_편집으로</td></tr>
+   <tr><td>못 따라가서 다음 후보가 시작됨</td><td>속도 차이 → 리로스쿨 예비 파일 받고 다음으로</td></tr>
+  </tbody></table></div>
+ </details>
+
+ <!-- 5차시 -->
+ <h3>5차시 · 내 데이터로 전처리하고 선형회귀로 확인하기</h3>
+ <p class="key">4차시에 낸 <b>mydata.csv</b>로 1~3차시 순서 그대로: 업로드 → <b>데이터 확인</b>(1차시) → <b>데이터 정리</b>(2차시) → <b>산점도</b>(3차시) → <b>선형회귀</b>(3차시) → 해석·제출(result.png)</p>
+ <div class="tw"><table class="t"><thead><tr><th></th><th>1~3차시</th><th>5차시</th></tr></thead><tbody>
+  <tr><td>데이터</td><td>선생님이 만든 설문 데이터</td><td>내가 내려받아 편집한 공공데이터</td></tr>
+  <tr><td>열 이름</td><td>모두 같음(phone, sleep)</td><td>사람마다 다름 → 내 표에서 확인</td></tr>
+  <tr><td>문제</td><td>일부러 넣은 결측치·중복값·이상치</td><td>실제 데이터 → 문제가 없을 수도 있음</td></tr>
+ </tbody></table></div>
+ <p class="mut">목표: ① 내 데이터의 문제를 진단하고 필요한 열만 남기기 ② 내 가설의 두 값으로 그래프를 그리고 직선 찾기 ③ 기울기·결정계수·예측으로 가설이 맞는 경향인지 판단. 8차시 수행평가도 같은 순서.</p>
+ <h4>먼저 읽기: 엑셀 편집할 때 주의할 점 (영화 데이터 특히)</h4>
+ <div class="tw"><table class="t plain"><thead><tr><th>확인할 것 → 이렇게</th><th>안 하면</th></tr></thead><tbody>
+  <tr><td><b>숫자 열 서식</b>: 관객 수·스크린 수 열 선택 → '표시 형식'을 '일반'으로 (통화·회계·쉼표 서식 X)</td><td>"16,933,077"처럼 글자로 저장 → 그래프가 이상하고 선형회귀가 안 됨</td></tr>
+  <tr><td><b>숫자 칸의 기호·단위</b>: '-', '…', '△' 같은 기호와 %, 원, ℃ 같은 단위를 지우고 숫자만</td><td>그 칸 때문에 숫자로 읽히지 않음</td></tr>
+  <tr><td><b>위·아래 설명 행</b>: 제목, 단위, 출처, 주석, 합계 행 삭제</td><td>합계 행이 아주 큰 이상치가 됨</td></tr>
+  <tr><td><b>열 제목</b>: 첫 줄 한 줄에만, 모든 열에 짧은 이름 (두 줄 제목·병합 셀은 풀기)</td><td>빈 제목은 Unnamed: 0, 둘째 제목 줄은 데이터로 섞임</td></tr>
+  <tr><td><b>숨긴 행과 필터</b>: 필요 없는 행은 숨기지 말고 삭제, 필터는 해제</td><td>숨긴 행도 CSV에 그대로 저장됨</td></tr>
+  <tr><td><b>저장 형식</b>: 데이터가 있는 시트에서 CSV UTF-8(쉼표로 분리)</td><td>한글이 깨지거나 다른 시트가 저장됨</td></tr>
+ </tbody></table></div>
+ <p class="mut">저장한 뒤 메모장으로 열어 보면 실제로 저장된 모양을 확인할 수 있다.</p>
+ <h4>불러오기 (3번 셀)</h4>
+ <ul>
+  <li>준비: 리로스쿨에서 <code>5차시_내데이터_분석.ipynb</code>와 내 mydata.csv(못 냈으면 5차시 글의 파일) → 0번 셀부터 실행 → 2번 셀에서 mydata.csv 업로드</li>
+  <li>① 미리 입력된 확인 셀 실행 → 파일 이름과 저장 형식 확인: "mydata.csv : CSV UTF-8 형식(정상)" → 다음 셀에서 불러오기 / "mydata (1).csv : …(정상)" → 그 이름 그대로 / "[경고] CSV UTF-8 형식이 아님" → 엑셀에서 CSV UTF-8로 다시 저장해 업로드</li>
+  <li>② 1차시 함수로 직접: <code>df = pd.<span class="bl">read_csv</span>('mydata.csv')</code> (파일 이름은 확인 셀에 나온 그대로)</li>
+ </ul>
+ <h4>1단계 데이터 확인 (4번 셀, 1차시 함수 그대로)</h4>
+<pre><code>print(df)                      # 위 5행 + 아래 5행
+print(df.shape)                # (행, 열) 크기
+print(df.isnull().sum())       # 열마다 빈칸 개수
+print(df.duplicated().any())   # 같은 행이 있는지</code></pre>
+ <p class="warn">print(df)의 <b>맨 아래</b>를 꼭 보기. 합계·출처 행이 남아 있으면 엑셀에서 지우고 CSV UTF-8로 다시 저장해 업로드.</p>
+ <div class="tw"><table class="t"><thead><tr><th>후보</th><th>x열</th><th>y열</th><th>그 밖의 열</th></tr></thead><tbody>
+  <tr><td>1</td><td>물가상승률</td><td>음식숙박</td><td>연도</td></tr>
+  <tr><td>2</td><td>기온</td><td>습도</td><td>지점, 지점명, 일시</td></tr>
+  <tr><td>3</td><td>패딩</td><td>붕어빵</td><td>날짜</td></tr>
+  <tr><td>4</td><td>스크린수</td><td>관객수</td><td>순위, 영화명 등 9개</td></tr>
+  <tr><td>5</td><td>생산자가격</td><td>소비자가격</td><td>연도</td></tr>
+ </tbody></table></div>
+ <p class="mut">열 이름은 사람마다 다르다(위 표는 4차시 PPT대로 했을 때). 내 표에 보이는 이름을 띄어쓰기·괄호·기호까지 똑같이. print(df) 결과의 첫 줄이 열 이름 → 복사해 붙여 넣으면 오타가 없다.</p>
+ <div class="tw"><table class="t"><thead><tr><th>이상치 = 잘못 입력된 값</th><th>예</th><th>처리</th></tr></thead><tbody>
+  <tr><td>고쳐야 하는 값</td><td>1~2차시 설문: 스마트폰 사용 시간 180</td><td>3시간을 분으로 잘못 입력 → 3으로 수정</td></tr>
+  <tr><td>그대로 두는 값</td><td>4번 박스오피스: 주토피아2 관객 수 7,705,702</td><td>다른 영화보다 훨씬 크지만 <b>실제 값</b> → 수정하지 않음</td></tr>
+ </tbody></table></div>
+ <p class="mut">진단 결과 문제가 없으면 "없음"이 정답. 실제 공공데이터는 이미 깨끗한 경우가 많아 억지로 찾지 않아도 된다.</p>
+ <div class="tw"><table class="t"><thead><tr><th>진단 결과표 (노트북 5번 칸)</th><th>4번 박스오피스 예시</th></tr></thead><tbody>
+  <tr><td>표의 크기(행, 열)</td><td>(100, 11)</td></tr>
+  <tr><td>x열 / y열</td><td>스크린수 / 관객수</td></tr>
+  <tr><td>결측치</td><td>개봉일 1개(알사탕) → 분석에 쓰지 않는 열</td></tr>
+  <tr><td>중복값</td><td>없음(False)</td></tr>
+  <tr><td>잘못 입력된 값</td><td>없음</td></tr>
+  <tr><td>필요 없는 열</td><td>스크린수, 관객수를 뺀 9개</td></tr>
+ </tbody></table></div>
+ <p class="mut">결측치가 있어도 쓰지 않는 열에 있으면 열을 지울 때 함께 사라진다.</p>
+ <h4>2단계 데이터 정리 (2차시와 같은 순서)</h4>
+ <div class="tw"><table class="t"><thead><tr><th>단계</th><th>함수</th><th>언제 실행?</th><th>셀</th></tr></thead><tbody>
+  <tr><td>잘못된 값 수정</td><td><code>replace(잘못, 바른)</code></td><td>잘못 입력된 값이 있을 때만</td><td>6번</td></tr>
+  <tr><td>결측치 삭제</td><td><code>dropna()</code></td><td>x열·y열에 빈칸이 있을 때만</td><td>7번</td></tr>
+  <tr><td>중복값 삭제</td><td><code>drop_duplicates()</code></td><td>중복값이 있을 때만</td><td>8번</td></tr>
+  <tr><td>열 삭제</td><td><code>drop(열, axis=1)</code></td><td><b>모두 실행</b> (x열·y열만 남기기)</td><td>9번</td></tr>
+ </tbody></table></div>
+<pre><code># 지울 열이 1개
+df = df.drop('연도', axis=1)
+# 지울 열이 2개 이상 → 대괄호로 묶기
+df = df.drop(['지점', '지점명', '일시'], axis=1)     # (365, 5) → (365, 2)</code></pre>
+ <ul>
+  <li>열 이름이 <b>Unnamed: 0</b>으로 보이면 엑셀에서 열 제목을 비워 둔 열(주로 연도) → <code>df.drop('Unnamed: 0', axis=1)</code></li>
+  <li>두 번 실행하면 KeyError … not found in axis → 이미 지워진 것, print(df)로 확인하고 그대로 진행</li>
+ </ul>
+<pre><code>print(df.shape)                # (행 수, 2)
+print(df.isnull().sum())       # 모두 0
+print(df.duplicated().any())   # False
+df.to_csv('clean.csv', index=False, encoding='utf-8-sig')</code></pre>
+ <p class="mut">정리 결과 확인·저장(10번 셀). 12번 선형회귀는 이 clean.csv로 분석. 정리 함수는 반드시 df = 로 다시 저장(df.dropna()만 쓰면 표가 안 바뀜).</p>
+ <h4>3단계 산점도: 내 열 이름으로 그리기 (11번 셀)</h4>
+<pre><code>plt.scatter(df['스크린수'], df['관객수'], color='green', s=50)
+plt.xlabel('스크린수(개)')
+plt.ylabel('관객수(명)')
+plt.title('스크린수와 관객수')
+plt.grid(True)
+plt.show()</code></pre>
+ <ul>
+  <li>산점도에서 볼 것: 점들이 <b>오른쪽 위로 올라가는지, 내려가는지</b> · 점들이 <b>한 줄로 모여 있는지, 흩어져 있는지</b></li>
+ </ul>
+ <h4>4단계 선형회귀: 설정칸 채우기 (12번 셀)</h4>
+ <div class="tw"><table class="t"><thead><tr><th>설정칸</th><th>4번 예시</th><th>넣는 방법</th></tr></thead><tbody>
+  <tr><td>파일 이름</td><td>clean.csv</td><td>미리 들어 있음 → 그대로</td></tr>
+  <tr><td>x열 / y열</td><td>스크린수 / 관객수</td><td>9번에서 남긴 열 이름 그대로</td></tr>
+  <tr><td>x이름 / y이름</td><td>스크린수(개) / 관객수(명)</td><td>그래프에 표시할 한글 이름(단위 포함)</td></tr>
+  <tr><td>예측할_x</td><td>1000</td><td><b>데이터 범위 안</b>의 x값 하나</td></tr>
+ </tbody></table></div>
+ <p class="mut">설정칸이 비어 있거나 열 이름이 틀리면 셀이 알려 주는 열 이름을 그대로 복사해 넣기. 후보별 예측할_x 예시: 1번 3 · 2번 25 · 3번 50 · 4번 1000 · 5번 5 (x이름 예: 물가상승률(%), 평균기온(°C), 패딩 검색량(상대값), 공산품 생산자가격 상승률(%)).</p>
+ <div class="tw"><table class="t"><thead><tr><th>실행 결과 (4번 박스오피스)</th><th>값</th></tr></thead><tbody>
+  <tr><td>기울기</td><td>2060.38</td></tr>
+  <tr><td>절편</td><td>−994369.94</td></tr>
+  <tr><td>결정계수(R²)</td><td>0.64</td></tr>
+  <tr><td>예측(x = 1000)</td><td>약 106만 명</td></tr>
+ </tbody></table></div>
+ <p>→ 스크린이 1개 늘어날 때 관객이 약 <b>2060명</b> 늘어나는 경향 (큰 수는 쉼표로 표시됨)</p>
+ <h4>결정계수로 경향의 뚜렷함 판단하기</h4>
+ <div class="tw"><table class="t"><thead><tr><th>결정계수</th><th>이 수업의 기준</th></tr></thead><tbody>
+  <tr><td>0.7 이상</td><td>직선이 데이터를 <b>잘</b> 설명함</td></tr>
+  <tr><td>0.3 ~ 0.7</td><td><b>어느 정도</b> 설명함</td></tr>
+  <tr><td>0.3 미만</td><td><b>잘 설명하지 못함</b></td></tr>
+ </tbody></table></div>
+ <div class="tw"><table class="t"><thead><tr><th>후보</th><th>R²</th><th>판단</th></tr></thead><tbody>
+  <tr><td>3 패딩·붕어빵</td><td>0.88</td><td>잘</td></tr>
+  <tr><td>1 물가·음식숙박</td><td>0.65</td><td>어느 정도</td></tr>
+  <tr><td>4 스크린·관객</td><td>0.64</td><td>어느 정도</td></tr>
+  <tr><td>5 생산자·소비자</td><td>0.64</td><td>어느 정도</td></tr>
+  <tr><td>2 기온·습도</td><td>0.18</td><td>잘 못</td></tr>
+ </tbody></table></div>
+ <p class="mut">결정계수가 낮은 것도 하나의 결과. 2번: 기온이 높을수록 습도가 높은 방향은 맞지만 그 경향이 약함.</p>
+ <h4>결과 해석하기 (노트북 13번 칸)</h4>
+ <ul>
+  <li>내 가설: ___이(가) 클수록 ___이(가) (클/작을) 것이다</li>
+  <li>기울기: ___이(가) 1 늘어날 때 ___은(는) 약 ___ (늘어나는/줄어드는) 경향</li>
+  <li>결정계수: ___로, 직선이 데이터를 (잘/어느 정도/잘 못) 설명함</li>
+  <li>예측: ___이(가) ___이면 ___은(는) 약 ___</li>
+  <li>결론: 가설과 (같은/다른) 경향이 (뚜렷하게/약하게) 나타남. 직선의 식은 결과 출력에서 그대로 복사</li>
+ </ul>
+ <p class="warn"><b>경향이지 원인이 아님</b>: 스크린이 많아서 관객이 많은 걸까, 관객이 많이 올 것 같은 영화에 스크린을 많이 배정한 걸까? → 선형회귀로는 알 수 없음. <b>범위 밖 예측은 믿기 어려움</b>: 스크린 수 200개를 넣으면 관객 약 −58만 명? → 관객 수는 음수가 될 수 없음. 결론은 "~때문에"가 아니라 "<b>~일수록 ~한 경향</b>"으로.</p>
+ <ul>
+  <li>제출: 14번 셀 실행 → result.png 내려받기 → [파일] → [다운로드] → [.ipynb 다운로드] → 리로스쿨 5차시 과제에 result.png와 노트북</li>
+  <li class="mut">도전 과제(제출한 사람만): 결측치·이상치·중복값을 일부러 넣은 영화 파일 mydata_연습.csv → 2번 셀 업로드 → 3번 불러오기 이름 바꿔 4·5번 진단 → 정리 전 12번 실행해 기록 → 6~10번 정리 → clean.csv → 12번 다시 실행해 비교. 진단할 때 맨 위 5행과 맨 아래 5행을 잘 보기. 제출 뒤에 시작(result.png와 clean.csv가 새것으로 바뀜)</li>
+ </ul>
+ <details class="more"><summary>5차시 오류 해결 카드</summary>
+  <div class="tw"><table class="t plain"><thead><tr><th>화면에 보이는 것</th><th>원인 → 해결</th></tr></thead><tbody>
+   <tr><td>FileNotFoundError: … mydata.csv</td><td>입력한 파일 이름이 다름 → 확인 셀에 나온 이름 그대로</td></tr>
+   <tr><td>UnicodeDecodeError: 'utf-8' codec …</td><td>CSV UTF-8로 저장하지 않음 → 엑셀에서 다시 저장</td></tr>
+   <tr><td>KeyError: '물가'</td><td>열 이름이 내 표와 다름 → print(df)의 열 이름 복사</td></tr>
+   <tr><td>_IncompleteInputError: incomplete input</td><td>괄호를 닫지 않음 → ( 와 ) 개수 확인</td></tr>
+   <tr><td>KeyError: "['연도'] not found in axis"</td><td>이미 지웠거나 열 이름이 다름 → print(df)로 확인</td></tr>
+   <tr><td>정리했는데 크기가 그대로</td><td>df = 로 다시 저장하지 않음 → 앞에 df = 붙이기</td></tr>
+   <tr><td>[확인 필요] 설정칸에 x열과 y열…</td><td>설정칸이 비어 있음 → 9번에서 남긴 열 이름</td></tr>
+   <tr><td>그래프의 한글이 □□로 보임</td><td>0번 글꼴 셀을 실행하지 않음</td></tr>
+   <tr><td>[경고] 천 단위 쉼표가 붙은 숫자가 있음</td><td>엑셀 통화·회계·쉼표 서식 → 표시 형식 '일반'으로 다시 저장</td></tr>
+  </tbody></table></div>
+ </details>
+
+ <!-- 6차시 -->
+ <h3>6차시 · 가설 설정하고 데이터 찾기 (결과 보고서)</h3>
+ <p class="key">인공지능기초 수행평가 결과 보고서: 1~3은 <b>6차시</b>에, 4~6은 <b>9차시</b>에 작성. [ ] 안의 안내 문구를 지우고 입력</p>
+ <div class="tw"><table class="t plain"><thead><tr><th>보고서</th><th>쓰는 내용</th></tr></thead><tbody>
+  <tr><td><b>1 나의 가설</b></td><td>가설 문장 "___이(가) 클수록 ___이(가) (클/작을) 것이다" (예: 스크린 수가 많을수록 관객 수가 많을 것이다). X(가로축)·Y(세로축)의 이름, 무엇을 나타내는 값인지, 단위(개, 명, %, °C, 원)</td></tr>
+  <tr><td><b>2 가설을 세운 이유</b></td><td>① 관심을 갖게 된 계기(일상, 뉴스, 관심 분야, 진로) 2~3문장 ② 두 값이 관계있다고 생각한 근거 "~하면 ~하기 때문에 ~할 것 같다" 2~3문장</td></tr>
+  <tr><td><b>3 데이터 찾기와 점검</b></td><td>① 찾은 데이터: X·Y 각각 사이트, 지표(표) 이름, 주소(URL), 기간(한 파일이면 같은 내용) ② 점검 O/X: X·Y 모두 수치인가 · 총 데이터 15개 이상인가(예상 ___행) · X와 Y가 같은 기준(연도/날짜/기타)으로 짝지어지는가 ③ 편집 계획: 설명 행 삭제 · 행렬 전환 · 두 파일 합치기 · 열 이름 바꾸기</td></tr>
+  <tr><td><b>4 데이터 준비 과정</b></td><td>① 엑셀 편집에서 실제로 한 일(6차시 계획과 비교) ② 진단과 정리: 잘못 입력된 값·결측치·중복값·필요 없는 열의 개수·위치와 처리 방법(없으면 "없음") ③ 표의 크기 변화: 정리 전 (행, 열) → 정리 후 (행, 열)</td></tr>
+  <tr><td><b>5 결과와 해석</b></td><td>result.png 붙여 넣기([삽입] → [그림]) · 직선의 식 Y = 기울기 × X + 절편, 결정계수, 예측(X가 ___이면 Y는 약 ___) · 해석(기울기·결정계수·결론 문장) · 결정계수 기준 0.7 이상 잘 / 0.3~0.7 어느 정도 / 0.3 미만 잘 못</td></tr>
+  <tr><td><b>6 한계점과 더 알아보고 싶은 것</b></td><td>① 결과와 한계점 2~3가지(데이터 개수·기간, X 말고 Y에 영향을 주는 다른 요인, 경향이지 원인은 아닐 수 있음) ② 다른 기간·다른 지역·다른 X로 바꿔 보기 등</td></tr>
+ </tbody></table></div>
+
+ <details class="more"><summary>참고: 7차시 '수행평가 돌아보기와 후속탐구' (기말 이후라 범위 밖 예상)</summary>
+  <ul>
+   <li>생성형 AI 사용 기준: 자기평가서·결과보고서 PPT 작성엔 사용 금지, 후속탐구 방향 상의엔 사용 가능</li>
+   <li>다중회귀 미리보기: y = a1 × x1 + a2 × x2 + b (입력 변수가 2개 이상, 변수마다 기울기). 변수를 늘리면 결정계수는 대부분 오르므로 결정계수만 보고 좋은 모델이라 판단하지 않음</li>
+   <li>AI에게 좋은 질문: 가설, 데이터(무엇을, 어느 기간), 결과 수치(글로 적기), 원하는 것</li>
+   <li>AI의 답을 믿기 전에: 그럴듯한 추측일 뿐 / 요인은 데이터로 확인 / 출처는 직접 확인 / 결정은 내가</li>
+   <li>오늘 할 일: 자기평가서 작성(1~5번, 6번은 후속탐구 뒤) → 후속탐구 방향 정하기(평가 미반영) → 결과 보고서 PPT 제출(전원)</li>
+   <li>자기평가서 질문: ① 내가 세운 가설("~일수록 ~할 것이다") ② 사용한 데이터와 개수(두 변수 이름, 기간, clean.csv 기준 행 수) ③ 데이터를 찾은 사이트 ④ 선형회귀 결과와 결론(기울기·결정계수 숫자, "~일수록 ~한 경향") ⑤ 한계점과 아쉬운 점(데이터 양, 인과관계, 다른 변수, 이상치) ⑥ 보완하려고 더 탐구할 것</li>
+   <li>후속탐구 주제를 찾는 5단계: 내 결과 보기(그래프, 기울기, 결정계수) → 눈에 띄는 점 찾기(낮은 결정계수, 벗어난 점, 특정 시기) → 왜 그럴까 질문 → 더 볼 것 정하기(새 변수, 다른 기간, 구간 나누기) → 데이터로 다시 확인(기말고사 이후)</li>
+   <li>예시(만든 데이터): 기온과 태양광 발전량, 기울기 1.13, 결정계수 0.22 → 여름 점들이 직선보다 아래 → 일사량을 새 변수로 추가. 눈에 띈 점별 방향: 결정계수 낮음(기온·습도 → 강수량 추가) · 숨은 공통 원인(패딩·붕어빵 → 둘 다 기온과 함께 움직이나) · 크게 벗어난 점(관객이 유독 많은 영화 → 평점·개봉 시기) · 특정 시기만 튐(물가 2020~2022 → 코로나 전후로 나눠 회귀)</li>
+   <li>다중회귀 코드 미리보기: <code>from sklearn.linear_model import LinearRegression</code>, <code>model.coef_</code> 변수별 기울기, <code>intercept_</code> 절편, <code>score</code> 결정계수</li>
+  </ul>
+ </details>
+ <div class="qz" data-set="sr" data-t="수행 1~6차시 확인 문제"></div>
+</div></section>
+
 <section class="u2" id="s6"><div class="col">
  <div class="uh"><span class="un">II-06</span><span class="pg">교과서 p.116–121 · PPT 8·9차시</span><button class="dn" data-s="s6" type="button" aria-pressed="false">다 봤어요</button></div>
  <h2>인공신경망과 딥러닝</h2>
@@ -690,9 +1250,11 @@ plt.show()</code></pre>
  <h3>기계학습, 딥러닝, 인공신경망 <small>p.117</small></h3>
  <div class="nest" role="img" aria-label="인공지능이 기계학습을, 기계학습이 딥러닝을 포함한다"><span>인공지능</span><div><span>기계학습</span><div>딥러닝</div></div></div>
  <ul>
-  <li><b class="k">기계학습</b>: 규칙을 직접 프로그래밍하지 않고, 데이터에서 패턴을 기계가 <b>스스로 학습</b></li>
-  <li><b class="k">딥러닝</b>: 인간의 신경망을 본뜬 <b>인공신경망 기반</b> 기계학습</li>
-  <li><b class="k">인공신경망</b>: 신경 세포 <b>뉴런</b>의 신호 전달을 모방한 모델. 뉴런은 <b>수상돌기</b>로 자극을 받고, 신호가 기준치를 넘으면 전달한다</li>
+  <li><b class="k">인공지능</b> ⊃ <b class="k">기계학습</b> ⊃ <b class="k">딥러닝</b>: 딥러닝은 기계학습의 한 종류, 기계학습은 인공지능의 한 분야</li>
+  <li><b class="k">기계학습</b>: <b>명시적으로 규칙을 프로그래밍하지 않고</b>, 데이터로부터 의사 결정 패턴을 기계가 <b>스스로 학습</b></li>
+  <li><b class="k">딥러닝</b>: 컴퓨터가 사람처럼 생각하고 배울 수 있도록 하는 <b>인공신경망 기반</b> 기계학습 (기계학습 중 인간의 신경망을 본뜬 인공신경망을 구현한 것)</li>
+  <li><span class="src">PPT 9차시</span>인공지능 = 사람처럼 판단하는 컴퓨터 기술 전체 · 기계학습 = 데이터에서 규칙을 스스로 학습 · 딥러닝 = 층을 깊게 쌓은 인공신경망을 쓰는 기계학습. 선형회귀 = 뉴런 1개(y = 가중치 × 입력 + 편향), 딥러닝 = 뉴런을 층으로 쌓음</li>
+  <li><b class="k">인공신경망</b>: 신경 세포 <b>뉴런</b>의 신호 전달을 모방한 모델. 뉴런은 <b>수상돌기</b>로 자극을 받고, 신호가 기준치를 넘으면 전달한다. <span class="src">PPT</span>뉴런은 여러 자극을 받아 그 합이 기준치를 넘으면 다음 뉴런으로 신호를 전달 → 이를 본떠 만든 최소 단위가 퍼셉트론(인공 뉴런)</li>
   <li class="mut"><span class="src">PPT</span>교과서는 '뉴런'과 '퍼셉트론'을 섞어 쓴다. 인공신경망에서는 같은 뜻으로 보면 된다</li>
  </ul>
 
@@ -713,6 +1275,12 @@ plt.show()</code></pre>
  </tbody></table></div>
  <p class="warn">활성화 함수는 '값을 바꾸는 단계', 임계값은 '1/0을 정하는 기준'. 둘을 헷갈리지 않기.</p>
  <ul>
+  <li><span class="src">PPT 9차시</span><b>퍼셉트론 = 선형회귀 + 활성화 함수 + 임계값</b>: f(Σ 입력 × 가중치 + 편향) → 1 또는 0. 계산 1·2단계(곱하고 더하기)는 선형회귀와 같다(<b>가중치 = 기울기, 편향 = 절편</b>). 새로 추가된 것이 '활성화 함수'와 마지막 관문 '임계값'</li>
+  <li><span class="src">PPT</span>기울기 → 가중치: 입력이 결과에 주는 영향력. 입력이 여러 개라 입력마다 가중치가 하나씩 · 절편 → 편향: 입력과 상관없이 늘 더해지는 값. 합계를 전체적으로 올리거나 내려서 얼마나 쉽게 1(참)이 되는지 조절</li>
+  <li><span class="src">PPT</span>활성화 함수 = 신호의 총합을 출력값을 내기에 알맞은 형태로 바꿔 주는 함수("필터링 한 번"). 시그모이드는 교과서 94쪽 로지스틱 함수와 같은 모양. 이름보다 '합계를 바꾸는 단계'라는 역할이 중요</li>
+  <li><span class="src">PPT 직접 계산</span>입력 1, 0, 1 × 가중치 0.3, 0.8, 0.4, 편향 −0.2 → 0.3 + 0 + 0.4 − 0.2 = <b>0.5</b> → 활성화(음수면 0, 양수면 그대로) 0.5 → 임계값 0.4를 넘어 <b>1(참)</b> (교과서 그림은 편향 −0.1 → 0.6)</li>
+ </ul>
+ <ul>
   <li><span class="src">PPT</span>뉴런 ↔ 퍼셉트론: 여러 자극 = 입력값, 자극마다 다른 영향력 = 가중치, 기준치를 넘으면 전달 = 활성화 함수와 임계값, 다음 뉴런으로 = 출력값</li>
   <li><span class="src">PPT 8차시</span>선형회귀 = 뉴런 1개: <b>y = 가중치 × 입력 + 편향</b>. 기울기 → 가중치, 절편 → 편향, 오차 점수 → 손실</li>
   <li><span class="src">PPT 8차시</span>딥러닝의 뉴런 하나: 출력 = 활성화(가중치1×입력1 + 가중치2×입력2 + 가중치3×입력3 + 편향). 앞부분은 선형회귀와 같고 활성화가 새로 추가됨. 선형회귀는 공식으로 바로 계산, 딥러닝은 역전파로 학습</li>
@@ -725,18 +1293,20 @@ plt.show()</code></pre>
   <p class="mut" id="pcNote" style="margin:8px 0 0"></p>
  </div>
  <ul>
-  <li><span class="src">PPT</span>매점 예: 입력(먹고 싶다 1, 시간 1, 돈 1, 점심 0), 편향 −0.5, 임계값 0.5. A는 가중치 0.4·0.3·0.5·0.2 → 0.7 → 간다. B는 0.1·0.2·0.3·0.6 → 0.1 → 안 간다. <b>입력이 같아도 가중치가 다르면 결정이 달라진다.</b> 신경망은 이 가중치를 데이터로 스스로 정한다.</li>
+  <li><span class="src">PPT</span>매점 예: 입력(먹고 싶다 1, 시간 1, 돈 1, 점심 0), 편향 −0.5, 임계값 0.5. A는 가중치 0.4·0.3·0.5·0.2 → 0.7 → 간다. B는 0.1·0.2·0.3·0.6 → 0.1 → 안 간다. <b>입력이 같아도 가중치가 다르면 결정이 달라진다.</b> A는 '돈'과 '먹고자 하는 의지'를, B는 '점심 식사'를 중요하게 여김. 신경망은 이 가중치를 사람이 정하지 않고 데이터로 스스로 정한다. 활동: 간식을 먹고 싶은가? 다녀올 시간이 충분한가? 간식을 살 돈이 있는가? 먹고 나서 점심도 잘 먹을 수 있을까?(예 = 1, 아니요 = 0, 가중치 0~1)</li>
  </ul>
 
  <h3>단층에서 심층으로 <small>p.118–119</small></h3>
  <ul>
   <li>퍼셉트론 하나 = <b class="k">단층 퍼셉트론</b>. 복잡한 문제는 못 풂 → 여러 개를 연결한 <b class="k">다층 퍼셉트론</b></li>
-  <li>신경망 = <b class="k">입력층</b>(값이 들어옴) + <b class="k">은닉층</b>(사이에서 연산, 겉으로 안 보임) + <b class="k">출력층</b>(최종 예측)</li>
-  <li>은닉층이 여러 개 = <b class="k">심층 신경망</b>, 이를 쓰는 기계학습 = <b class="k">딥러닝</b></li>
+  <li>신경망 = <b class="k">입력층</b>(값이 들어옴) + <b class="k">은닉층</b>(입력층과 출력층 사이에서 여러 가지 연산. 우리는 넣는 값과 나오는 값만 보고 중간 계산은 겉으로 드러나지 않아 '숨겨진(은닉) 층') + <b class="k">출력층</b>(최종 예측)</li>
+  <li>은닉층이 여러 개 = <b class="k">심층 신경망</b>, 이를 쓰는 기계학습 = <b class="k">딥러닝</b>. 그림 II-17: 얕은 신경망과 심층 신경망</li>
+  <li><span class="src">PPT 9차시 흐름</span>① 퍼셉트론 하나는 직선 하나로 1 또는 0을 예측하고 정답과 비교 → ② 하지만 직선 하나로 나눌 수 없는 문제가 있다 → ③ 퍼셉트론을 여러 개 연결하면 앞 퍼셉트론의 0/1을 다음 퍼셉트론이 합쳐 문제를 푼다 → ④ 이렇게 연결한 층을 깊게 쌓아 학습하는 것이 딥러닝</li>
+  <li><span class="src">PPT</span>식물 데이터(정답이 있는 데이터): A(물 5, 햇빛 6, 잘 자람) · B(1, 5, 시듦) · C(5, 9, 시듦) · D(6, 4, 잘 자람) · E(9, 2, 시듦). 퍼셉트론 하나(가중치 물 1·햇빛 1, 편향 0, 임계값 7): A 11 → 1 ○ · B 6 → 0 ○ · C 14 → 1 <b>X</b> · D 10 → 1 ○ · E 11 → 1 <b>X</b></li>
   <li><span class="src">PPT</span>그래프 읽기: 표 한 줄 = 점 하나(식물 하나), 가로·세로 = 입력 2개(물, 햇빛), 점의 색 = 정답, 배경색 = 퍼셉트론의 예측, 경계 = 합계가 딱 7인 곳(직선). 선형회귀 그래프와 달리 가로·세로가 <b>모두 입력</b>. 식물이 물·햇빛 둘 다 적당할 때만 자라는 문제는 직선 하나로 못 나눈다(어떤 직선이든 틀린 점이 16~20개). 조건마다 퍼셉트론 4개를 두고, 다음 퍼셉트론이 4개가 모두 1일 때(합 4 > 3.5)만 1을 낸다</li>
   <li><span class="src">PPT</span>퍼셉트론을 나란히 놓으면 <b>층</b>, 층을 이으면 <b>신경망</b>. 그림의 동그라미 하나하나가 퍼셉트론이고 앞 퍼셉트론의 출력이 다음 퍼셉트론의 입력, 선마다 가중치가 있음</li>
   <li><span class="src">PPT 정리</span><b>딥러닝 = 퍼셉트론을 여러 층으로 쌓아, 앞 층의 출력이 다음 층의 입력이 되도록 한 신경망</b></li>
-  <li><span class="src">PPT 8차시</span>활성화 함수가 없으면 층을 쌓아도 결국 직선 1개</li>
+  <li><span class="src">PPT 8차시</span>활성화 함수가 없으면 층을 쌓아도 결국 직선 1개, 있으면 <b>꺾이고 휘어진 관계</b>도 나타낼 수 있다(활성화 없음: 점들을 못 따라감 / 있음: 꺾어서 따라감)</li>
   <li><span class="src">PPT 역사</span>퍼셉트론 하나는 AND·OR은 되지만 <b class="k">XOR</b>(둘 중 하나만 1일 때 1)은 직선 하나로 못 나눈다 → 다층이 필요한 이유 (III-01 연표 1969)</li>
  </ul>
  <div class="tw"><table class="t" style="max-width:380px"><thead><tr><th>입력 A, B</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead><tbody>
@@ -752,10 +1322,11 @@ plt.show()</code></pre>
   <li>크게 틀릴수록 크게 고친다. 예측(순전파)과 <b>반대 방향</b>이라 역전파. 그림 II-18: <b>순전파</b> = 순방향으로의 가중치 계산, <b>역전파</b> = 역방향으로의 가중치 계산</li>
   <li><span class="src">PPT</span>배우는 순서는 선형회귀와 같다: 손실 계산 → 경사 계산 → 경사하강법으로 조절 → 반복. 손잡이(가중치)가 2개냐 수백만 개냐의 차이</li>
   <li><span class="src">PPT</span>요리사 비유: 맛은 끝에서만 알 수 있으니, 손님의 "너무 짜요!"에서 출발해 한 칸씩 거꾸로 책임을 따진다</li>
-  <li class="mut">텐서플로: 구글 브레인이 2015년 공개한 딥러닝 오픈소스 라이브러리. 실험 1(원 모양 데이터, 500번 학습): 은닉층 0개(퍼셉트론 하나 = 직선 하나)는 못 나누고, 은닉층 1개·뉴런 4개면 원을 둘러싼다(뉴런 4개 = 식물의 퍼셉트론 ①~④). 손실 = 예측이 틀린 정도, 작을수록 좋음. (실험 2 나선형 데이터는 교과서 p.122라 범위 밖: 층을 깊게 쌓을수록 복잡한 모양을 표현하지만, 층이 많으면 학습 시간·데이터 양이 문제)</li>
+  <li class="mut">텐서플로: 구글 브레인이 2015년 공개한 머신러닝 및 딥러닝을 위한 오픈소스 라이브러리. TensorFlow Playground로 실험. 실험 1(원 모양 데이터, 500번 학습): 은닉층 0개(퍼셉트론 하나 = 직선 하나)는 못 나누고, 은닉층 1개·뉴런 4개면 원을 둘러싼다(뉴런 4개 = 식물의 퍼셉트론 ①~④). 손실 = 예측이 틀린 정도, 작을수록 좋음. 실험 2(교과서 p.122라 범위 밖이지만 수업에서 함, 나선(Spiral) 데이터 600번 학습): 은닉층 1개·뉴런 2개는 나선 일부만 따라가 손실이 큼, 은닉층 3개(뉴런 6·4·4개)는 나선을 따라 경계를 그려 손실 거의 0 → 층을 깊게 쌓을수록 더 복잡한 모양을 표현 = 딥러닝. 층을 아주 많이 쌓으면 항상 좋을까? → 학습 시간과 데이터 양을 생각</li>
  </ul>
 
  <h3>딥러닝의 활용 <small>p.120–121</small></h3>
+ <p class="mut">연속값의 예측이나 분류 같은 비교적 간단한 문제에도, 이미지 인식·음성 인식·자연어 처리 같은 복잡한 문제에도 쓰인다. 그림·글·코드를 만드는 데에도 쓰인다.</p>
  <h4>컴퓨터 비전 = 컴퓨터가 <b class="k">이미지를 보고 이해</b>하게 하는 분야</h4>
  <ul><li>시각의 원리를 연구하고 모방한다</li><li>자율 주행차 영상 인식(자동차·버스·사람·신호등을 분류해 보행자는 우선 배려, 자동차와는 차량 간격 유지), 판매 상품 자동 카테고리화(중고 거래 앱에 물건 사진을 올리면 카테고리 추천), 무인 편의점 구매 자동화(구매자 동작·상품 인식), 화질 개선(저해상도 → 고해상도 = <b class="k">슈퍼 레졸루션</b>, 스타워즈를 4K로)</li></ul>
  <h4>자연어 처리 = 컴퓨터가 사람의 <b class="k">언어를 분석·이해</b>하는 분야</h4>
@@ -781,6 +1352,13 @@ plt.show()</code></pre>
   <li>출력에서 입력층 방향으로 모델을 수정해 손실을 최소화하는 것이 오차 역전파이다. (<span class="bl">O</span>)</li>
  </ol></div>
  <div class="qz" data-set="s6" data-t="II-06 확인 문제"></div>
+ <details class="more"><summary>참고: 9차시 '추가 학습' (PPT에 시험 범위 아님이라고 표시)</summary>
+  <ul>
+   <li>교과서 방식: 합계 0.7 → 활성화 0.7 → 임계값 0.5 → 1. 넘었는지만 0/1로 다음 퍼셉트론에 전달</li>
+   <li>실제 딥러닝의 은닉층(Playground도 같음): 0.7을 그대로 다음 층으로. 0/1을 정하는 일은 마지막 출력층(분류)에서만</li>
+   <li>은닉층에서 0/1로 자르지 않는 이유: ① 가중치를 조금씩 고칠 수 있음(값이 조금씩 변해야 손실이 줄어드는 쪽을 알 수 있음, 경사하강법) ② 신호의 세기까지 전달(0.51과 5.0이 둘 다 1이 되면 차이가 사라짐) ③ 매끄러운 경계(렐루를 거친 꺾인 선들을 더하면 곡선에 가까운 경계, 실험 2의 나선)</li>
+  </ul>
+ </details>
  <p class="out">범위 밖: p.122–123(텐서플로 실험 2), 9차시 '추가 학습'</p>
 </div></section>
 
@@ -802,7 +1380,7 @@ plt.show()</code></pre>
 
  <h3>발전 과정 <small>p.145 + PPT</small></h3>
  <p class="key">1950년 이후 <b class="k">부흥과 쇠퇴</b>를 거듭. <b class="k">빅데이터 축적</b>과 <b class="k">컴퓨팅 처리 용량 증가</b>로 급격히 발전해 <b class="k">4차 산업혁명</b>을 이끄는 핵심 분야가 됨. 지금은 생활 곳곳에 활용되어 사회에 큰 변화를 가져왔고, AI의 <b>사회적 가치와 영향력</b>이 더욱 커지고 있다</p>
- <p class="mut">교과서 = 교과서 연표, PPT = 역사 PPT. 'PPT 자세히'에 수업 숫자가 있어요.</p>
+ <p class="mut">교과서 = 교과서 연표, PPT = 역사 PPT. 'PPT 자세히'에 수업 숫자가 있어요. PPT 전체 연대기: ① 태동기(1950–1997) 튜링 테스트 → 다트머스 → 퍼셉트론 → 첫 AI 겨울(1974) → 역전파 → 딥블루 ② 딥러닝 시대(2012–2024) 알렉스넷 → 알파고 → 트랜스포머 → 알파폴드2 → ChatGPT → 추론 모델</p>
  <div class="tl" id="tl"></div>
  <ul><li><span class="src">PPT</span>AI 기대의 흐름: 두 번의 겨울(1974~1980, 1980년대 후반)을 지나 지금(2026)이 가장 높다. 그다음은 계속 상승? 완만? 세 번째 겨울? (곡선은 그 시기의 기대·관심·투자를 나타낸 개념도이고, 점의 높이는 사건의 중요도가 아님)</li>
   <li class="mut"><span class="src">PPT</span>역사 PPT 제목: 세상을 바꾼 12가지 사건 (튜링 테스트 → 다트머스 → 퍼셉트론 → 첫 겨울 → 역전파 → 딥블루 → 알렉스넷 → 알파고 → 트랜스포머 → 알파폴드2 → ChatGPT → 추론 모델·에이전트)</li></ul>
@@ -916,6 +1494,7 @@ plt.show()</code></pre>
     <li>컴퓨터 조작 에이전트 "이 표를 신청서에 옮겨 줘": 화면 읽기 → 칸 찾기 → 클릭/입력</li>
    </ul></li>
   <li><b class="k">멀티 에이전트</b>: 여러 AI가 역할을 나눠 협업(축제 홍보 포스터: 총괄 에이전트가 일을 나누고 결과를 합침 + 조사(다른 학교 포스터 사례) · 디자인(문구와 일정 쓰기) · 검토(날짜/장소 오류 확인). 모둠 과제처럼). <b>역할 분담·동시 진행·서로 검토</b>로 더 꼼꼼·빠르고·정확. 단 계산량이 약 <b>15배</b>라 간단한 일엔 비효율</li>
+  <li class="mut"><span class="src">PPT</span>에이전트 시연: A 조사 맡기기 "우리 지역 축제 일정을 찾아 표로 정리해 줘" · B <b>바이브 코딩</b> "클릭하면 점수가 오르는 게임을 만들어 줘" → AI가 몇 단계를 거쳐 일하는지 세어 보기. 활동: 추수감사절 학급 파티 계획을 세울 때 에이전트에게 어떤 역할을 줄까?</li>
   <li class="mut"><span class="src">PPT</span>멀티 에이전트 사례
    <ul>
     <li>Anthropic 리서치(2025): 총괄 + 검색 3~5 + 보고서 작성 → 단일 에이전트보다 성능 90.2%↑(자체 평가)</li>
@@ -951,6 +1530,7 @@ plt.show()</code></pre>
     <li>윤리적 판단: 자율주행차가 사고를 피할 수 없다면? → 판단 기준에 대한 <b>사회적 합의</b> 필요. 로봇이 사람을 다치게 하면 누구 책임?</li>
    </ul></li>
   <li class="mut">사진 슬라이드: 엔비디아 휴머노이드 로봇, 팝콘을 담는 로봇</li>
+  <li class="mut"><span class="src">PPT</span>투표 활동 '로봇에게 맡길 수 있는 일 vs 불안한 일': 설거지, 빨래 개기, 택배 배달, 급식 배식, 무거운 짐 나르기, 노약자 돌봄, 아이 돌보기, 수업 보조. 생각해 보기: 이런 AI와 함께 살아갈 미래 사회는 어떤 모습일까?</li>
   <li class="mut">어디까지 왔나
    <ul>
     <li>실험·예약: 가정용 휴머노이드 1X 네오(2만 달러, 예약 중, 2026년 배송 예정, 어려운 일은 원격 조종)</li>
@@ -1025,6 +1605,20 @@ plt.show()</code></pre>
   <li>결정계수 = 상관계수², 0.7 이상 잘 / 0.3~0.7 어느 정도 / 0.3 미만 잘 못</li>
   <li>꼭짓점 = −b ÷ 2a</li>
  </ul>
+ <h3>포함관계</h3>
+ <ul>
+  <li><b>인공지능 ⊃ 기계학습 ⊃ 딥러닝</b> (AI = 사람처럼 판단하는 컴퓨터 기술 전체 · 기계학습 = 데이터에서 규칙을 스스로 학습 · 딥러닝 = 층을 깊게 쌓은 인공신경망을 쓰는 기계학습)</li>
+  <li>기계학습 ⊃ 지도학습 ⊃ k-최근접 이웃(분류)·선형회귀(예측) · 기계학습 ⊃ 비지도학습 ⊃ k-평균(군집화) · 강화 학습: 탐험과 이용</li>
+  <li>퍼셉트론 = 선형회귀(가중치 = 기울기, 편향 = 절편) + 활성화 함수 + 임계값 · 딥러닝 = 퍼셉트론을 여러 층으로</li>
+ </ul>
+ <h3>수행 코드</h3>
+ <ul>
+  <li>점검: <code>df.shape</code>(괄호 X) · <code>df.isnull().sum()</code> · <code>df.duplicated().any()</code> · 이상치는 <code>print(df)</code>로 직접</li>
+  <li>정리: <code>df = df.replace(180, 3)</code> · <code>df = df.dropna()</code> · <code>df = df.drop_duplicates()</code> · <code>df = df.drop('memo', axis=1)</code> (2개 이상은 <code>['a', 'b']</code>) → 꼭 <b>df =</b></li>
+  <li>저장: <code>df.to_csv('clean.csv', index=False, encoding='utf-8-sig')</code> → <code>files.download('clean.csv')</code></li>
+  <li>산점도: <code>plt.scatter(가로, 세로, color='green', s=100, marker='o')</code> · <code>xlabel</code>/<code>ylabel</code>/<code>title</code> · <code>plt.grid(True)</code>는 show 앞 · <code>plt.show()</code> · 한글은 0번 셀 koreanize</li>
+  <li>좋은 가설: X·Y 숫자 · 15개 이상 · "~일수록" · 공공데이터 있음 · 엑셀: 한 행 = 대상 하나, 한 열 = 값 하나, CSV UTF-8</li>
+ </ul>
  <h3>헷갈리는 짝</h3>
  <ul>
   <li>기울기(직선) ↔ 경사(오차 곡선)</li>
@@ -1046,6 +1640,7 @@ plt.show()</code></pre>
   <li>딥블루 3.5 : 2.5 · 알파고 4 : 1 · 알렉스넷 오류율 15.3% (2위 26.2%)</li>
   <li>survey (30, 4) → (30, 4) → (28, 4) → (27, 4) → (27, 3)</li>
   <li>−0.46 / 9.22 / R² 0.77 / 상관계수 −0.88 · MSE 1.99 / 0.27 / 3.14</li>
+  <li>박스오피스 기울기 2060.38 · 절편 −994369.94 · R² 0.64 · 후보 R²: 패딩·붕어빵 0.88, 물가·음식숙박 0.65, 스크린·관객 0.64, 생산자·소비자 0.64, 기온·습도 0.18</li>
   <li>일자리 710만(2016) ↔ 9,700만(2020) · 우편국 98% · 허수아비 30m · 멀티 에이전트 15배</li>
  </ul>
  <p class="out">범위 밖: p.14–15, 20–21, 80–82, 94, 96, 122–123, 149, 154–155, 167–169 · concat()·info()·boxplot·corr() · 7차시 후속탐구 · 9차시 추가 학습</p>
@@ -1064,7 +1659,7 @@ setHide(store.get('ai-hide',false));
 document.addEventListener('click',e=>{const k=e.target.closest('.bl, body.hide .k');if(k)k.classList.toggle('show')});
 
 const done=new Set(store.get('ai-done',[]));
-const prog=()=>{const n=done.size;$('#pbar').style.width=(n*10)+'%';$('#ptxt').textContent=n+' / 10 단원';$$('.dn').forEach(b=>{const on=done.has(b.dataset.s);b.setAttribute('aria-pressed',on);b.textContent=on?'다 봤어요 ✓':'다 봤어요'})};
+const prog=()=>{const n=done.size;const N=$$('.dn').length;$('#pbar').style.width=(n/N*100)+'%';$('#ptxt').textContent=n+' / '+N+' 단원';$$('.dn').forEach(b=>{const on=done.has(b.dataset.s);b.setAttribute('aria-pressed',on);b.textContent=on?'다 봤어요 ✓':'다 봤어요'})};
 $$('.dn').forEach(b=>b.onclick=()=>{const s=b.dataset.s;done.has(s)?done.delete(s):done.add(s);store.set('ai-done',[...done]);prog()});
 prog();
 
@@ -1114,6 +1709,29 @@ s3:[
  ["to_csv에서 index=False를 빼면 다시 불러올 때 Unnamed: 0 열이 생긴다.","O","",OX],
  ["범주형 결측치는 평균으로, 연속형은 최빈값으로 대체한다.","X","반대",OX],
  ["상관계수의 절댓값이 0에 가까울수록 관계가 강하다.","X","1에 가까울수록 강함",OX]],
+sr:[
+ ["코랩 노트북 파일의 확장자는?",".ipynb","구글 드라이브에 자동 저장",['.csv','.ipynb','.png']],
+ ["런타임 연결이 끊기면 사라지는 것은?","올린 csv 파일","노트북(.ipynb)은 드라이브에 남음",['노트북(.ipynb)','올린 csv 파일']],
+ ["점검 함수 중 괄호 ( )를 붙이지 않는 것은?",".shape","",['.shape','.isnull().sum()','.duplicated().any()']],
+ ["import pandas as pd 셀을 실행하지 않고 read_csv를 실행하면?","NameError","pd가 무엇인지 모름",['NameError','FileNotFoundError','KeyError']],
+ ["파일 이름을 'Survey.csv'(대문자)로 쓰면?","FileNotFoundError","파일 패널의 이름 그대로",['NameError','FileNotFoundError','TypeError']],
+ ["survey.csv를 replace → dropna → drop_duplicates → drop 순으로 정리한 뒤 크기는?","(27, 3)","(30, 4) → (30, 4) → (28, 4) → (27, 4) → (27, 3)",['(30, 4)','(28, 4)','(27, 4)','(27, 3)']],
+ ["df.replace(180, 3)만 실행해도 df 안의 180이 3으로 바뀐다.","X","df = df.replace(180, 3)",OX],
+ ["drop('memo', axis=1) 셀을 두 번 실행하면?","KeyError","이미 지운 열",['KeyError','NameError','아무 일 없음']],
+ ["to_csv의 encoding='utf-8-sig'는 무엇을 위한 것?","엑셀에서 한글이 안 깨지게","index=False는 행 번호 빼기",['행 번호 빼기','엑셀에서 한글이 안 깨지게','파일 이름 정하기']],
+ ["plt.scatter(df['phone'], df['sleep'])에서 df['phone']이 놓이는 곳은?","가로축","scatter(가로, 세로)",['가로축','세로축','제목']],
+ ["그래프에 눈금선을 표시하는 코드는?","plt.grid(True)","show() 앞에 작성",['plt.grid(True)','plt.show()','plt.title()']],
+ ["marker='^'의 점 모양은?","세모","'o' 동그라미, 's' 네모, '*' 별, 'x' 엑스",['동그라미','네모','세모','별']],
+ ["s=100처럼 점 크기 숫자에는 따옴표를 붙인다.","X","문자열만 따옴표: color='green'",OX],
+ ["그래프의 한글이 □□로 보이는 원인은?","0번 글꼴 셀을 실행하지 않음","koreanize-matplotlib",['plt.show()를 빠뜨림','0번 글꼴 셀을 실행하지 않음','열 이름 오타']],
+ ["그래프 대신 <matplotlib… object at …> 글자가 나오는 원인은?","plt.show()를 빠뜨림","",['plt.show()를 빠뜨림','0번 글꼴 셀을 실행하지 않음','marker 값 오류']],
+ ["예측할_x = 20을 넣었더니 수면이 −0.02시간. 이 예측을 믿을 수 있다.","X","데이터 범위(1~8시간) 밖",OX],
+ ["좋은 가설의 조건이 아닌 것은?","'~ 때문에'로 쓴다","'~일수록'으로",['X와 Y가 모두 숫자','데이터 15개 이상',"'~ 때문에'로 쓴다",'공공데이터가 있음']],
+ ["e-나라지표 파일 2개를 연도에 맞춰 하나로 합치는 것은?","데이터 통합","",['데이터 변환','데이터 통합','데이터 축소']],
+ ["주토피아2의 관객 수 7,705,702는 유난히 크므로 이상치로 고친다.","X","실제 값이라 그대로",OX],
+ ["지울 열이 2개 이상일 때 drop에 열 이름을 넣는 방법은?","대괄호로 묶기","drop(['지점', '지점명'], axis=1)",['쉼표로만 나열','대괄호로 묶기','drop을 한 번만 쓸 수 없음']],
+ ["결정계수 0.64는 이 수업 기준으로 직선이 데이터를?","어느 정도 설명","0.7 이상 잘 · 0.3~0.7 어느 정도 · 0.3 미만 잘 못",['잘 설명','어느 정도 설명','잘 설명하지 못함']],
+ ["엑셀에서 숫자 열에 쉼표 서식을 쓰면 '16,933,077'처럼 글자로 저장된다.","O","표시 형식을 '일반'으로",OX]],
 s4:[
  ["웹툰 독자가 다음 화를 결제할까?","분류","결제한다/안 한다",CP],
  ["내일 최고 기온은 몇 도일까?","예측","",CP],
@@ -1130,7 +1748,13 @@ s4:[
  ["반복문으로 같은 작업을 반복하면 저절로 배우는 것이 강화 학습이다.","X","환경과 상호작용하며 보상 최대화",OX],
  ["비지도학습을 할 때는 정답 데이터 없이 입력 데이터만 주면 된다.","O","PPT 10차시 OX",OX],
  ["\'몇 분 뒤 도착할까?\'(배달 도착 시간)는 분류 문제다.","X","답이 숫자 → 예측",OX],
- ["강화 학습의 보상은 행동 직후에만 주어진다.","X","바둑처럼 한참 뒤에 오기도 함",OX]],
+ ["강화 학습의 보상은 행동 직후에만 주어진다.","X","바둑처럼 한참 뒤에 오기도 함",OX],
+ ["인공지능, 기계학습, 딥러닝의 포함관계로 옳은 것은?","인공지능 ⊃ 기계학습 ⊃ 딥러닝","딥러닝은 기계학습의 한 종류",['딥러닝 ⊃ 기계학습 ⊃ 인공지능','인공지능 ⊃ 기계학습 ⊃ 딥러닝','기계학습 ⊃ 인공지능 ⊃ 딥러닝']],
+ ["PPT 10차시 한 줄 정리 '기계학습 ⊃ 지도학습 ⊃ ___'에 들어갈 알고리즘은?","k-최근접 이웃","정답이 있는 데이터에서 가까운 이웃으로 분류",['k-최근접 이웃','k-평균','탐험과 이용']],
+ ["번역 앱이 사람이 번역한 한국어-영어 문장 쌍으로 배운다.","지도학습","문장마다 정답 번역",T3],
+ ["청소 로봇이 부딪히면 감점, 먼지를 치우면 점수를 받으며 경로를 익힌다.","강화 학습","",T3],
+ ["온라인 게임 AI가 '이 플레이어는 불법 프로그램을 쓸까?'를 맞힌다.","분류","쓴다/안 쓴다",CP],
+ ["지도 앱이 '학교까지 버스로 몇 분?'을 맞힌다.","예측","",CP]],
 s5:[
  ["환자 의료 기록으로 질병 유무를 분류","k-최근접 이웃","",AL],
  ["강수량으로 우산 판매량을 예측 (p.99)","선형 회귀분석","",AL],
@@ -1154,6 +1778,10 @@ s6:[
  ["오차 역전파는 입력층에서 출력층 방향으로 고친다.","X","출력층 → 입력층",OX],
  ["숫자를 예측하는 모델의 손실함수로 MSE를 쓴다.","O","이진 분류는 이진 교차 엔트로피",OX],
  ["딥러닝은 지도·비지도·강화와 나란한 네 번째 유형이다.","X","세 유형 모두에 쓰는 두뇌",OX],
+ ["퍼셉트론 = 선형회귀 + 활성화 함수 + ___","임계값","가중치 = 기울기, 편향 = 절편",['임계값','경사','학습률']],
+ ["입력 1, 0, 1 / 가중치 0.3, 0.8, 0.4 / 편향 −0.2 / 임계값 0.4. 출력은?","1","합계 0.5 > 0.4 (PPT 9차시)",['0','1']],
+ ["식물 퍼셉트론(물 1·햇빛 1, 임계값 7)이 C(물 5, 햇빛 9, 정답 시듦)를 맞혔다.","X","14 > 7이라 1(잘 자람)로 틀림",OX],
+ ["은닉층을 '숨겨진 층'이라 부르는 이유는?","중간 계산이 겉으로 드러나지 않아서","",['층이 너무 많아서','중간 계산이 겉으로 드러나지 않아서','출력이 없어서']],
  ["무인 편의점이 구매자 동작과 상품을 인식","컴퓨터 비전","",CV],
  ["글을 보고 작성자의 감정을 예측 (감성 분석)","자연어 처리","",CV],
  ["저해상도 영상을 4K로 (슈퍼 레졸루션)","컴퓨터 비전","",CV],
@@ -1368,10 +1996,10 @@ const TL=[
  ['2012','알렉스넷','둘 다','제프리 힌튼 교수팀, 이미지넷 대회 압승 → 딥러닝 시대 개막','누가: 크리젭스키·서츠케버·힌턴(캐나다 토론토 대학) · 무엇을: GPU로 깊은 신경망 학습 · 왜 중요: 이후 AI 연구가 딥러닝 중심으로. 오류율 15.3% vs 2위 26.2%(10% 이상 낮춤, 인간 약 5%), 게임용 GPU 2개로 약 6일, 학습 이미지 120만 장. 논문 \'ImageNet Classification with Deep Convolutional Neural Networks\'. 이미지넷 대회 = 대규모 이미지 데이터셋을 정확히 인식하는 알고리즘 대회. GPU가 유리한 이유: 딥러닝은 단순한 곱셈·덧셈을 수억 번 반복. CPU는 코어 수십 개로 순서가 중요한 복잡한 일(운영체제, 한글·엑셀), GPU는 코어 수천 개로 같은 종류의 단순 계산을 한꺼번에(원래 게임 화면 픽셀 계산용). 시험지 1만 장 채점: 교수 4명 < 채점 도우미 1,000명. 사진: 엔비디아 젠슨 황·이재용·정의선 치맥 회동(2025.10).'],
  ['2014','GAN','교과서','생성적 적대 신경망, 이미지 생성 분야에 활용',''],
  ['2016','알파고','둘 다','딥마인드 알파고가 이세돌 9단에게 4 : 1 승리','데미스 허사비스가 이끄는 구글 딥마인드. 2016년 3월 서울에서 5번 대국. 스스로 대국하며 실력을 키우는 강화 학습으로 \'직관의 게임\' 바둑을 넘어섬(직관의 영역까지 넘봄). 바둑의 경우의 수 10^170 > 우주의 원자 수 10^80. 이세돌 9단(3국 패배 후 기자회견): "이세돌이 패배한 것이지, 인간이 패배한 것은 아니다".'],
- ['2017','트랜스포머','PPT','구글 연구진이 \'어텐션\'으로 문장을 이해하는 트랜스포머 발표 → LLM의 토대','구글 연구진 8명(아시시 바스와니 등), 논문 \'Attention Is All You Need\'. 어텐션 = 단어끼리의 관계를 한 번에 계산("그것은 고양이가 생선을 먹었다… 그것은 배고팠다"에서 \'그것\'이 \'고양이\'를 가리킴을 스스로 파악). 이전 RNN은 한 단어씩 차례로 → 느리고 문장이 길면 앞 내용이 흐려짐. 트랜스포머는 모든 단어를 한꺼번에 → 빠르고, 멀리 떨어진 단어도 바로 연결, 더 많은 데이터·파라미터 가능. GPT·클로드 등 대형 언어 모델(LLM)의 뼈대(GPT = Generative Pre-trained Transformer). 다음 단어 맞히기 활동: "비가 와서 우산을 ___" → 썼다 45%, 챙겼다 30%, 샀다 10%(예시 수치). 답이 확실한 문장일수록 답이 한 단어로 모임. LLM도 다음 단어를 확률로 예측하고, 그 단어를 붙여 또 다음 단어를 예측하며 한 단어씩 글을 이어 씀.'],
+ ['2017','트랜스포머','PPT','구글 연구진이 \'어텐션\'으로 문장을 이해하는 트랜스포머 발표 → LLM의 토대','구글 연구진 8명(아시시 바스와니 등), 논문 \'Attention Is All You Need\'. 어텐션 = 단어끼리의 관계를 한 번에 계산("그것은 고양이가 생선을 먹었다… 그것은 배고팠다"에서 \'그것\'이 \'고양이\'를 가리킴을 스스로 파악). 이전 RNN은 한 단어씩 차례로 → 느리고 문장이 길면 앞 내용이 흐려짐. 트랜스포머는 모든 단어를 한꺼번에 보고 모든 단어 쌍의 관련도를 동시에 계산 → 빠르고, 멀리 떨어진 단어도 바로 연결(\'나는 어제 도서관에서 빌린 책을 잃어버렸다\'의 \'나는\'과 \'잃어버렸다\'), 병렬 계산(GPU 수천 코어로 동시에 학습), 더 많은 데이터·파라미터 가능. GPT·클로드 등 대형 언어 모델(LLM)의 뼈대(GPT = Generative Pre-trained Transformer). 다음 단어 맞히기 활동: "비가 와서 우산을 ___" → 썼다 45%, 챙겼다 30%, 샀다 10%(예시 수치). 답이 확실한 문장일수록 답이 한 단어로 모임. LLM도 다음 단어를 확률로 예측하고, 그 단어를 붙여 또 다음 단어를 예측하며 한 단어씩 글을 이어 씀.'],
  ['2020','알파폴드2','PPT','단백질 구조 예측 대회에서 실험에 버금가는 정확도 → 50년 난제 해결','구글 딥마인드. 아미노산 서열만으로 3D 구조를 맞춤. 공개된 단백질 구조 2억 개+. 허사비스·점퍼 2024 노벨 화학상. AI가 과학 난제를 풂 → 신약 개발·생명과학 연구를 앞당김. 존 몰트(CASP 공동 창립자): "어떤 의미에서 이 문제는 풀렸다".'],
  ['2022','ChatGPT · 생성형 AI','둘 다','교과서: 2022~ 챗GPT, DALL-E 등 생성형 AI가 사회 많은 분야에 큰 영향','OpenAI(사진: 샘 올트먼 CEO)가 GPT-3.5 기반 대화형 AI를 무료 공개(2022.11.30). 전문가의 도구였던 AI를 누구나 말로 쓰게 됨 → 생성형 AI 열풍, 공부하고 일하는 방식을 바꾸기 시작. 공개 5일 만에 100만 명. 사용자 1억 명까지: ChatGPT 2개월, 틱톡 9개월, 인스타그램 30개월(역사상 가장 빠른 확산).'],
- ['2024','추론 모델 · AI 에이전트','PPT','GPT o1을 시작으로 답하기 전 스스로 생각하는 추론 모델, AI 에이전트 시대','OpenAI 등(o1 공개 후 여러 기업이 뒤따름). 문제를 단계별로 풀고 스스로 검토. 일반 모델: 질문 → 답 / 추론 모델: 질문 → 생각하기 → 검토 → 답 / AI 에이전트: 계획 → 실행 → 확인을 스스로 반복. 스스로 계획·실행하는 에이전트의 기반.']
+ ['2024','추론 모델 · AI 에이전트','PPT','GPT o1을 시작으로 답하기 전 스스로 생각하는 추론 모델, AI 에이전트 시대','OpenAI 등(o1 공개 후 여러 기업이 뒤따름). 문제를 단계별로 풀고 스스로 검토. 일반 모델: 질문 → 답 / 추론 모델: 질문 → 생각하기 → 검토 → 답 / AI 에이전트: 계획 → 실행 → 확인을 스스로 반복. o1 공개 발표(2024.9): 답하기 전에 더 오래 생각하도록 설계. 스스로 계획·실행하는 에이전트의 기반.']
 ];
 $('#tl').innerHTML=TL.map(e=>'<div class="ev"><span class="y">'+e[0]+'</span><b>'+esc(e[1])+'</b><span class="s">'+e[2]+'</span><p>'+esc(e[3])+'</p>'+(e[4]?'<details><summary>PPT 자세히</summary>'+esc(e[4])+'</details>':'')+'</div>').join('');
 }
