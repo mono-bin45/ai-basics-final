@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인공지능 기초 기말 정리</title>
+<meta name="claude:search" content="고등학교 인공지능 기초 기말고사 대비 인터랙티브 정리 노트. 교과서 단원 순서대로 수업 PPT 내용을 붙여 요점을 정리하고, 핵심어 가리기, O/X·객관식 확인 문제, 퍼셉트론 계산기, 경사하강법 시뮬레이터, 선형회귀 예측기, k-최근접 이웃 예제로 스스로 점검한다. 단권화 노트, 요약 정리, 시험 공부 자료.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c3b42">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI 기말정리">
+<style>
+/* VOICE everyday: 시험 공부용 단권화 노트, 차분하지만 단원별로 또렷하게
+   IDEA 교과서의 단원 색 인덱스 탭(I 민트, II 분홍, III 노랑)을 그대로 빌린 정리 노트
+   PICTURE 첫 화면의 시험 범위 지도: 단원별 교과서 쪽수와 연결된 PPT를 탭 카드로
+   COLOUR 흰 바탕, 짙은 청록 머리띠, 단원색 민트 #0fae96 / 분홍 #e8496f / 노랑 #f2a100
+   TYPE Pretendard 800 제목 + Pretendard 본문
+   LAYOUT 제목 가로 + 범위 지도 3열(폰은 1열), 아래로 단원 띠가 이어짐 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121419);--ink:light-dark(#1b1e27,#eceef3);--mut:light-dark(#596070,#a5abb9);--line:light-dark(#e3e5ea,#2b2f39);--card:light-dark(#f5f6f8,#1b1e25);--mask:light-dark(#c9ced8,#3b404c);--hi:light-dark(#fff1a6,#4d4100);--hd:light-dark(#0c3b42,#0a2a30);--ok:light-dark(#178a4b,#4fd18b);--okb:light-dark(#e2f6ea,#123522);--no:light-dark(#d23b3b,#ff7676);--nob:light-dark(#fde6e6,#3a1515);--on:light-dark(#ffffff,#111318);--or:light-dark(#e07b00,#ffb04d);--tl:light-dark(#0b9a85,#3dd6bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+.u1{--c:light-dark(#0b9a85,#3dd6bd);--cb:light-dark(#e2f6f2,#0f2f2a);--pb:light-dark(#eefaf8,#132622)}
+.u2{--c:light-dark(#d93a62,#ff7d9b);--cb:light-dark(#fde7ed,#36161f);--pb:light-dark(#fff2f5,#2a151b)}
+.u3{--c:light-dark(#c77f00,#ffc23d);--cb:light-dark(#fff1cf,#332709);--pb:light-dark(#fff8e6,#29210d)}
+.k{font-weight:700}
+body.hide .k:not(.show),.bl:not(.show){color:transparent;background:var(--mask);border-radius:4px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.hide .k.show,.bl.show{background:var(--hi);border-radius:4px}
+code,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px}
+code{background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #5b8def;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--hd);color:#fff;padding:28px max(5vw,16px) 30px}
+.top .in{max-width:1180px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.top .lead{margin:0 0 18px;color:#cfe6e8;max-width:62ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.tbtn{min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.tbtn[aria-pressed=true]{background:#fff;color:#0c3b42}
+.prog{display:flex;align-items:center;gap:10px;color:#cfe6e8;font-size:15px}
+.bar{width:140px;height:10px;border-radius:99px;background:#ffffff33;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .3s}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tab{background:var(--cb);color:var(--ink);border-radius:4px 16px 16px 16px;padding:16px;position:relative;margin-top:22px}
+.tab::before{content:attr(data-u);position:absolute;top:-22px;left:0;height:24px;padding:2px 16px 0;border-radius:10px 10px 0 0;background:var(--cb);font-weight:800;color:var(--c);font-size:14px}
+.tab h2{font-size:18px;margin:0 0 10px;line-height:1.3}
+.tab a{display:block;text-decoration:none;color:inherit;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.tab a:hover b{text-decoration:underline}
+.tab a b{display:block;font-size:16px}
+.tab a span{display:block;font-size:13px;color:var(--mut)}
+.tab a em{font-style:normal;font-size:13px;color:var(--c);font-weight:700}
+.top .note{margin:16px 0 0;font-size:14px;color:#cfe6e8}
+@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}}
+.nv{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.nv a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:99px;background:var(--card)}
+.nv a.on{background:var(--ink);color:var(--bg)}
+@media(max-width:899px){.nv{position:static}}
+</style>
+<header class="top">
+ <div class="in">
+  <h1>인공지능 기초 기말 정리</h1>
+  <p class="lead">교과서 순서대로 따라가며, 같은 내용을 다룬 수업 PPT를 바로 옆에 붙였습니다. 굵은 핵심어는 가려 놓고 눌러서 확인할 수 있고, 단원마다 확인 문제가 있습니다.</p>
+  <div class="ctl">
+   <button class="tbtn" id="hideBtn" type="button" aria-pressed="false">핵심어 가리기</button>
+   <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">다 본 단원 0 / 10</span></div>
+  </div>
+  <div class="map">
+   <div class="tab u1" data-u="I">
+    <h2>인공지능의 이해</h2>
+    <a href="#s1"><b>I-01 인공지능의 개념과 특성</b><span>교과서 p.10–13 (14·15 제외)</span><em>PPT 역사: 튜링 테스트·다트머스</em></a>
+    <a href="#s2"><b>I-02 인공지능과 문제 해결</b><span>교과서 p.16–19 (20·21 제외)</span><em>교과서만</em></a>
+   </div>
+   <div class="tab u2" data-u="II">
+    <h2>인공지능과 학습</h2>
+    <a href="#s3"><b>II-02 데이터 가공과 핵심 속성 추출</b><span>p.70–83 (+중복값, 코드 일부 제외)</span><em>PPT 수행평가 1·2·4·5차시</em></a>
+    <a href="#s4"><b>II-03 기계학습의 유형</b><span>p.84–91</span><em>PPT 10·11차시</em></a>
+    <a href="#s5"><b>II-04 기계학습 알고리즘</b><span>p.92–99 (94·96 제외)</span><em>PPT 3·5·8·10·11차시 (선형회귀·경사하강법)</em></a>
+    <a href="#s6"><b>II-06 인공신경망과 딥러닝</b><span>p.116–121 (122·123 제외)</span><em>PPT 9차시, 8차시 후반, 역사</em></a>
+   </div>
+   <div class="tab u3" data-u="III">
+    <h2>인공지능의 사회적 영향</h2>
+    <a href="#s7"><b>III-01 발전과 사회 변화</b><span>p.144–148</span><em>PPT 역사 (12가지 사건)</em></a>
+    <a href="#s8"><b>III-02 삶과 직업</b><span>p.150–153</span><em>교과서만</em></a>
+    <a href="#s9"><b>AI의 미래</b><span>교과서 밖, 수업 내용</span><em>PPT 이론 2차시</em></a>
+    <a href="#s10"><b>III-04 인공지능 윤리</b><span>p.162–166 (활동·167~169 제외)</span><em>교과서만</em></a>
+   </div>
+  </div>
+  <p class="note">시험범위표는 I-01을 p.10~21, II-03을 p.84~99, III-01을 p.144~155로 묶어 적었지만, 교과서에서는 각각 I-01·I-02, II-03·II-04, III-01·III-02 두 단원입니다. 맨 끝에 <a href="#s11" style="color:#ffd23f">시험 직전 한 장 요약</a>.</p>
+ </div>
+</header>
+<nav class="nv scroll" id="nav">
+ <a href="#s1">I-01</a><a href="#s2">I-02</a><a href="#s3">II-02 데이터</a><a href="#s4">II-03 유형</a><a href="#s5">II-04 알고리즘</a><a href="#s6">II-06 신경망</a><a href="#s7">III-01 발전</a><a href="#s8">III-02 직업</a><a href="#s9">AI의 미래</a><a href="#s10">III-04 윤리</a><a href="#s11">한 장 요약</a>
+</nav>
+
+<style>
+.sec{padding-bottom:40px}
+.sh{background:var(--cb);padding:26px max(5vw,16px) 20px}
+.sh .in,.bd{max-width:1180px;margin:0 auto}
+.bd{padding:0 max(5vw,16px)}
+.sh h2{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:2px 0 12px;font-weight:800}
+.sh .uc{font-weight:800;color:var(--c);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tg{font-size:13px;padding:4px 11px;border-radius:99px;border:1.5px solid var(--c);white-space:nowrap}
+.tg.p{background:var(--c);color:var(--on);font-weight:700}
+.dn{margin-left:auto;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--c);background:var(--bg);cursor:pointer;font-weight:700}
+.dn[aria-pressed=true]{background:var(--c);color:var(--on)}
+h3{font-size:22px;line-height:1.3;margin:30px 0 10px;letter-spacing:-.01em}
+h3 small{font-size:14px;font-weight:600;color:var(--c);margin-left:6px}
+h4{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:1.2em}
+li{margin:3px 0}
+.g2,.g3,.g4{display:grid;gap:12px;margin:12px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card .ex{font-size:15px;color:var(--mut)}
+.ppt{background:var(--pb);border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:14px;padding:14px 16px;margin:14px 0}
+.pl{display:inline-block;font-size:13px;font-weight:800;color:var(--on);background:var(--c);border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.mut{color:var(--mut);font-size:15px}
+.out{font-size:14px;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
+.def{font-size:17px;border-radius:12px;padding:12px 16px;background:var(--cb);margin:10px 0}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.t th{font-size:14px;color:var(--mut);font-weight:700;background:var(--card)}
+.nw{white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.flow i{font-style:normal;color:var(--c);font-weight:800}
+@media(max-width:600px){table.t{font-size:13px}.t th,.t td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:700}}
+.qz{margin:14px 0;display:grid;gap:8px}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qh b{font-size:17px}
+.qh .sc{font-size:14px;color:var(--mut)}
+.qh button{margin-left:auto;min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.q{background:var(--card);border-radius:12px;padding:12px 14px}
+.q p{margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{min-height:44px;padding:6px 15px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.opts button:hover{border-color:var(--c)}
+.opts button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.q .ex{display:none;margin:8px 0 0;font-size:15px;color:var(--mut)}
+.q.done .ex{display:block}
+.blk{background:var(--card);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:16px}
+.blk b.t30{display:block;font-size:14px;color:var(--c);margin-bottom:4px}
+.blk ol{margin:0;padding-left:1.3em}
+.blk li{margin:6px 0}
+</style>
+
+<!-- ===================== I-01 ===================== -->
+<section class="sec u1" id="s1">
+ <div class="sh"><div class="in">
+  <div class="uc">I-01</div>
+  <h2>인공지능의 개념과 특성</h2>
+  <div class="tags"><span class="tg">교과서 p.10–13</span><span class="tg p">PPT 역사 1·2번 사건</span><button class="dn" data-s="s1" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <h3>생각 열기 <small>p.10</small></h3>
+  <p class="mut">집 안 인공지능 기기: 냉장고(바코드 인식 → 음식 종류·브랜드·제조 일자 고려해 온도 스스로 설정), 로봇 청소기(공간 형태·장애물 인식 → 청소 방향, 물걸레 강도 조정), AI 스피커(말 분석 → 뉴스·날씨, 음악 재생, 원격 제어), 공기 청정기(센서로 오염도 측정·제거).</p>
+
+  <h3>1. 인공지능의 개념 <small>p.11</small></h3>
+  <div class="def"><b class="k">인공지능(AI)</b> = 인간이 가진 지적 능력의 <b class="k">일부 또는 전체</b>를 <b class="k">컴퓨팅 시스템</b>으로 구현한 '인공적인 지능'</div>
+  <div class="g2">
+   <div class="card"><h4>인간의 지적 능력 4가지</h4><p><b class="k">인식</b> 능력 · <b class="k">학습</b> 능력 · <b class="k">추론</b> 능력 · <b class="k">문제 해결</b> 능력</p><p class="ex">컴퓨터도 사물·상황을 이해하고 학습해 의사 결정을 할 수 있다.</p></div>
+   <div class="card"><h4>지능 (용어)</h4><p>새로운 대상이나 상황에 부딪혀 그 <b class="k">의미를 이해</b>하고 <b class="k">합리적인 적응 방법</b>을 알아내는 지적 활동 능력</p></div>
+   <div class="card"><h4>어디에 쓰이나</h4><p>실생활 + 생성형 AI(챗봇), 자율 주행 자동차, 의료 진단 서비스 → <b class="k">지능정보사회</b>의 핵심. 과학 등 <b>학문 연구</b>에도 활용.</p><p class="ex">챗봇: 질문 이해 후 대답 / 자율 주행: 교통 상황·주변 차량 인식 / 의료: 진단·처방을 정확하고 빠르게</p></div>
+  </div>
+
+  <h3>2. 인공지능의 특성 <small>p.12</small></h3>
+  <div class="g4">
+   <div class="card"><h4>인식과 이해</h4><p>감각 기관(<b class="k">센서</b>)으로 외부 정보를 인식하고 주변 상황을 이해</p><p class="ex">예: AI 스피커가 목소리를 인식하고 내용을 해석</p></div>
+   <div class="card"><h4>학습</h4><p>판단·행동하려면 <b>미리 학습된 상태</b>여야 함. 사람은 독서·경험, AI는 <b class="k">기계학습</b>과 <b class="k">딥러닝</b></p></div>
+   <div class="card"><h4>추론</h4><p>학습을 거친 뒤 주어진 정보를 <b class="k">조합해 결론을 도출</b></p><p class="ex">예: 텍스트·음성·표정·데이터로 사람의 감정을 추론</p></div>
+   <div class="card"><h4>자율성</h4><p>주변 환경을 인식·판단해 행동하는 <b class="k">의사 결정을 스스로</b> 하는 능력. 빠른 처리 덕분에 인간 개입이 줄고 자율성이 늘어남</p><p class="ex">예: 자율 주행차가 속도·가속·교차로 탐색·차선 변경·신호 대응을 인간 개입 없이 결정</p></div>
+  </div>
+  <div class="qz" data-set="feat" data-t="어떤 특성일까?" data-o="인식과 이해|학습|추론|자율성"></div>
+
+  <h3>3. 컴퓨터의 지능적 판단: 튜링 테스트 <small>p.13</small></h3>
+  <div class="g2">
+   <div class="card">
+    <p>초기 학자들은 인간처럼 행동하는 AI를 만들고자 했다.</p>
+    <ul>
+     <li><b class="k">1936년</b> 앨런 튜링: 컴퓨터가 인간의 지능을 흉내 낼 수 있다고 보고 <b class="k">튜링 머신</b> 발표</li>
+     <li><b class="k">1950년</b>: 컴퓨터가 사람처럼 생각할 수 있다며 지능 판단법 <b class="k">튜링 테스트</b> 제안</li>
+    </ul>
+    <h4>튜링 테스트 방법</h4>
+    <ol style="margin:0;padding-left:1.3em">
+     <li>칸막이를 두고 한 방엔 <b>사람</b>, 다른 방엔 <b>컴퓨터</b>가 질문에 답한다.</li>
+     <li>방 밖의 <b class="k">판정관</b>은 어느 방에 사람이 있는지 모른다.</li>
+     <li>판정관이 둘을 <b class="k">구별하지 못하거나</b> 컴퓨터를 인간으로 판단하면 → 그 컴퓨터는 <b class="k">지능을 가진 것</b>으로 판단(통과).</li>
+    </ol>
+   </div>
+   <div class="card">
+    <h4>앨런 튜링 (1912~1954)</h4>
+    <p>영국의 수학자·논리학자. 계산기가 어디까지 논리적으로 작동할 수 있는지 최초로 실험. 컴퓨터 공학·정보 공학의 이론적 토대를 마련. (PPT: '컴퓨터 과학의 아버지')</p>
+    <h4>'인공지능'이라는 용어</h4>
+    <p><b class="k">1956년 다트머스 회의</b>에서 <b class="k">존 매카시</b>, 마빈 민스키, 클로드 섀넌 등이 만든 용어.</p>
+   </div>
+  </div>
+  <div class="ppt"><span class="pl">PPT · 역사 1·2</span>
+   <div class="g2" style="margin:4px 0 0">
+    <div><h4>1950 튜링, 「계산 기계와 지능」</h4><ul><li>첫 문장: "기계는 생각할 수 있는가?" (Can machines think?)</li><li>'인공지능'이라는 말이 생기기 전, 기계 지능 판정법을 처음 제시 → AI 연구의 첫 출발점, 평가 기준이 됨</li><li>진행: 심사위원이 <b>채팅(글)으로만</b> 질문 → 사람인 척 답함 → 컴퓨터를 못 맞히면 '생각한다'고 인정</li><li>토론: 지시 한 줄로 사람 흉내가 가능한 지금, 튜링 테스트는 아직 의미가 있을까?</li></ul></div>
+    <div><h4>1956 다트머스 회의</h4><ul><li>존 매카시 외 3인(민스키·섀넌·로체스터)이 공동 제안한 <b>여름 연구 모임</b></li><li>'인공지능' 이름을 처음 붙임 → AI가 하나의 <b>학문 분야로 출발</b></li><li>제안서: 2개월, 10명 연구 계획</li></ul></div>
+   </div>
+  </div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li>컴퓨터가 지닌 인공적인 지능을 <span class="bl">인공지능</span>이라고 한다.</li><li>앨런 튜링은 <span class="bl">튜링 테스트</span>에서 인간이 컴퓨터와 대화할 때 인간과 컴퓨터를 구분할 수 없으면 컴퓨터가 지능을 가졌다고 판단한다.</li></ol></div>
+  <div class="qz" data-set="ox1" data-t="O / X" data-o="O|X"></div>
+ </div>
+</section>
+
+<!-- ===================== I-02 ===================== -->
+<section class="sec u1" id="s2">
+ <div class="sh"><div class="in">
+  <div class="uc">I-02</div>
+  <h2>인공지능과 문제 해결</h2>
+  <div class="tags"><span class="tg">교과서 p.16–19</span><button class="dn" data-s="s2" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <h3>생각 열기 <small>p.16</small></h3>
+  <p class="mut">홀로 사는 70대 할머니가 집 안 AI 스피커에 위급 상황을 알림 → 스피커가 즉시 SOS 신호를 관련 기관에 보내 119 출동. 정부는 돌봄이 필요한 1인 가구 대상으로 설치 확대 방침.</p>
+  <h3>1. 인공지능이 우리 생활에 미치는 영향 <small>p.17</small></h3>
+  <div class="g2">
+   <div class="card"><p>전자 기기 속 AI는 <b>대화</b>로 요구를 처리하고, <b>센서</b>로 주변을 인식해 스스로 문제를 해결한다.</p><p>생활·교통·경제 등 <b class="k">거의 모든 산업 분야</b>에 적용되어 복잡한 문제를 빠르고 정확하게 해결. 앞으로는 일상 문제를 넘어 더 많은 곳에서 활용될 것.</p></div>
+   <div class="card"><h4>그림 I-2 AI와 함께 여행하기</h4><ul><li>냉장고: 음성 명령에 따라 식재료 스스로 주문 / AI 스피커: 여행 계획</li><li>자율 주행차: 목적지까지 이동 + 가족의 <b>감정을 인식·분석</b>해 환경 조정</li><li>카페·음식점: 로봇이 음료·음식 서빙 (일손 부족)</li><li>생성형 AI로 여행 느낌을 그림으로 표현</li></ul></div>
+  </div>
+  <div class="def"><b class="k">챗봇 서비스</b> = 사용자가 질문을 하면 인공지능이 답변하는 서비스. 생성형 인공지능(챗GPT, 바드, 큐: 등)이 해당.</div>
+
+  <h3>2. 다양한 학문 분야의 문제 해결 <small>p.18–19</small></h3>
+  <p>AI는 문제 요인을 <b class="k">예측하고 제어</b>하며, 문제 해결에 필요한 <b class="k">최적의 환경</b>을 제공해 긍정적 변화를 가져온다.</p>
+  <div class="g3">
+   <div class="card"><h4>생명 공학</h4><p><b class="k">유전자 분석</b>: 유전적 변이·질병 연관성 탐색. 화학적 특성 정보로 <b>새로운 화합물 설계</b> → 시간·비용 절감</p></div>
+   <div class="card"><h4>공학</h4><p><b>기계 공학</b>: 제조·생산 과정 최적화 → 생산성↑ 비용↓. <b>교통 공학</b>: 센서·환경 정보로 자율 주행, 교통 상황 예측으로 도로 네트워크 최적화</p></div>
+   <div class="card"><h4>예술</h4><p>일본 '호시신이치상'에서 AI가 쓴 소설이 1,450편 중 <b>1차 예심 통과</b>. 딥러닝으로 그림을 그리는 AI <b class="k">딥드림</b></p></div>
+   <div class="card"><h4>의학</h4><p><b class="k">질병 진단</b>, 병에 걸릴 확률 예측. 유럽 호흡기 학회: <b>목소리</b>로 코로나19 감염 여부를 진단하는 앱</p></div>
+   <div class="card"><h4>교육학</h4><p>개별 학습자의 <b>이해도 진단</b> → 적합한 콘텐츠 제공</p></div>
+   <div class="card"><h4>농업</h4><p><b class="k">스마트팜</b>: AI+빅데이터로 농작물 정밀 관리. AI 허수아비: 반경 30m 동물 감지 → 레이저·싫어하는 주파수로 쫓음</p></div>
+   <div class="card"><h4>법학</h4><p>판례를 정리해 공정·객관적 판결을 내리는 <b class="k">AI 판사</b>, 변론 근거 추천. 에스토니아: 주차 위반 티켓·자녀 수당 등 증거가 적은 사건에 AI 판결</p></div>
+   <div class="card"><h4>사회 과학</h4><p><b>경제 분야</b>: 과거 경제 데이터로 미래 경제 예측. 거래·부동산 데이터로 <b>부동산 가격 변동</b> 예측</p></div>
+   <div class="card"><h4>인문 과학</h4><p><b>글쓰기</b>: 자동 요약, 문장 완성. <b>문화유산 보존</b>: 이미지 분석·컴퓨터 비전으로 문서·미술품·유물 디지털 아카이브</p></div>
+  </div>
+  <div class="qz" data-set="field" data-t="어느 분야일까?" data-o="생명 공학|의학|농업|법학|사회 과학|인문 과학"></div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li><span class="bl">챗봇 서비스</span>는 사용자가 질문을 하면 인공지능이 답변하는 서비스이다.</li></ol></div>
+  <div class="qz" data-set="ox2" data-t="O / X" data-o="O|X"></div>
+ </div>
+</section>
+
+<!-- ===================== II-02 ===================== -->
+<style>
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;margin:12px 0}
+@media(max-width:760px){.pipe{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;flex-direction:column;gap:6px}
+.steps button{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.steps button[aria-pressed=true]{border-color:var(--c);background:var(--cb);font-weight:700}
+.pv{background:var(--card);border-radius:12px;padding:14px}
+.pv pre{background:var(--bg);border-radius:8px;padding:10px;margin:0 0 10px}
+.shape{font-size:28px;font-weight:800;color:var(--c)}
+.mt td,.mt th{font-family:ui-monospace,Menlo,monospace;font-size:14px;padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mt{border-collapse:collapse}
+.mt .gone td{text-decoration:line-through;opacity:.4}
+.mt .hit{background:var(--hi)}
+.mt .colx{opacity:.3;text-decoration:line-through}
+.corr{display:grid;grid-template-columns:5em minmax(0,1fr) 3.5em;gap:6px 10px;align-items:center;margin:10px 0;max-width:560px}
+.corr div{height:16px;border-radius:4px;background:var(--c)}
+</style>
+<section class="sec u2" id="s3">
+ <div class="sh"><div class="in">
+  <div class="uc">II-02</div>
+  <h2>데이터 가공과 핵심 속성 추출</h2>
+  <div class="tags"><span class="tg">교과서 p.70–83</span><span class="tg p">PPT 수행 1차시</span><span class="tg p">2차시</span><span class="tg p">4차시</span><span class="tg p">5차시</span><button class="dn" data-s="s3" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <h3>생각 열기 <small>p.70</small></h3>
+  <p class="mut">전교 회장·부회장이 생일 파티 공약 때문에 생년월일을 모았더니: 두 사람 모두에게 낸 학생(<b>중복</b>), 안 낸 학생(<b>빠진 응답</b>), 090103 · 2009/08/03 · 2009-09-31 · 2009년 1월 3일처럼 <b>형식이 제각각</b>. 즉시 쓸 수 없는 형태로 수집되는 일은 흔하다 → 본처리 전에 할 일이 필요.</p>
+
+  <h3>1. 데이터 전처리의 필요성과 유형 <small>p.71</small></h3>
+  <div class="g3">
+   <div class="card"><h4>이상치</h4><p><b class="k">정상 범주에서 벗어난 값</b></p><p class="ex">교과서: 키 973cm, 생일 2월 31일 / 수행: 스마트폰 사용 180(분을 시간 칸에) / 실습: 나이 288세</p></div>
+   <div class="card"><h4>결측치</h4><p><b class="k">기록상 빈칸</b>인 값 (코드에선 <code>NaN</code>)</p><p class="ex">교과서: 지하철역 일자별 이용자 수에서 특정 일자 누락, 생년월일에서 일자 없음 / 수행: 도현 sleep, 민준 phone</p></div>
+   <div class="card"><h4>중복값 <span class="mut">(수업에서 추가)</span></h4><p><b class="k">완전히 같은 행</b>이 두 번 이상 기록된 것</p><p class="ex">수행: 서준 1행과 12행이 같음 / 실습: 계약 번호 6이 두 파일에 모두 있음</p></div>
+  </div>
+  <div class="def"><b class="k">전처리</b> = 수집한 데이터를 목적에 따라 사용하려고 미리 가공하는 것. 사용 목적과 수집 상황에 따라 절차와 결과가 달라진다.</div>
+  <div class="g4">
+   <div class="card"><h4>데이터 변환</h4><p>표현 형태를 <b class="k">일관성 있게 통일</b>하는 등 사용에 적합한 형태로 바꿈</p><p class="ex">070103, 07/01/03, 2007/04/07, 2007년 6월 15일 → 20070103 …</p></div>
+   <div class="card"><h4>데이터 통합</h4><p>여러 출처에서 수집한 데이터를 <b class="k">하나로 합침</b></p><p class="ex">백화점.csv(귤 35) + 온라인 판매.csv(귤 150) → 매출 합계.csv(귤 185)</p></div>
+   <div class="card"><h4>데이터 정제</h4><p><b class="k">이상치 또는 결측치</b>를 수정하거나 제거</p><p class="ex">키 772 → 이상치, 빈칸 → 결측치</p></div>
+   <div class="card"><h4>데이터 축소</h4><p><b class="k">불필요한 데이터 제거</b> 또는 여러 데이터를 요약해 크기를 줄임</p><p class="ex">고객의 생일은 연중 마트 이용 횟수 예측에 영향 X → 생일 열 삭제</p></div>
+  </div>
+  <div class="qz" data-set="pre" data-t="어떤 전처리일까?" data-o="데이터 변환|데이터 통합|데이터 정제|데이터 축소"></div>
+
+  <h3>결측치·이상치 처리: 제거 vs 대체 <small>p.75</small></h3>
+  <div class="scroll"><table class="t stack"><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody>
+   <tr><td class="nw"><b class="k">제거</b></td><td>값을 신뢰할 수 없으면 해당 값 또는 해당 기록(행) 자체를 삭제</td></tr>
+   <tr><td class="nw"><b class="k">대체</b></td><td>재수집이 가능하면 다시 수집한 값으로, 어렵다면 <b class="k">최빈값</b>이나 <b class="k">평균</b> 등 추정치로 대체</td></tr>
+  </tbody></table></div>
+  <div class="g2">
+   <div class="card"><p><b>범주형</b>(소속 학년·반) → <b class="k">최빈값</b>으로, <b>연속형</b>(키·손 크기·BMI) → <b class="k">평균</b>으로 대체</p><p class="ex">연속형 데이터: 숫자로 측정된 데이터(키, 몸무게, 점수). 범주형 데이터: 몇 개 항목으로 나뉜 데이터(성별 남/여, 흡연 ○/×)</p></div>
+   <div class="card"><p>상황을 종합적으로 판단해 고른다. 결측치·이상치가 <b>그 자체로 유의미</b>하거나 고칠 필요가 없으면 <b class="k">함부로 제거·대체하지 않는다</b>.</p><p class="ex">5차시: 주토피아 2의 관객 수 7,705,702는 다른 영화보다 훨씬 크지만 <b>실제 값</b>이라 고치지 않음. 진단 결과 문제가 없으면 "없음"이 정답.</p></div>
+  </div>
+
+  <h3>2. 데이터 전처리 실습: 코드로 따라가기 <small>p.72–78 + 수행 1·2차시</small></h3>
+  <p>대량의 전처리는 <b class="k">프로그래밍을 통한 자동화</b>가 필수. 아래는 수행평가 survey.csv(30명의 스마트폰·수면 시간)를 정리한 순서입니다. 단계를 눌러 표가 어떻게 바뀌는지 보세요.</p>
+  <div class="pipe">
+   <div class="steps" id="pSteps"></div>
+   <div class="pv" id="pView"></div>
+  </div>
+  <div class="ppt"><span class="pl">PPT · 2차시 핵심 규칙</span>
+   <ul>
+    <li>정리 함수 4개는 모두 <b class="k">df = 로 다시 저장</b>해야 표가 바뀐다. <code>df.dropna()</code>만 쓰면 화면에 보여 주기만 하고 df는 그대로.</li>
+    <li><code>.replace()</code>는 값만 바꾸므로 shape 변화 없음 → <code>print(df.head())</code>로 확인.</li>
+    <li><code>.shape</code>만 괄호 없이. <code>df.shape()</code> → TypeError.</li>
+    <li><code>axis=1</code> 열 삭제 / <code>axis=0</code> 행 삭제(기본값). 같은 drop 셀을 두 번 실행하면 <b>KeyError</b>(이미 삭제됨).</li>
+    <li>정리 함수는 코랩 안의 <b>df만</b> 바꾸고 원본 survey.csv는 그대로 → 새 파일(clean.csv)로 저장해야 내려받을 수 있다.</li>
+    <li>함수를 실행할 때마다 df가 바뀌므로 셀은 <b>위에서부터 차례대로</b>.</li>
+   </ul>
+  </div>
+  <div class="scroll"><table class="t"><thead><tr><th>구분</th><th>코드</th><th>하는 일</th></tr></thead><tbody>
+   <tr><td rowspan="3" class="nw">점검</td><td class="nw"><code>df.shape</code></td><td>크기: 몇 행 몇 열인가 (30, 4)</td></tr>
+   <tr><td class="nw"><code>df.isnull().sum()</code></td><td>열마다 빈칸 개수. isnull(): 빈칸이면 True / sum(): True=1, False=0으로 더함</td></tr>
+   <tr><td class="nw"><code>df.duplicated().any()</code></td><td>완전히 같은 행이 하나라도 있나. duplicated(): 중복이면 True / any(): True가 하나라도 있으면 True</td></tr>
+   <tr><td rowspan="4" class="nw">정리</td><td class="nw"><code>df.replace(180, 3)</code></td><td>특정 값을 다른 값으로 (교과서: <code>replace({'남자':'남','여자':'여'})</code>로 표현 통일 = 데이터 변환)</td></tr>
+   <tr><td class="nw"><code>df.dropna()</code></td><td>빈칸이 있는 <b>행 전체</b> 삭제</td></tr>
+   <tr><td class="nw"><code>df.drop_duplicates()</code></td><td>같은 행은 처음 것만 남기고 삭제 (교과서: <code>subset='계약번호', keep='first'</code> = 첫 행을 정상으로 가정해 남김)</td></tr>
+   <tr><td class="nw"><code>df.drop('memo', axis=1)</code></td><td>지정한 행·열 삭제. 여러 열은 <code>drop(['지점','지점명'], axis=1)</code></td></tr>
+   <tr><td rowspan="4" class="nw">불러오기·저장</td><td class="nw"><code>import pandas as pd</code></td><td>판다스(데이터 분석 라이브러리, 유연한 데이터 구조와 도구)를 pd라는 별명으로</td></tr>
+   <tr><td class="nw"><code>files.upload()</code></td><td><code>from google.colab import files</code> 후 실행 → [파일 선택] 버튼</td></tr>
+   <tr><td class="nw"><code>pd.read_csv('survey.csv')</code></td><td>CSV를 데이터프레임으로 읽어 df에 저장 (xls·xlsx는 <code>read_excel</code>)</td></tr>
+   <tr><td class="nw"><code>df.to_csv('clean.csv', index=False, encoding='utf-8-sig')</code></td><td>index=False: 행 번호 저장 안 함(빼면 다음에 <b>Unnamed: 0</b> 열 생김) / utf-8-sig: 엑셀에서 한글 안 깨짐</td></tr>
+  </tbody></table></div>
+  <div class="g2">
+   <div class="card"><h4>데이터프레임</h4><p>행과 열로 이루어진 테이블 형태 자료 구조. <b>행</b> = 각각의 개별 관찰값, <b>열</b> = 관찰값의 특성 혹은 변수.</p></div>
+   <div class="card"><h4>이상치는 표를 보고 직접</h4><p>점검 함수 3개는 크기·빈칸·중복만 알려 준다. 이상치는 <code>print(df)</code>로 표를 보며 찾는다. (<code>df.head()</code>는 앞 5행만)</p></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h4>교과서 실습(의료비 예측)에서 발견한 문제 → 해결</h4>
+   <div class="scroll"><table class="t stack"><thead><tr><th>문제</th><th>전처리</th><th>코드</th></tr></thead><tbody>
+    <tr><td>성별이 '여', '남', '남자', '여자'로 제각각</td><td>데이터 변환</td><td><code>replace()</code></td></tr>
+    <tr><td>파일이 2개로 나뉨</td><td>데이터 통합 (중복·단위 불일치 확인)</td><td><span class="mut">concat() 범위 밖</span></td></tr>
+    <tr><td>계약 번호 중복</td><td>중복 확인·삭제</td><td><code>duplicated().any()</code>, <code>drop_duplicates()</code></td></tr>
+    <tr><td>BMI 빈칸 1개</td><td>데이터 정제 (12, 8) → (11, 8)</td><td><code>isnull().sum()</code>, <code>dropna()</code></td></tr>
+    <tr><td>288세 나이</td><td>데이터 정제 (200세 초과 제거)</td><td><span class="mut">boxplot·조건식 범위 밖</span></td></tr>
+    <tr><td>연락처·계약 번호(의료비와 무관)</td><td>데이터 축소 → 남은 9개 데이터를 저장</td><td><code>drop(axis=1)</code>, <code>to_csv(index=False)</code></td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="qz" data-set="fn" data-t="어떤 코드를 쓸까?" data-o=".shape|.isnull().sum()|.duplicated().any()|.replace()|.dropna()|.drop_duplicates()|.drop()"></div>
+
+  <div class="ppt"><span class="pl">PPT · 1차시 코랩과 CSV</span>
+   <div class="g2" style="margin:4px 0 0">
+    <ul>
+     <li><b>코랩</b>(Google Colaboratory): 설치 없이 브라우저에서 파이썬 실행. pandas·matplotlib 이미 설치. 노트북 파일 확장자 <b>.ipynb</b>, 구글 드라이브에 자동 저장</li>
+     <li>텍스트 셀(설명) / 코드 셀(코드 입력·실행) / 실행 결과는 셀 바로 아래</li>
+     <li>실행: ▶ 버튼 또는 Shift+Enter. 실행 순서 번호 [1], [2]</li>
+     <li>셀1(<code>import pandas as pd</code>)을 안 하고 셀2 실행 → <b>NameError</b>: name 'pd' is not defined</li>
+    </ul>
+    <ul>
+     <li><b>CSV</b> = Comma-Separated Values: 쉼표로 값을 구분한 표. 메모장은 쉼표 글자, 엑셀은 표</li>
+     <li>반드시 <b>UTF-8</b>로 저장(한글 안 깨짐). 아니면 UnicodeDecodeError</li>
+     <li><code>import … as</code>(별명), <code>from … import</code>(일부만) 두 방식</li>
+     <li>파일 이름 오타('survey', 'Survey.csv', 'survey (1).csv') → <b>FileNotFoundError</b></li>
+     <li>런타임이 끊기면 올린 .csv는 사라짐, .ipynb는 드라이브에 남음</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="ppt"><span class="pl">PPT · 4차시 엑셀 편집 = 사람이 하는 전처리</span>
+   <p>"한 행 = 하나의 대상, 한 열 = 하나의 값" 모양으로 바꿔야 코랩에서 분석 가능.</p>
+   <div class="flow"><span>① 위쪽 설명 행 삭제</span><i>→</i><span>② 아래쪽 출처·합계 행 삭제</span><i>→</i><span>③ 행/열 바꿈</span><i>→</i><span>④ 열 이름 짧게</span><i>→</i><span>⑤ CSV UTF-8로 저장</span></div>
+   <ul>
+    <li>합계 행을 남기면 <b>아주 큰 값(이상치)</b> 하나가 생겨 그래프가 망가짐</li>
+    <li>'음식 및 숙박'처럼 <b>눈에 안 보이는 특수 공백</b> → 코랩에서 열을 못 찾음(KeyError) → 띄어쓰기·기호 없는 짧은 이름</li>
+    <li>5번 가설: 생산자·소비자 물가 파일 2개를 <b>연도에 맞춰 하나로</b> = <b class="k">데이터 통합</b> (두 파일 기간이 같아야 함)</li>
+    <li>숫자 열 서식은 '일반'(쉼표·통화 서식이면 "16,933,077" 글자로 저장), 기호·단위(%, 원, ℃, -, △) 지우기, 숨긴 행·필터 해제, 기상청 원본은 cp949 → UTF-8로</li>
+    <li>네이버 데이터랩 값은 검색 횟수가 아니라 가장 많았던 주 = 100인 <b>상대값</b></li>
+   </ul>
+  </div>
+
+  <h3>3. 핵심 속성 추출 <small>p.78–79</small></h3>
+  <div class="def"><b class="k">데이터 축소</b> = 목표와 관련이 없는 데이터를 제거해 <b class="k">핵심 속성</b>만 남기는 과정 → 분석 <b>정확성 유지·향상</b>, <b>처리 시간</b> 감소, <b>저장 공간</b> 절약</div>
+  <div class="g2">
+   <div class="card"><h4>핵심 속성 찾는 법</h4><p>각 변수와 목표(의료비)의 관계를 시각화 → 뚜렷한 연관성이 보이면 핵심 속성, 안 보이면 제외.</p><p><b class="k">산점도</b> = 두 변수 간의 관계를 점으로 표현한 그래프. 눈으로 찾기 어려우면 수치로 → <b class="k">상관계수</b></p></div>
+   <div class="card"><h4>상관계수</h4><ul><li>두 변수 사이 <b>선형 관계의 강도</b>를 나타내는 통계적 척도</li><li><b class="k">−1 이상 1 이하</b>, <b class="k">절댓값</b>이 클수록 뚜렷</li><li>양수: 동시에 증가하거나 감소 / 음수: 한 변수가 증가하면 다른 변수는 감소</li><li>3차시: 스마트폰–수면 −0.88 → 뚜렷한 반비례</li></ul></div>
+  </div>
+  <p style="margin-top:8px"><b>의료비와의 상관계수</b> (교과서 과정 14): BMI가 가장 크다 → 핵심 속성</p>
+  <div class="corr">
+   <span>BMI</span><div style="width:75%"></div><b>0.75</b>
+   <span>자녀 수</span><div style="width:20%"></div><b>0.20</b>
+   <span>나이</span><div style="width:10%"></div><b>0.10</b>
+  </div>
+  <p class="mut">주의: 적은 표본이라 "BMI가 나이보다 의료비와 더 큰 연관"을 일반적인 사실로 받아들이면 안 됨.</p>
+  <div class="card"><h4>AI 읽을거리: 상자그림(Box Plot) <span class="mut">p.83 · PPT에는 없음</span></h4><p>이상치는 기준을 세우기 어려워 결측치보다 찾기 어렵고, 분야 전문성이 필요. 상자그림은 데이터의 0·25·50·75·100% 지점을 보여 줌. <b>IQR</b> = 75% 지점 − 25% 지점. 25% 지점보다 IQR의 1.5배 넘게 작거나, 75% 지점보다 1.5배 넘게 크면 이상치(상자 바깥 점).</p></div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li>이상치는 정상 범주에서 벗어난 값이고, 결측치는 기록상 빈칸인 값이다. (<span class="bl">O</span>)</li><li>데이터 <span class="bl">정제</span>는 수집된 데이터의 이상치 또는 결측치를 수정하거나 제거하는 작업이다.</li></ol></div>
+  <div class="qz" data-set="ox3" data-t="O / X" data-o="O|X"></div>
+  <details class="card" style="margin-top:12px"><summary><b>오류 해결 카드 모음 (1·2·5차시)</b></summary>
+   <div class="scroll"><table class="t stack"><thead><tr><th>화면에 보이는 것</th><th>원인</th></tr></thead><tbody>
+    <tr><td>NameError: name 'pd' / 'df' is not defined</td><td>위쪽(import / read_csv) 셀을 실행 안 함, 또는 런타임 끊김</td></tr>
+    <tr><td>FileNotFoundError</td><td>파일을 안 올렸거나 이름이 다름</td></tr>
+    <tr><td>TypeError: 'tuple' … not callable</td><td>shape 뒤에 괄호</td></tr>
+    <tr><td>AttributeError: … 'isnul'</td><td>함수 이름 오타</td></tr>
+    <tr><td>replace 후에도 180이 그대로 / 정리했는데 크기가 그대로</td><td>df = 를 빠뜨림</td></tr>
+    <tr><td>KeyError: "['memo'] not found in axis"</td><td>이미 삭제했거나 열 이름 오타</td></tr>
+    <tr><td>엑셀로 연 clean.csv의 한글이 깨짐</td><td>encoding='utf-8-sig' 빠짐</td></tr>
+    <tr><td>다시 불러오면 Unnamed: 0 열</td><td>index=False 빠짐 (또는 엑셀에서 제목 없는 열)</td></tr>
+    <tr><td>UnicodeDecodeError: 'utf-8' codec</td><td>CSV UTF-8로 저장하지 않음</td></tr>
+    <tr><td>SyntaxError / incomplete input</td><td>괄호·따옴표 짝이 안 맞음</td></tr>
+   </tbody></table></div>
+  </details>
+  <p class="out">범위 밖: <code>pd.concat()</code>, <code>df.info()</code>, <code>plt.boxplot()</code>·조건식 필터, <code>corr()</code> 코드, p.80–82 활동(혈색소).</p>
+ </div>
+</section>
+
+<!-- ===================== II-03 ===================== -->
+<style>
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+@media(max-width:760px){.tri{grid-template-columns:minmax(0,1fr)}}
+.tri h4{color:var(--c)}
+.tri dl{margin:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 8px;font-size:15px}
+.tri dt{color:var(--mut);font-weight:700}
+.tri dd{margin:0}
+.tri h4{font-size:20px}
+</style>
+<section class="sec u2" id="s4">
+ <div class="sh"><div class="in">
+  <div class="uc">II-03</div>
+  <h2>기계학습의 유형</h2>
+  <div class="tags"><span class="tg">교과서 p.84–91</span><span class="tg p">PPT 10차시</span><span class="tg p">11차시</span><button class="dn" data-s="s4" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <h3>생각 열기 <small>p.84 · PPT</small></h3>
+  <p class="mut">교과서: 말(입 모양 따라 하기)·놀이(도형 맞추기)·게임(테트리스)·코딩을 각각 다른 방법으로 배운다. PPT: <b>받아쓰기</b>(쓰고 정답과 맞춰 봄) = 지도, <b>플레이리스트</b>(분위기 비슷한 노래끼리 나눔) = 비지도, <b>테트리스</b>(해 보며 점수 오르는 법 익힘) = 강화.</p>
+  <p>PPT 10차시 시작 질문: 신경망은 가중치가 수천 개라 사람이 못 정함 → 예측하기 → <b>정답과 비교</b> → 가중치 고치기 → 반복. 그런데 정답이 없으면? → 그래서 학습 방법이 셋으로 나뉜다.</p>
+
+  <h3>1. 학습 방법에 따른 기계학습의 유형 <small>p.85 · 그림 II-5</small></h3>
+  <div class="tri">
+   <div class="card"><h4>지도학습</h4><p>문제와 <b class="k">정답을 모두 알려 주고</b> 공부시키는 방법</p><dl><dt>주는 것</dt><dd>속성 + 정답(레이블)</dd><dt>대표 작업</dt><dd><b class="k">분류, 예측</b></dd><dt>기준</dt><dd>정답과의 오차를 줄임</dd><dt>예</dt><dd>포도 색깔→당도 예측, 개·고양이 사진 구분, 스팸 메일</dd><dt>배운 것</dt><dd>선형회귀, k-최근접 이웃, 퍼셉트론·신경망</dd></dl></div>
+   <div class="card"><h4>비지도학습</h4><p><b class="k">답을 가르쳐 주지 않고</b> 공부시키는 방법</p><dl><dt>주는 것</dt><dd>속성만 (정답 없음)</dd><dt>대표 작업</dt><dd><b class="k">군집화</b> (구조·패턴 찾기)</dd><dt>기준</dt><dd>묶음 안의 거리를 줄임</dd><dt>예</dt><dd>비슷한 고객 묶기, 시청층 비슷한 동영상 그룹화, 함께 구매되는 상품</dd><dt>배운 것</dt><dd>k-평균</dd></dl></div>
+   <div class="card"><h4>강화 학습</h4><p><b class="k">보상</b>을 통해 상은 최대화, 벌은 최소화하는 방향으로 행위를 강화하는 학습</p><dl><dt>주는 것</dt><dd>보상 (행동하며 스스로 모음)</dd><dt>대표 작업</dt><dd>가장 좋은 행동(전략) 찾기</dd><dt>기준</dt><dd>보상을 늘림</dd><dt>예</dt><dd>플레이어 선택에 따라 점수가 달라지는 게임, 바둑</dd><dt>배운 것</dt><dd>탐험과 이용</dd></dl></div>
+  </div>
+  <p class="mut">PPT: 세 유형 모두 숫자로 된 목표가 있다. 줄이거나(오차, 거리) 늘리거나(보상).</p>
+
+  <h3>2. 지도학습 <small>p.86–87 · PPT 10차시</small></h3>
+  <div class="def"><b class="k">지도학습</b> = 정답 데이터가 포함된 입력 데이터에서 숨겨진 패턴·구조를 학습. '<b class="k">속성</b>'과 '<b class="k">정답</b>'을 함께 제공해 컴퓨터가 패턴을 파악하게 함 = 예시를 보여 주며 올바른 답 찾는 법을 가르침.</div>
+  <div class="g3">
+   <div class="card"><h4>속성 · 레이블 · 패턴</h4><p><b>속성</b>: 판단의 근거가 되는 특징(입력). 예: 영상 길이, 주제</p><p><b class="k">레이블</b>: <b>정답 데이터의 다른 이름</b>. 강아지 사진의 '강아지' 표시</p><p><b>패턴</b>: "짧은 축구 영상은 끝까지 본다"처럼 AI가 스스로 찾는 규칙</p></div>
+   <div class="card"><h4>분류</h4><p>기준에 따라 대상이 속할 <b class="k">집단을 결정</b>. 집단은 <b class="k">사전에 정의</b>되어 있어야 함.</p><ul><li><b class="k">이진 분류</b>: 두 범주 (스팸/정상, 마스크 착용 여부)</li><li><b class="k">다중 분류</b>: 세 개 이상 (과일 종류, 꽃 품종)</li><li>OCR(광학 문자 인식): 이미지 속 문자 → 텍스트. 다양한 글꼴·크기·스타일 문자 이미지 + 실제값(정답)으로 학습</li></ul></div>
+   <div class="card"><h4>예측</h4><p><b class="k">과거 데이터</b>를 이용해 미래를 짐작.</p><p>기온 → 아이스크림 판매량: 기온 = 속성 = <b class="k">독립변수</b>, 판매량 = 정답 = <b class="k">종속변수</b></p><p class="ex">독립변수: 다른 변수와 관계없이 독립적으로 변하고 다른 변수 값을 결정. 종속변수: 독립변수 변화에 따라 값이 결정. 예: 주당 운동 횟수→예상 수명, 시간→강수량, 인구→전기 이용량</p></div>
+  </div>
+  <p class="mut">교과서 로봇: 정답이 있는 데이터를 충분히 확보하기 어렵다면 지도학습 적용이 불가능할 수 있다. / 그림 II-6: 학습한 개·고양이 그림 → 새 그림을 "88% 확률로 개, 12% 확률로 고양이".</p>
+  <div class="ppt"><span class="pl">PPT · 10차시</span>
+   <p><b>정답이 종류이면 분류, 정답이 숫자이면 예측(회귀).</b> 헷갈리면 답을 직접 써 보기: '한다/안 한다, 개/고양이' → 분류, '몇 도, 몇 분, 몇 번' → 예측. 같은 앱이라도 무엇을 맞히느냐에 따라 달라짐.</p>
+   <p class="mut">하루 속 지도학습: 얼굴 잠금 해제, 쇼츠 추천, 사진 앱 자동 정리, 스팸 거르기, 배달 도착 시간, 포켓몬 능력치 → 모두 사람들이 남긴 '정답' 기록으로 배움.</p>
+  </div>
+  <div class="qz" data-set="cp" data-t="분류일까, 예측일까?" data-o="분류|예측"></div>
+
+  <h3>3. 비지도학습 <small>p.88 · PPT 11차시</small></h3>
+  <div class="def"><b class="k">비지도학습</b> = 입력 데이터에서 숨겨진 패턴·구조를 학습하되, 지도학습과 달리 <b class="k">레이블이 없는 데이터</b>를 이용. 대표 작업은 <b class="k">군집화</b> = 주어진 데이터를 비슷한 집단끼리 묶는 작업.</div>
+  <div class="scroll"><table class="t"><thead><tr><th>구분</th><th>분류</th><th>군집화</th></tr></thead><tbody>
+   <tr><td>학습 유형</td><td>지도학습</td><td>비지도학습</td></tr>
+   <tr><td>정답(레이블)</td><td>있음</td><td>없음</td></tr>
+   <tr><td>그룹</td><td>미리 정해져 있음</td><td>사전에 정의할 필요 없음 (기준 직접 제시 X)</td></tr>
+   <tr><td>목표</td><td>새 데이터를 기존 그룹 중 하나로</td><td>숨은 구조를 찾아 나눔. 집단 내는 비슷하게, 집단 간은 다르게</td></tr>
+   <tr><td>대표 알고리즘</td><td>k-NN</td><td>k-means</td></tr>
+   <tr><td>일상 예</td><td>스팸 메일 구분</td><td>플레이리스트 나누기 (그룹 이름은 사람이 나중에)</td></tr>
+  </tbody></table></div>
+  <div class="g2">
+   <div class="card"><h4>추천 시스템 = 군집 알고리즘의 대표 예</h4><p>쇼핑 앱이 결제·조회 품목을 보고 추천. <b class="k">협업 필터링</b>: A가 라면·콜라·생수, B가 라면·콜라를 샀다면 → B에게 <b>생수</b> 추천.</p></div>
+   <div class="card"><h4>PPT: 노래 추천은 둘 다 가능</h4><p>친구들의 '좋아함/별로' 정답으로 가까운 k명 다수결 → 지도(k-NN). 정답 없이 듣는 습관 비슷한 사람끼리 묶어 그 묶음이 많이 듣는 노래 추천 → 비지도(군집화). 실제 앱은 둘을 섞어 씀.</p></div>
+  </div>
+
+  <h3>4. 강화 학습 <small>p.89 · PPT 11차시</small></h3>
+  <div class="def"><b class="k">강화 학습</b> = 개체(에이전트)가 <b class="k">환경</b>과 상호작용하면서 <b class="k">보상을 최대화</b>하는 행동을 배우고 익히는 방법. 복잡한 환경에서 최적의 행동을 학습하는 데 유용.</div>
+  <div class="g2">
+   <div class="card"><h4>구성 요소 (그림 II-10)</h4><ul><li><b>에이전트</b>: 행동하는 주인공 (게이머, 강아지, 로봇)</li><li><b>환경</b>: 에이전트가 행동하는 세상 (게임, 집, 도로)</li><li><b>상태</b>: 지금 상황 (바둑판 모양)</li><li><b>행동</b> → 상태 변화와 <b>보상(상·벌)</b></li></ul><p class="ex">체스·바둑: 수를 둘 때마다 상태 변경, 이기고 지는 결과로 보상 → 행동 개선, 전략 훈련</p></div>
+   <div class="card"><h4>특징</h4><ul><li>정답을 알려 주지 않음. 보상은 '잘했다/못했다'만 알려 줌, 바둑처럼 <b>한참 뒤에</b> 오기도</li><li>지도·비지도보다 <b>구현이 어렵지만</b> 복잡하고 예측 어려운 환경에서도 잘 작동해 중요성↑</li><li><b class="k">RLHF</b>: 사람의 피드백을 이용한 강화 학습. 주관이 담긴 인간의 피드백을 모델 학습에 활용, 데이터 품질 개선 목적. 챗GPT 구현에 사용 ("어떤 대답이 더 마음에 드셨나요?")</li><li>활용: 게임·바둑, 자율 주행 시뮬레이션, 생성형 AI</li></ul></div>
+  </div>
+  <div class="ppt"><span class="pl">PPT · 반려견 훈련</span><p>'앉아!' → 우연히 앉으면 간식(보상), 딴짓하면 없음 → 반복하면 앉는 행동이 늘어남. 지도학습은 <b>예측→정답과 비교→가중치 고치기→반복</b>, 강화 학습은 <b>행동→보상 받기→행동 방식 고치기→반복</b>. 차이는 두 번째 단계.</p></div>
+  <div class="g2">
+   <div class="card"><h4>탐험과 이용 (균형이 핵심)</h4><p><b class="k">탐험</b>: 아직 알려지지 않은 행동을 시도해 새로운 정보를 얻음<br><b class="k">이용</b>: 이미 알려진 정보로 최선의 행동을 선택</p><p class="ex">미로 로봇: 탐험만 하면 출구를 못 찾고 방황 / 이용만 하면 아는 길만 따라가 가장 빠른 길을 못 찾음. 음악 앱이 가끔 새 장르를 섞는 이유.</p></div>
+   <div class="card"><h4>AI 읽을거리: 전략은 인간만의 것이 아니다 <span class="mut">p.91</span></h4><p>구글 딥마인드의 <b>DQN</b>(Deep Q-Network)이 강화 학습으로 아타리 <b>Breakout</b>(벽돌 깨기) 규칙을 스스로 배움. 처음엔 실패하다가 공을 벽돌 <b>뒤 공간에 침투</b>시키는 전략까지 구사. 결과는 「네이처」 게재.</p></div>
+  </div>
+  <div class="qz" data-set="type" data-t="어떤 학습 유형일까? (PPT 활동 + 교과서 활동)" data-o="지도학습|비지도학습|강화 학습"></div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li>지도학습은 주로 <span class="bl">분류</span>와 예측 문제에 사용된다.</li><li>학습 방법에 따라 지도학습과 <span class="bl">비지도</span>학습, <span class="bl">강화</span> 학습으로 구분할 수 있다.</li><li>도착한 메일이 스팸인지 구분하려면 <span class="bl">지도</span>학습으로 <span class="bl">분류</span> 모델을 생성해야 한다.</li><li>레이블 없는 이미지를 비슷한 것끼리 묶는 작업은 분류가 아닌 <span class="bl">군집화</span>이다.</li><li>강화 학습이란 개체가 <span class="bl">환경</span>과 상호작용하면서 <span class="bl">보상</span>을 최대화하는 행동을 배우고 익히는 것이다.</li></ol></div>
+  <div class="qz" data-set="ox4" data-t="O / X" data-o="O|X"></div>
+ </div>
+</section>
+
+<!-- ===================== II-04 ===================== -->
+<style>
+.wg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;background:var(--card);border-radius:14px;padding:16px;margin:12px 0}
+@media(max-width:760px){.wg{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:inherit;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on);font-weight:700}
+.big{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.1;color:var(--c);white-space:nowrap}
+.lbl{font-size:13px;color:var(--mut);font-weight:700}
+.log{font-size:14px;border-collapse:collapse;width:100%}
+.log td,.log th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.log th{color:var(--mut)}
+.msg{font-weight:700;margin:8px 0 0}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.pin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pin label{font-size:13px;color:var(--mut);font-weight:700;display:flex;flex-direction:column;gap:2px}
+.pin input,.pin select{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+@media(max-width:480px){.pin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pflow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.pflow div{background:var(--bg);border-radius:10px;padding:8px 10px;flex:1 1 120px}
+.pflow b{display:block;font-size:20px;color:var(--c)}
+</style>
+<section class="sec u2" id="s5">
+ <div class="sh"><div class="in">
+  <div class="uc">II-04</div>
+  <h2>기계학습 알고리즘: k-NN · 선형회귀 · k-평균</h2>
+  <div class="tags"><span class="tg">교과서 p.92–99 (94·96 제외)</span><span class="tg p">PPT 10차시 k-NN</span><span class="tg p">수행 3·5차시 선형회귀</span><span class="tg p">8차시 경사하강법</span><span class="tg p">11차시 k-평균</span><button class="dn" data-s="s5" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <p class="mut">생각 열기(p.92): 답이 포함된 데이터만 준다고 분류할 수 있는 게 아니라 <b>구체적인 학습 방법(알고리즘)</b>을 알려 줘야 한다. 분류 → k-NN, 예측 → 선형 회귀분석, 군집화 → k-평균.</p>
+
+  <h3>1. 분류 알고리즘: k-최근접 이웃(k-NN) <small>p.93 · PPT 10차시</small></h3>
+  <div class="def"><b class="k">k-최근접 이웃</b> = '가장 가까운 이웃'을 살펴 분류. 정답이 있는 데이터 중 새 데이터와 가장 가까운 이웃 <b>k개</b>를 찾아 <b>그중 많은 쪽</b>의 종류로 정함. 레이블 있는 데이터를 쓰므로 <b class="k">지도학습</b>.</div>
+  <div class="g2">
+   <div class="card"><h4>k와 하이퍼파라미터</h4><p>k = 고려할 <b class="k">이웃의 수</b> = <b class="k">하이퍼파라미터</b>: 학습으로 결정되지 않고 <b>사용자가 직접 설정</b>하는 값. 두 종류를 나눌 땐 동률이 없도록 보통 <b>홀수</b>. k값에 따라 성능이 크게 달라지므로 잘 조정해야 함.</p><p class="ex">다른 분류 알고리즘: 로지스틱 회귀분석, 의사결정트리, 나이브 베이즈, 서포트 벡터 머신(SVM)</p></div>
+   <div class="card"><h4>분류 방법 (동심원을 넓혀 가며)</h4><ol style="margin:0;padding-left:1.3em"><li>새 데이터를 중심으로 원을 그림</li><li>중심 유지한 채 원을 넓혀 들어오는 이웃을 살핌</li><li>k개가 들어오면 멈춤</li><li>k개 중 가장 큰 비중의 그룹으로 결정</li></ol><p class="ex">실제 구현: 새 데이터와 기존 데이터의 거리를 모두 구해 오름차순 정렬 후 k개. 가중치를 찾지 않고 데이터를 저장했다가 거리를 비교 → <b>데이터가 많을수록 느려짐</b>.</p></div>
+  </div>
+  <div class="wg">
+   <div><div class="fig" id="knnFig"></div></div>
+   <div>
+    <p class="lbl">교과서 예제 1 · PPT 활동: 새 동물 E(꼬리 12cm, 체중 10kg)</p>
+    <div class="chips" id="knnK"><button type="button" data-k="1" aria-pressed="true">k = 1</button><button type="button" data-k="3" aria-pressed="false">k = 3</button></div>
+    <div class="big" id="knnRes">개</div>
+    <table class="log" style="margin-top:10px"><thead><tr><th style="text-align:left">동물</th><th>꼬리, 체중</th><th>종류</th><th>E와 거리</th></tr></thead><tbody id="knnTb"></tbody></table>
+    <p class="mut" style="margin-top:8px">k = 1: 가장 가까운 B(개) → 개. k = 3: B(개)·D(개)·C(고양이) → 개 2 : 고양이 1 → 개. 두 결과는 같다. PPT 노래 추천(k = 3)도 좋아함 2 : 별로 1 → 추천.</p>
+   </div>
+  </div>
+
+  <h3>2. 예측 알고리즘: 선형 회귀분석 <small>p.95 · PPT 3·5·8차시</small></h3>
+  <div class="def"><b class="k">선형 회귀분석</b> = 회귀분석으로 속성과 레이블이 보이는 <b class="k">직선의 관계</b>를 밝히는 작업 → 새로운 속성값에 대응하는 레이블을 예측. 레이블이 포함된 데이터로 학습하므로 <b class="k">지도학습</b>. 예: 공부 시간(속성)으로 성적(레이블) 예측.</div>
+  <div class="g2">
+   <div class="card"><h4>직선의 식 y = ax + b <span class="mut">3차시</span></h4><table class="t"><tbody><tr><td class="nw"><b>y</b></td><td>알고 싶은 값 (sleep 수면 시간)</td></tr><tr><td class="nw"><b>x</b></td><td>기준이 되는 값 (phone 스마트폰 사용 시간)</td></tr><tr><td class="nw"><b>a 기울기</b></td><td><b class="k">x가 1 늘어날 때 y가 변하는 양</b></td></tr><tr><td class="nw"><b>b 절편</b></td><td><b class="k">x가 0일 때 y의 값</b></td></tr></tbody></table><p class="ex" style="margin-top:8px">점들 사이로 직선은 여러 개 그을 수 있다. 그중 점들의 흐름을 가장 잘 따라가는 직선 하나를 찾는 것이 선형회귀 = 가장 잘 맞는 a와 b 찾기.</p></div>
+   <div class="card"><h4>수행 결과 읽기: sleep = −0.46 × phone + 9.22</h4><ul><li><b>기울기 −0.46</b>: 스마트폰을 1시간 더 쓸 때마다 수면이 약 0.46시간(약 28분) <b>줄어드는 경향</b></li><li><b>절편 9.22</b>: 스마트폰을 전혀 안 쓸 때(x=0) 수면 약 9.2시간</li><li><b>결정계수 0.77</b>, 예측(x=6) 약 6.44시간. 주황 직선 = 회귀 직선, 빨간 별 = 예측값</li><li>5차시 박스오피스: 기울기 2060.38 → 스크린 1개 늘면 관객 약 2060명 늘어나는 경향, R² 0.64</li></ul></div>
+  </div>
+  <div class="wg">
+   <div><div class="fig" id="lrFig"></div></div>
+   <div>
+    <p class="lbl">예측해 보기: 스마트폰 사용 시간 x</p>
+    <input type="range" id="lrX" min="0" max="20" step="0.5" value="6" aria-label="스마트폰 사용 시간">
+    <div class="chips" id="lrP"><button type="button" data-x="2">2</button><button type="button" data-x="6">6</button><button type="button" data-x="15">15</button><button type="button" data-x="20">20</button></div>
+    <div class="big" id="lrY">6.44시간</div>
+    <p id="lrCalc" class="mut"></p>
+    <p class="msg" id="lrMsg"></p>
+   </div>
+  </div>
+  <div class="g3">
+   <div class="card"><h4>결정계수 R²</h4><p>직선이 데이터를 <b>얼마나 잘 설명</b>하는지. <b class="k">0~1</b>, 1에 가까울수록 점이 직선 가까이. <b class="k">상관계수의 제곱</b>: (−0.88)² ≈ 0.77</p><p class="ex">수업 기준: 0.7 이상 잘 / 0.3~0.7 어느 정도 / 0.3 미만 잘 못 설명</p></div>
+   <div class="card"><h4>해석할 때 주의</h4><ul><li><b class="k">경향이지 원인이 아님</b>: "~때문에"(X) "~일수록 ~한 경향"(O). 스크린이 많아서 관객이 많은지, 흥행할 영화에 스크린을 많이 준 건지 알 수 없음</li><li>모델은 <b class="k">학습한 데이터 범위 안에서만</b> 믿을 수 있음. AI 예측은 그럴듯한 추측이지 정답이 아님</li><li>27명 데이터로 모든 학생을 설명할 수는 없음</li></ul></div>
+   <div class="card"><h4>연습 가설 5개의 R² <span class="mut">5차시</span></h4><table class="log"><tbody><tr><td style="text-align:left">패딩·붕어빵</td><td>0.88</td><td>잘</td></tr><tr><td style="text-align:left">물가·음식숙박</td><td>0.65</td><td>어느 정도</td></tr><tr><td style="text-align:left">스크린·관객</td><td>0.64</td><td>어느 정도</td></tr><tr><td style="text-align:left">생산자·소비자</td><td>0.64</td><td>어느 정도</td></tr><tr><td style="text-align:left">기온·습도</td><td>0.18</td><td>잘 못</td></tr></tbody></table><p class="ex">기온·습도: 방향은 맞지만 경향이 약함. 결정계수가 낮은 것도 하나의 결과.</p></div>
+  </div>
+  <div class="ppt"><span class="pl">PPT · 4~6차시 가설과 결과 보고서</span>
+   <div class="g2" style="margin:4px 0 0">
+    <div><p><b>가설 형식</b>: "X가 (클수록/작을수록) Y가 (크다/작다)". X = 가로축, Y = 세로축.</p><p><b>좋은 가설의 조건</b></p><ul><li>X와 Y가 모두 <b>숫자</b> (선형회귀는 숫자끼리만 계산)</li><li>데이터 <b>최소 15개 이상</b></li><li>"~때문에"가 아니라 "<b>~일수록</b>"</li><li>내려받을 수 있는 공공데이터가 있음</li><li>(보고서 점검) X와 Y가 같은 기준(연도/날짜)으로 짝지어지는가</li></ul></div>
+    <div><p><b>해석 문장 틀</b></p><ul><li>기울기: X가 1 늘어날 때 Y는 약 ___ (늘어나는/줄어드는) 경향</li><li>결정계수: ___로, 직선이 데이터를 (잘/어느 정도/잘 못) 설명함</li><li>예측: X가 ___이면 Y는 약 ___</li><li>결론: 가설과 (같은/다른) 경향이 (뚜렷하게/약하게) 나타남</li><li>한계점: 데이터 개수·기간, 다른 요인, 인과관계 아님</li></ul><p class="mut">공공데이터 출처: e-나라지표, 기상자료개방포털, 네이버 데이터랩, KOBIS</p></div>
+   </div>
+  </div>
+  <div class="ppt"><span class="pl">PPT · 3차시 그래프 코드</span>
+   <pre><code>!pip install -q koreanize-matplotlib   # 한글 글꼴 (안 하면 글자가 □로 깨짐)
+import koreanize_matplotlib
+plt.scatter(df['phone'], df['sleep'], color='green', s=100, marker='o')
+plt.xlabel('스마트폰 사용 시간(시간)')   # 가로축 이름 (ylabel은 세로축)
+plt.title('스마트폰 사용 시간과 수면 시간')
+plt.grid(True)                          # 눈금선, show() 앞에
+plt.show()                              # 빠뜨리면 그래프 대신 &lt;matplotlib… object&gt;</code></pre>
+   <p class="mut">scatter(가로, 세로) 산점도 · color 점 색(문자열은 따옴표) · s 점 크기(숫자, 따옴표 없이) · marker: 'o' 동그라미(기본) 's' 네모 '^' 세모 '*' 별 'x' 엑스. 선형회귀 셀은 설정 칸(파일이름, x열/y열, x이름/y이름, 예측할_x)만 바꿈.</p>
+  </div>
+
+  <h3>최소제곱법과 평균제곱오차(MSE) <small>p.95 · PPT 8차시</small></h3>
+  <div class="g2">
+   <div class="card"><p>선형 회귀분석에 가장 많이 쓰는 것은 <b class="k">최소제곱법</b> = 모델이 잘못된 정도를 나타내는 <b class="k">평균제곱오차(MSE)</b>를 최소화하는 방법.</p><ul><li><b class="k">오차</b> = 실제 점과 직선 사이 <b class="k">세로(y축) 거리</b>. 예측이 몇 시간 틀렸는지 알고 싶고, 수직 거리는 계산이 복잡해서</li><li><b>MSE</b> = 오차(Error)를 제곱(Squared)해 평균(Mean)낸 것</li><li>제곱하는 이유: 오차가 <b>음수·양수 섞여 있어서</b> 모두 양수로</li><li>가장 적절한 직선 = 전체 오차가 가장 작은 직선</li></ul></div>
+   <div class="card"><p><b>임의의 직선마다 MSE</b> (절편은 9.22로 고정, 15개 점)</p><table class="log"><tbody><tr><td style="text-align:left">기울기 −0.2</td><td>오차 점수 1.99</td></tr><tr><td style="text-align:left"><b>기울기 −0.46</b></td><td><b>오차 점수 0.27 (가장 작음)</b></td></tr><tr><td style="text-align:left">기울기 −0.8</td><td>오차 점수 3.14</td></tr></tbody></table><p style="margin-top:8px">오차 = 실제 값 − (기울기 × 입력 + 절편)은 1차식 → 제곱하면 2차식 → 더해 평균 내도 2차식. 가로 = 기울기, 세로 = 오차 점수인 <b>아래로 볼록한 2차함수</b>(제곱이라 a는 항상 양수). <b>꼭짓점</b>이 MSE가 가장 작은 곳.</p><p class="ex">꼭짓점 x = −b ÷ 2a → −23.19 ÷ (2 × 25.06) ≈ −0.46. (PPT 슬라이드엔 −a/2b로 적혀 있지만 계산은 −b/2a로 했음.) 한계: 점 15개라 공식이 되지만, 실제는 데이터가 많고 입력 변수도 여러 개라 공식이 너무 복잡하거나 쓸 수 없음 → 딥러닝은 바꿀 숫자가 수백만 개 → <b>경사하강법</b></p></div>
+  </div>
+
+  <h3>경사하강법 <small>p.95 · PPT 8차시 (3차시 맛보기)</small></h3>
+  <div class="def"><b class="k">경사하강법</b> = 임의의 기울기에서 시작해, 오차 곡선의 <b class="k">경사</b>를 확인하고 <b class="k">경사의 반대 방향</b>으로 기울기를 조금씩 바꿔 가며 오차가 가장 작은 곳(저점)을 찾아가는 방법</div>
+  <div class="flow"><span>① 시작: 아무 기울기에서</span><i>→</i><span>② 경사 확인 (+/−)</span><i>→</i><span>③ 경사 반대 방향으로 조금 조절</span><i>→</i><span>④ 경사가 거의 0이 될 때까지 반복</span></div>
+  <div class="g3">
+   <div class="card"><h4>용어 구분</h4><p><b>기울기</b>: 직선이 기울어진 정도 (y = ax + b의 a)<br><b>경사</b>: <b>오차 곡선</b>이 기울어진 정도 = 기울기를 아주 조금 바꿨을 때 오차 점수가 변하는 빠르기 (접선의 기울기, 바닥에선 0)</p><p class="ex">기울기 −0.005 → 5.5234, +0.005 → 5.7553: 0.01 움직이니 0.2319 변함 → 경사 = 0.2319 ÷ 0.01 ≈ 23.2</p></div>
+   <div class="card"><h4>갱신식</h4><p style="font-size:18px"><b class="k">새 기울기 = 현재 기울기 − 학습률 × 경사</b></p><ul><li>경사 <b>양수(+)</b> → 꼭짓점보다 오른쪽 → 기울기 <b>감소</b>(왼쪽으로)</li><li>경사 <b>음수(−)</b> → 꼭짓점보다 왼쪽 → 기울기 <b>증가</b>(오른쪽으로)</li><li>빼기 하나로 두 방향이 처리됨 (음수를 빼면 더하기)</li><li>한 번에 돌리는 양 = 학습률 × 경사: 경사가 크면 많이, 작으면 조금</li></ul></div>
+   <div class="card"><h4>샤워기 온도 맞추기</h4><ul><li>물이 뜨거우면 찬물 쪽으로 = 경사 양수면 감소</li><li>많이 다르면 많이, 조금 다르면 조금</li><li>너무 많이 돌리면 뜨거움·차가움을 오감 = 학습률이 너무 크면 바닥을 지나침</li><li>딱 좋으면 멈춤 = 경사 0</li></ul><p class="ex">3차시 비유: 안개 낀 산에서 눈을 가리고 발밑이 기울어진 쪽으로 한 걸음씩 내려가기</p></div>
+  </div>
+  <div class="wg">
+   <div><div class="fig" id="gdFig"></div></div>
+   <div>
+    <p class="lbl">학습률</p>
+    <div class="chips" id="gdLr"><button type="button" data-v="0.001">0.001</button><button type="button" data-v="0.01">0.01</button><button type="button" data-v="0.03">0.03</button><button type="button" data-v="0.05">0.05</button></div>
+    <p class="lbl">시작 기울기</p>
+    <div class="chips" id="gdA0"><button type="button" data-v="0">0</button><button type="button" data-v="-0.8">−0.8</button><button type="button" data-v="-1.1">−1.1</button></div>
+    <div class="chips"><button type="button" id="gd1">1번 조절</button><button type="button" id="gd5">5번 조절</button><button type="button" id="gdR">처음부터</button></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap"><div><span class="lbl">현재 기울기</span><div class="big" id="gdA">0</div></div><div><span class="lbl">오차 점수</span><div class="big" id="gdE">5.64</div></div></div>
+    <p class="msg" id="gdMsg"></p>
+   </div>
+  </div>
+  <div class="scroll"><table class="log" id="gdLog"></table></div>
+  <div class="g2" style="margin-top:12px">
+   <div class="card"><h4>PPT 직접 계산 (학습률 0.01, 시작 0, 경사는 주어짐)</h4><table class="log"><thead><tr><th>횟수</th><th>계산</th><th>새 기울기</th><th>바뀐 크기</th></tr></thead><tbody><tr><td>1</td><td>0 − 0.01 × 23.2</td><td><span class="bl">−0.232</span></td><td>0.232</td></tr><tr><td>2</td><td>−0.232 − 0.01 × 11.6</td><td><span class="bl">−0.348</span></td><td>0.116</td></tr><tr><td>3</td><td>−0.348 − 0.01 × 5.8</td><td><span class="bl">−0.406</span></td><td>0.058</td></tr></tbody></table><p class="ex" style="margin-top:6px">바뀌는 크기가 절반씩 작아짐 → 바닥에 가까울수록 경사가 작아지니까. 계속하면 −0.46에 도착. 음수 경사 예: −0.8 − 0.01 × (−16.9) = −0.631 (증가)</p></div>
+   <div class="card"><h4>학습률과 반복 횟수</h4><p><b class="k">학습률</b>: <b>0과 1 사이</b>의 값, 이동 정도(갱신 속도)를 조절. 컴퓨터가 아니라 <b>사람이 정해 주는 값</b>.</p><ul><li>0.001 너무 작음: 바닥까지 한참 걸림 (교과서: 학습에 오랜 시간)</li><li>0.01 적당함: 빠르게 바닥 도착</li><li>0.03 조금 큼: 지그재그로 도착</li><li>0.05 너무 큼: 바닥을 지나쳐 크게 넘어감 (교과서: 학습에 실패) → 반대편 더 높은 곳은 경사가 더 커서 다음엔 더 크게 넘어감</li></ul><p><b>반복 횟수</b>: 처음엔 오차가 크게, 바닥 근처에선 조금씩 줄어듦 → 오차 점수가 <b>거의 줄지 않을 때 멈춤</b>. 무조건 늘린다고 좋은 게 아님.</p><p class="ex">그림 II-14: 기존 a에서 경사 반대쪽으로 새로운 a. 3차시 TIP: 코랩 선형회귀 셀은 공식으로 한 번에 계산하지만, 데이터가 많고 복잡한 딥러닝은 조금씩 고쳐 가며 학습.</p></div>
+  </div>
+
+  <h3>3. 군집화 알고리즘: k-평균 <small>p.97–98 · PPT 11차시</small></h3>
+  <div class="def"><b class="k">k-평균 알고리즘</b> = 데이터를 여러 그룹으로 군집화해 <b>k개의 군집</b>을 찾아냄. k = 찾고자 하는 <b class="k">군집의 개수</b>, 사용자가 지정하는 <b>하이퍼파라미터</b>. 실행 과정에서 데이터의 분류(레이블)를 쓰지 않으므로 <b class="k">비지도학습</b>. 각 군집의 <b class="k">중심</b> = 그 군집에 속한 모든 데이터의 <b class="k">산술 평균</b>.</div>
+  <div class="flow"><span>① 초기 중심 설정: k개를 무작위 선택 또는 임의로</span><i>→</i><span>② 할당: 각 데이터를 가장 가까운 중심에</span><i>→</i><span>③ 갱신: 중심을 할당된 데이터의 평균 위치로</span><i>→</i><span>④ 수렴까지 반복: 구성이 안 변하거나 중심 변동이 임계값 이하</span></div>
+  <div class="g3">
+   <div class="card"><h4>운동장 3모둠 나누기 <span class="mut">PPT</span></h4><p>아무나 조장 3명(k=3, 중심) → 친구들은 가장 가까운 조장에게 → 조장이 조원들의 한가운데(평균)로 이동 → 다시 가장 가까운 조장 찾기 → 조가 바뀌는 친구가 없으면 끝(<b>수렴</b>). 처음 중심이 엉뚱해도 반복하면 무리 한가운데로 찾아감. 무리 이름은 사람이 나중에.</p></div>
+   <div class="card"><h4>한계</h4><p>군집이 <b>구(球)형</b>이라고 가정하므로, 구형이 아닌 군집에는 잘 작동하지 않을 수 있다.</p><h4 style="margin-top:10px">이름이 k-'평균'인 이유</h4><p>중심을 묶음 데이터의 평균 위치로 옮기기 때문.</p></div>
+   <div class="card"><h4>문제에 맞는 알고리즘 고르기 <span class="mut">p.98</span></h4><ul><li>선형 회귀분석: 하루 보행량과 의료비 지출의 선형 관계</li><li>k-최근접 이웃: 환자 의료 기록으로 질병 유무 분류</li><li>k-평균 군집화: 소비 패턴·연령대·지역으로 고객 집단을 나눠 마케팅</li></ul></div>
+  </div>
+  <div class="scroll"><table class="t"><thead><tr><th>구분</th><th>k-최근접 이웃</th><th>k-평균</th></tr></thead><tbody>
+   <tr><td>학습 유형</td><td>지도학습</td><td>비지도학습</td></tr>
+   <tr><td>하는 일</td><td>새 데이터의 종류를 정함 (분류)</td><td>비슷한 것끼리 묶음 (군집화)</td></tr>
+   <tr><td>정답(레이블)</td><td>꼭 필요 (이웃의 정답으로 다수결)</td><td>필요 없음</td></tr>
+   <tr><td><b>k의 뜻</b></td><td><b>살펴볼 이웃의 수</b></td><td><b>만들 묶음(군집)의 수</b></td></tr>
+   <tr><td>거리를 재는 대상</td><td>새 데이터 ↔ 저장된 데이터</td><td>각 데이터 ↔ 중심</td></tr>
+   <tr><td>공통점</td><td colspan="2">'가까울수록 비슷하다'로 거리를 재고, k는 사람이 정함(하이퍼파라미터). 정답이 있으면 k-NN, 없으면 k-평균</td></tr>
+  </tbody></table></div>
+  <div class="qz" data-set="algo" data-t="어떤 알고리즘이 알맞을까?" data-o="k-최근접 이웃|선형 회귀분석|k-평균"></div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li>k-평균 알고리즘은 비지도학습에 해당한다. (<span class="bl">O</span>)</li><li>k-평균 알고리즘은 분류 알고리즘 중 하나이다. (<span class="bl">X, 군집화</span>)</li></ol></div>
+  <div class="qz" data-set="ox5" data-t="O / X" data-o="O|X"></div>
+  <p class="out">범위 밖: p.94(로지스틱 회귀분석), p.96, p.99 활동 중 로지스틱 회귀 문항, 7차시 다중회귀·후속탐구.</p>
+ </div>
+</section>
+
+<!-- ===================== II-06 ===================== -->
+<style>
+.nest{display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:280px;margin:0 auto;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,var(--card));padding:12%;position:relative}
+.nest>div{width:100%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--c) 38%,var(--card));display:grid;place-items:center;padding:14%;position:relative}
+.nest>div>div{width:100%;aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font-weight:800}
+.nest span{position:absolute;top:4%;left:0;right:0;text-align:center;font-weight:800;font-size:14px}
+</style>
+<section class="sec u2" id="s6">
+ <div class="sh"><div class="in">
+  <div class="uc">II-06</div>
+  <h2>인공신경망과 딥러닝</h2>
+  <div class="tags"><span class="tg">교과서 p.116–121</span><span class="tg p">PPT 9차시</span><span class="tg p">8차시 후반</span><span class="tg p">역사: 퍼셉트론·역전파</span><button class="dn" data-s="s6" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <p class="mut">생각 열기(p.116): <b>1940년대</b> 인공신경망 개념이 처음 제안됨. 챗봇·이미지 처리 등에 대중적으로 쓰인 건 <b>2000년대</b>, 컴퓨팅 연산 능력과 속도가 비약적으로 발전하면서.</p>
+  <h3>1. 인공신경망의 구조 <small>p.117</small></h3>
+  <div class="g2">
+   <div class="card">
+    <p><b class="k">기계학습</b> = 명시적으로 규칙을 프로그래밍하지 않고, 데이터로부터 의사 결정 패턴을 기계가 <b>스스로 학습</b>하도록 만든 것</p>
+    <p><b class="k">딥러닝</b> = 컴퓨터가 사람처럼 생각하고 배울 수 있도록 하는 <b>인공신경망 기반</b>의 기계학습 (기계학습 중 인간 신경망을 본뜬 인공신경망을 구현)</p>
+    <p><b class="k">인공신경망</b> = 인간의 신경 세포인 <b>뉴런</b>의 신호 전달 체계를 모방해 문제를 해결하는 모델</p>
+    <p class="ex">뉴런: <b>수상돌기</b>로 외부 자극을 받아들이고, 신호가 <b>특정 기준치를 넘어서면</b> 신호를 전달</p>
+   </div>
+   <div class="card" style="display:grid;place-items:center">
+    <div class="nest" role="img" aria-label="인공지능이 기계학습을, 기계학습이 딥러닝을 포함한다"><span>인공지능</span><div><span>기계학습</span><div>딥러닝</div></div></div>
+    <p class="mut" style="margin:8px 0 0">인공지능 ⊃ 기계학습 ⊃ 딥러닝</p>
+   </div>
+  </div>
+  <div class="def"><b class="k">퍼셉트론</b> = 입력값을 받아들이고 처리해 출력값을 얻어 내는 <b class="k">인공신경망의 최소 단위</b> (인공 뉴런)</div>
+  <div class="scroll"><table class="t"><thead><tr><th>사람의 뉴런</th><th>퍼셉트론 (PPT 9차시)</th></tr></thead><tbody>
+   <tr><td>여러 곳에서 자극을 받음</td><td>여러 개의 <b>입력값</b></td></tr>
+   <tr><td>자극마다 영향력이 다름</td><td>입력마다 곱하는 <b>가중치</b></td></tr>
+   <tr><td>기준치를 넘으면 신호를 전달</td><td><b>활성화 함수</b>와 <b>임계값</b></td></tr>
+   <tr><td>다음 뉴런으로 신호가 감</td><td><b>출력값</b></td></tr>
+  </tbody></table></div>
+  <div class="flow"><span>① 입력값마다 가중치를 곱함</span><i>→</i><span>② 곱을 전부 더한 뒤 편향을 더함</span><i>→</i><span>③ 활성화 함수에 넣음</span><i>→</i><span>④ 임계값을 넘는지 판단</span><i>→</i><span>⑤ 넘으면 참(1), 못 넘으면 거짓(0)</span></div>
+  <div class="g3">
+   <div class="card"><h4>가중치</h4><p>각 입력값의 <b class="k">영향력(중요도)</b>에 따라 곱하는 값. 사람마다·문제 상황마다 다름</p></div>
+   <div class="card"><h4>편향</h4><p>가중치를 곱한 입력값의 총합에 더하는 <b class="k">상수</b>. 입력과 상관없이 늘 더해져 합계를 올리거나 내려, 얼마나 쉽게 1이 되는지 조절</p></div>
+   <div class="card"><h4>활성화 함수 vs 임계값</h4><p><b class="k">활성화 함수</b>: 신호의 총합을 단순한 합이 아닌 <b>출력값을 내기에 적절한 형태로 변환</b> ("필터링")<br><b class="k">임계값</b>: 1(참)·0(거짓)을 정하는 <b>특정 기준값</b></p></div>
+  </div>
+  <div class="g2">
+   <div class="card"><h4>대표 활성화 함수</h4><p><b class="k">렐루</b>: 0을 넘으면 입력값 <b>그대로</b>, 그렇지 않으면(음수) <b>0</b><br><b class="k">시그모이드</b>: <b>0에서 1 사이</b>의 확률값으로 바꿈</p><p class="ex">PPT: 이름보다 '합계를 바꾸는 단계'라는 역할이 중요</p></div>
+   <div class="card"><h4>퍼셉트론 = 선형회귀 + 활성화 함수 + 임계값 <span class="mut">8·9차시</span></h4><p>선형회귀를 그림으로 바꾸면 뉴런 1개: <b>y = 가중치 × 입력 + 편향</b>.</p><p>기울기 → <b class="k">가중치</b>, 절편 → <b class="k">편향</b>, 오차 점수(MSE) → <b class="k">손실</b>. 1·2단계는 선형회귀와 같음.</p></div>
+  </div>
+  <div class="wg" style="grid-template-columns:minmax(0,1fr)">
+   <div>
+    <p class="lbl">퍼셉트론 계산기: 예시를 고르거나 숫자를 바꿔 보세요 (임계값은 '넘으면' 1)</p>
+    <div class="chips" id="pcPre"></div>
+    <div class="pin" id="pcIn"></div>
+    <div class="pflow" id="pcFlow"></div>
+    <p class="mut" id="pcNote"></p>
+   </div>
+  </div>
+  <div class="ppt"><span class="pl">PPT · 매점에 갈까? (교과서 p.118 스스로 해 보기)</span><p>입력: 간식 먹고 싶다 1, 시간 충분 1, 돈 있음 1, 점심도 잘 먹을 수 있다 0. 편향 −0.5, 렐루, 임계값 0.5.</p><p>학생 A 가중치 0.4, 0.3, 0.5, 0.2 → 0.4+0.3+0.5+0−0.5 = <b>0.7 → 간다(1)</b> / 학생 B 가중치 0.1, 0.2, 0.3, 0.6 → <b>0.1 → 안 간다(0)</b>. 대답(입력)이 같아도 <b>가중치가 다르면 결정이 달라짐</b>. 신경망은 이 가중치를 사람이 아니라 <b>데이터로 스스로</b> 결정.</p></div>
+
+  <h3>단층 퍼셉트론에서 심층 신경망으로 <small>p.118–119 · PPT 9차시</small></h3>
+  <div class="g2">
+   <div class="card"><p>초기엔 퍼셉트론 하나로 단순한 문제를 해결 = <b class="k">단층 퍼셉트론</b>. 문제와 데이터가 복잡해지면 해결 불가능 → 여러 개를 연결한 <b class="k">다층 퍼셉트론</b>.</p><p><b>신경망 = <b class="k">입력층</b> + <b class="k">은닉층</b> + <b class="k">출력층</b></b></p><ul><li>입력층: 값이 입력되는 층</li><li>출력층: 인공신경망이 계산한 최종 예측이 출력되는 층</li><li>은닉층: 입력층과 출력층 사이에서 여러 연산을 수행하는 뉴런들 (중간 계산이 겉으로 안 드러나 '숨겨진' 층)</li></ul><p>은닉층이 여러 개 → 신경망이 깊어진다는 뜻에서 <b class="k">심층 신경망</b>. 심층 신경망을 활용하는 기계학습 = <b class="k">딥러닝</b>. (그림 II-17 얕은 신경망 vs 심층 신경망)</p></div>
+   <div class="card"><h4>PPT: 식물 데이터로 본 직선 하나의 한계</h4><p>물 주는 양·햇빛 시간이 <b>둘 다 적당할 때만</b> 잘 자람. 가중치 1, 1, 편향 0, 임계값 7인 퍼셉트론 하나(= 직선 하나)는 C(5, 9 → 14)와 E(9, 2 → 11)를 '잘 자람'으로 틀림. <b>어떤 직선을 그어도</b> 틀리는 점이 생김.</p><p>해결: 1층 퍼셉트론 4개(물이 너무 적지 않은가 / 너무 많지 않은가 / 햇빛이 너무 적지 않은가 / 너무 많지 않은가)가 0/1을 내고, 다음 퍼셉트론이 더해 <b>4개 모두 1(합계 4)일 때만 3.5를 넘어 1</b>. 앞 퍼셉트론의 출력이 다음 퍼셉트론의 입력. 선마다 가중치가 있음.</p><p class="ex">8차시: 활성화 함수가 없으면 층을 아무리 쌓아도 결국 직선 1개. 있으면 꺾이고 휘어진 관계도 표현.</p></div>
+  </div>
+
+  <h3>신경망은 어떻게 학습할까: 손실함수와 오차 역전파 <small>p.119</small></h3>
+  <div class="g2">
+   <div class="card"><p>정확한 신경망을 만들려면 최적의 <b>가중치와 편향값</b>을 찾아야 함.</p><p><b class="k">손실함수</b>(loss function) = 예측값과 실제 정답으로 '<b>얼마나 틀렸는지</b>' 계산하는 함수. <b>0에 가까울수록</b> 정확.</p><table class="t"><tbody><tr><td>숫자값 예측</td><td><b class="k">평균제곱오차(MSE)</b></td></tr><tr><td>이진 분류</td><td><b class="k">이진 교차 엔트로피</b></td></tr><tr><td>다중 분류</td><td><b class="k">범주형 교차 엔트로피</b></td></tr></tbody></table></div>
+   <div class="card"><p>모델이 크게 틀릴수록 가중치·편향을 크게 수정하는데, <b class="k">출력층에서 입력층 방향</b>으로 진행: 출력층에서 손실함수를 계산해 바로 앞 은닉층을 수정, 또 그 앞을 수정…</p><p>예측값을 계산하는 방향(순전파)과 <b>반대</b>라서 <b class="k">오차 역전파</b>(error backpropagation).</p><div class="flow"><span>순전파: 입력 → 출력 (예측)</span><span>역전파: 출력 → 입력 (가중치 수정)</span></div><p class="ex">8차시: 학습 방법은 선형회귀와 같다(손실 계산 → 경사 계산 → 경사하강법으로 조절 → 반복). 손잡이(가중치)가 2개냐 수백만 개냐의 차이. 딥러닝은 층이 많아 경사를 뒤층부터 거꾸로 구함 = 역전파.</p></div>
+  </div>
+  <div class="ppt"><span class="pl">PPT · 역사 5번: 역전파 (1986)</span><div class="g2" style="margin:4px 0 0"><div><p><b>요리사 비유</b>: 요리사 한 명이면 "너무 짜다 → 내가 소금 줄이자"로 바로 고침. 여러 명(육수→양념→마무리)이면 맛은 맨 끝에서만 알 수 있어 누구 탓인지 모름. 역전파는 손님 "너무 짜요!"에서 출발해 <b>끝에서부터 한 칸씩 거꾸로</b> 물어 각자 책임만큼만 고침. 순전파는 '틀렸다'만 알려 줄 뿐 누구 탓인지 모름.</p></div><div><p><b>다트 비유</b>: ① 던지기 = 예측 ② 빗나간 거리 재기 = 오차 계산 ③ 손끝→팔꿈치→어깨로 거슬러 보기 = 역전파 ④ 자세 조금 고치기 = 가중치 수정 (책임이 큰 가중치일수록 많이). 처음엔 임의의 값으로 아무렇게나 예측, 수백만 번 반복하면 오차가 줄어듦 = 학습.</p></div></div></div>
+  <div class="ppt"><span class="pl">PPT · 9차시 텐서플로</span><p><b>텐서플로(TensorFlow)</b>: 구글 브레인 팀이 개발해 <b>2015년</b> 공개한 머신러닝·딥러닝 오픈소스 라이브러리. Playground 실험 1: 원 모양 데이터에서 은닉층 0개(퍼셉트론 하나 = 직선 하나)는 못 나누고, 은닉층 1개·뉴런 4개면 원을 둘러쌈. <b>손실</b> = 예측이 틀린 정도, 작을수록 좋음. 층을 아주 많이 쌓으면 학습 시간과 데이터 양이 문제.</p></div>
+
+  <h3>2. 딥러닝의 활용 <small>p.120–121</small></h3>
+  <p>연속값 예측·분류 같은 비교적 간단한 문제에도 효과적이고, 이미지 인식·음성 인식·자연어 처리, 그림·글·코드 생성에도 쓰인다.</p>
+  <div class="g3">
+   <div class="card"><h4>컴퓨터 비전</h4><p>컴퓨터가 인간처럼 <b class="k">이미지를 보고 이해</b>할 수 있도록 구현하는 분야. 시각의 원리를 연구하고 모방.</p><ul><li>자율 주행차 영상 인식: 자동차·버스·사람·신호등 분류, 보행자 우선 배려, 차간 거리</li><li>판매 상품 자동 카테고리화 (중고 거래 이미지)</li><li>구매 자동화: 무인 편의점 구매자 동작·상품 인식</li><li>화질 개선 = <b class="k">슈퍼 레졸루션</b>: 저해상도 → 고해상도 (1970년대 스타워즈를 4K로)</li></ul></div>
+   <div class="card"><h4>자연어 처리</h4><p>컴퓨터가 사람의 언어인 <b class="k">자연어를 분석하고 이해</b>하는 분야. 음성 인식, 텍스트 요약, 감성 분석 등.</p><ul><li>기계 번역: 한국어 문장을 이해·처리해 같은 뜻 영어 문장 생성</li><li>챗봇: 자연어 처리로 자연스럽게 대화 (챗GPT, 기업 고객 응대)</li><li>음성 인식: 소리로 입력된 목소리를 텍스트로</li></ul></div>
+   <div class="card"><h4>창작 (생성형 AI)</h4><p>그림·글은 사람 고유의 영역이었지만 AI도 가능해짐.</p><ul><li>코드 생성: 함수·반복문 등 실행 구조 (Copilot)</li><li>자연어 생성: 시·소설·가사 (챗GPT)</li><li>이미지 생성: 그림체·이미지 유형 반영 (MidJourney)</li></ul></div>
+  </div>
+  <div class="qz" data-set="cv" data-t="컴퓨터 비전일까, 자연어 처리일까?" data-o="컴퓨터 비전|자연어 처리"></div>
+  <div class="ppt"><span class="pl">PPT · 11차시 딥러닝은 어디에 들어갈까?</span>
+   <p><b>딥러닝은 기계학습의 '유형'이 아니라</b> 지도·비지도·강화 학습 모두에 쓸 수 있는 <b>두뇌(모델)</b>.</p>
+   <div class="scroll"><table class="t"><thead><tr><th>배우는 방법 \ 두뇌</th><th>딥러닝이 아닌 방법 (사람이 속성을 정함)</th><th>딥러닝 (퍼셉트론을 여러 층)</th></tr></thead><tbody><tr><td>지도학습</td><td>선형회귀, k-최근접 이웃</td><td>식물 퍼셉트론, 개·고양이 사진 구분</td></tr><tr><td>비지도학습</td><td>k-평균</td><td>정답 없이 사진의 특징을 찾아 비슷한 사진끼리</td></tr><tr><td>강화 학습</td><td>점수표로 미로 길 익히기</td><td>알파고, 게임 AI</td></tr></tbody></table></div>
+   <p style="margin-top:8px"><b>딥러닝이 항상 답일까?</b> 데이터가 많을수록 성능↑, 학습 시간이 오래 걸림, 중요한 특징(속성)을 <b>스스로 찾음</b>(다른 기계학습은 꼬리 길이·체중처럼 사람이 정해 줌). 데이터가 적거나 단순한 문제는 선형회귀·k-NN이 더 알맞을 수 있음. 생성형 AI 챗봇은 딥러닝 + 지도학습(좋은 답 예시) + 강화 학습(사람이 더 선호하는 답).</p>
+  </div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li>뉴런을 본떠 만든 인공신경망의 최소 단위는 <span class="bl">퍼셉트론</span>이다.</li><li>인공신경망은 입력층과 출력층, 그리고 <span class="bl">은닉층</span>으로 구성된다.</li><li>출력에서 입력층 방향으로 모델을 수정해 손실함수를 최소화하는 것을 오차 역전파라고 한다. (<span class="bl">O</span>)</li></ol></div>
+  <div class="qz" data-set="ox6" data-t="O / X" data-o="O|X"></div>
+  <p class="out">범위 밖: p.122–123(텐서플로 실험 2, 나선형 데이터), 9차시 마지막 '추가 학습(실제 은닉층은 0/1이 아닌 값을 넘김)'.</p>
+ </div>
+</section>
+
+<!-- ===================== III-01 ===================== -->
+<style>
+.tl{display:grid;gap:8px;margin:12px 0}
+.ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 14px;background:var(--card);border-radius:12px;padding:12px 14px}
+.ev .y{font-size:22px;font-weight:800;color:var(--c);line-height:1.1;font-variant-numeric:tabular-nums}
+.ev h4{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ev h4 small{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--c);color:var(--ink)}
+.ev p{margin:4px 0 0;font-size:15px}
+.ev details{grid-column:2;font-size:15px}
+.ev summary{cursor:pointer;color:var(--c);font-weight:700;font-size:14px;min-height:28px}
+.ev.win{background:color-mix(in srgb,var(--no) 10%,var(--card))}
+</style>
+<section class="sec u3" id="s7">
+ <div class="sh"><div class="in">
+  <div class="uc">III-01</div>
+  <h2>인공지능의 발전과 사회 변화</h2>
+  <div class="tags"><span class="tg">교과서 p.144–148</span><span class="tg p">PPT 역사: 세상을 바꾼 12가지 사건</span><button class="dn" data-s="s7" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <p class="mut">생각 열기(p.144): 생성형 AI가 이미지를 인식하는 수준을 넘어 <b>그리는 단계</b>까지 발전. 짧은 단어("아보카도 안락의자")만으로 수많은 이미지를 생성.</p>
+  <h3>1. 인공지능의 발전 과정 <small>p.145 + PPT</small></h3>
+  <p>1950년 개념 제시 이후 <b class="k">부흥과 쇠퇴</b>를 거듭. <b class="k">빅데이터의 축적</b>과 <b class="k">컴퓨팅 시스템 정보 처리 용량의 증가</b>로 급격히 발전해 <b class="k">4차 산업혁명</b>의 핵심 분야가 됨. 사회적 가치와 영향력이 더욱 커짐.</p>
+  <p class="mut">표시: <b>교과서</b> = 교과서 연표, <b>PPT</b> = 역사 PPT 12사건, 둘 다 나오면 둘 다. 'PPT 자세히'를 열면 수업에서 나온 숫자·인물.</p>
+  <div class="tl" id="tl"></div>
+  <div class="ppt"><span class="pl">PPT · AI 기대의 흐름</span><p>AI에 대한 기대(관심·투자)는 <b>두 번의 겨울</b>(첫 번째 1974~1980, 두 번째 1980년대 후반)을 지나 지금(2026) 가장 높은 곳. 그다음은 계속 상승 / 완만한 성장 / 세 번째 겨울? (곡선은 기대를 나타낸 개념도이며 점 높이는 중요도가 아님)</p></div>
+  <div class="qz" data-set="hist" data-t="역사 사건 맞히기"></div>
+
+  <h3>2. 인공지능과 사회 변화 <small>p.146–147</small></h3>
+  <div class="g3">
+   <div class="card"><h4>지능형 서비스 제공</h4><p><b class="k">지능형 서비스</b>: 언제 어디서나 현재 상황을 파악해 맞는 정보·서비스를 <b>능동적으로</b> 제공하는 AI 소프트웨어. 자율 주행차 내비게이션이 길을 예측해 최적 경로로 주행.</p><p class="ex"><b class="k">로봇 어드바이저</b> = Robot + Advisor. AI 소프트웨어가 투자자가 맡긴 자산을 체계적으로 관리. 투자 성향·목적을 파악해 추천·배분.</p></div>
+   <div class="card"><h4>AI와 디지털 분야 융합</h4><p><b class="k">사물지능융합기술(AIoT)</b> = AI + 클라우드 + 사물 인터넷이 융합된 분야. 정보를 기반으로 연결성과 지능성을 확장·융합.</p><p class="ex">AIoT 냉장고: 맞춤형 식단·요리법, 내부 식재료 자동 인식 → 부족한 식재료 온라인 주문</p></div>
+   <div class="card"><h4>자연어 처리를 활용한 서비스</h4><p>사람의 언어를 문맥과 상황에 맞게 인식. 신문 기사·보고서의 중요 부분을 발췌하는 <b>자동 요약</b>, 대화 맥락을 분석하는 <b>동시 통역</b>.</p></div>
+   <div class="card"><h4>빅데이터와 기계학습을 통한 업무 정확도 향상</h4><p>미국 우편국: 기계학습으로 우편물 데이터를 분석해 <b>98% 이상</b> 정확히 인식·분류 → 정확도↑, 시간↓</p></div>
+   <div class="card"><h4>컴퓨터 비전을 활용한 생산 시스템 자동화</h4><p>얼굴·물체 인식에 유용. 제조 공장 <b>검사 자동화</b>로 불량·결함 제품을 빠르고 정확히 판별 → 검사 시간↓ 생산량↑</p></div>
+   <div class="card"><h4>창의성을 발휘하는 AI</h4><p>사용자가 원하는 것을 창작하는 생성형 AI. 음악·미술·요리·시·소설.</p></div>
+  </div>
+  <h3>3. 인공지능으로 해결할 수 있는 사회 문제 <small>p.148</small></h3>
+  <div class="g4">
+   <div class="card"><h4>팬데믹</h4><p class="ex">팬데믹 = 전염병이 전 세계적으로 크게 유행하는 현상</p><p>기계학습이 질병 데이터를 학습·분석해 <b>예측한 내용</b>을 정부·병원·항공사에 제공 → 효과적 대응</p></div>
+   <div class="card"><h4>장애인 의사소통</h4><p><b>자연어 처리</b> AI가 통신 장치가 됨. <b>수화를 텍스트로</b> 바꿔 비장애인과 소통</p></div>
+   <div class="card"><h4>보안</h4><p><b>컴퓨터 비전</b>으로 범죄에 쓰일 위험 물품을 신속·정확하게 판독 → 사고 예방</p></div>
+   <div class="card"><h4>고령화 사회 복지 일손 부족</h4><p>지능을 가진 로봇: 노인의 말벗, 식사·약 복용 시간·운동 동작 알림, 위급 시 긴급 벨·119 호출</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== III-02 ===================== -->
+<style>
+.mx{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px;margin:12px 0;max-width:760px}
+.mx .ax{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:13px;color:var(--mut);font-weight:700}
+.mx .bx{border-radius:12px;padding:12px;font-size:15px}
+.mx .bx b{display:block;font-size:14px;margin-bottom:2px}
+.lo{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.mi{background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.hi2{background:color-mix(in srgb,var(--no) 16%,var(--card))}
+</style>
+<section class="sec u3" id="s8">
+ <div class="sh"><div class="in">
+  <div class="uc">III-02</div>
+  <h2>인공지능에 의해 변화하는 삶과 직업</h2>
+  <div class="tags"><span class="tg">교과서 p.150–153</span><button class="dn" data-s="s8" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <p class="mut">생각 열기(p.150): 생성형 AI가 음악·소설·기사를 창작하면서 활용 기준을 마련 중. 미국 언론사: 필요한 경우 AI로 기사 작성 허용, 하지만 <b>모든 기사를 AI에 전적으로 의존해서는 안 된다</b>.</p>
+  <h3>1. 인공지능에 의해 변화하는 삶 <small>p.151</small></h3>
+  <div class="g3">
+   <div class="card"><h4>추천 시스템</h4><p><b class="k">추천 시스템</b> = 사용자의 <b>선호도 및 과거 행동</b>을 바탕으로 개인에 맞는 관심사를 제공하는 AI 시스템. 동영상 스트리밍(시청 영상 바탕), 온라인 쇼핑몰(구매·검색과 유사한 물건을 상단·광고로).</p><p class="ex">장점: 검색 없이 시간 절약 / 단점: 계속 보여 줘서 과소비</p></div>
+   <div class="card"><h4>맞춤형 건강 컨설팅</h4><p>스마트 워치로 혈압·심장 박동 수·걸음 수 수집 → AI로 식습관·수면 패턴 개선</p></div>
+   <div class="card"><h4>AI 교육 서비스</h4><p>학생 개인 특성 분석 기반 <b>맞춤형 학습</b>, 학습 결과 보고서 생성</p></div>
+  </div>
+  <h3>2. 인공지능에 의해 변하는 직업 양상 <small>p.152</small></h3>
+  <div class="g2">
+   <div class="card"><p>과거: AI가 일자리를 대체할 것이라는 <b>비관적 전망</b>. <b class="k">2016년</b> 보고서: 2020년까지 4차 산업혁명으로 <b class="k">710만 개</b> 일자리가 사라질 것.</p><p>지금: 긍정적 영향 분석이 늘어남. <b class="k">2020년</b> 보고서: 2025년까지 디지털 분야 관련 <b class="k">9,700만 개</b> 일자리가 새로 생기거나 기존 직업이 세분화될 것.</p><p>AI는 노동 생산량을 늘리고 작업 시간을 줄임 → 노동자는 더 창의적·효율적인 업무. 미래 직업에 관심을 갖고 예측하는 안목이 중요.</p></div>
+   <div class="card"><h4>그림 III-1 직업 양상</h4><ul><li><b>새로운 직업의 출현</b>: AI 건축 설계사 (건축 계획·설계 시뮬레이션에 AI 투입해 최적 조건)</li><li><b>직업에 필요한 능력의 변화</b>: 스마트 물류 → AI 물류 로봇 제어 능력</li><li><b>직업의 전문화와 세분화</b>: AI 개발자 → 기계학습 엔지니어, AI 소프트웨어 엔지니어, 데이터 개발자</li><li><b>업무 효율 증가</b>: AI 검색 엔진이 의뢰인 상황과 유사한 판결, 가장 처벌이 중한 판결, 평균 처벌 결과를 변호사에게</li></ul></div>
+  </div>
+  <h3>3. 미래 직업 탐색하기 <small>p.153</small></h3>
+  <p>AI와 공존할 미래 사회에 필요한 직업 역량을 함양하고 적극적으로 진로를 탐색하는 자세. <b class="k">디지털 전환</b> = 디지털 기술을 사회 전반에 적용해 전통적인 사회 구조를 혁신시키는 것.</p>
+  <div class="g2">
+   <div class="card"><h4>AI의 영향으로 빠르게 성장할 직업</h4><p>AI·기계학습 전문가, 지속가능성 전문가, 비즈니스 인텔리전스 분석가, 정보 보안 분석가, 핀테크 엔지니어, 데이터 분석가·과학자, 로봇 엔지니어, 전기 기술 엔지니어, 농업 장비 운영자, 디지털 전환 전문가</p><p class="ex">교사 예: 교사 한 명이 수십 명 지도 → AI 튜터와 함께, AI 맞춤형 콘텐츠로 지도</p></div>
+   <div>
+    <p class="lbl">업무 속성에 따른 AI 일자리 대체 가능성</p>
+    <div class="mx">
+     <div class="ax" style="grid-row:1/3">숙련도 높음 ↑ · ↓ 낮음</div>
+     <div class="bx mi"><b>고숙련 · 정형 → 중간</b>회계 사무, 통·번역</div>
+     <div class="bx lo"><b>고숙련 · 비정형 → 낮음</b>연구 개발, 의료, 교육</div>
+     <div class="bx hi2"><b>저숙련 · 정형 → 높음</b>단순 조립, 계산, 요금 수납</div>
+     <div class="bx lo"><b>저숙련 · 비정형 → 낮음</b>간병, 육아, 실버케어, 관리</div>
+     <div></div><div class="mut" style="grid-column:2/4;text-align:center;font-size:13px">← 정형 · 비정형 정도 →</div>
+    </div>
+   </div>
+  </div>
+  <div class="qz" data-set="job" data-t="AI 대체 가능성은?" data-o="높음|중간|낮음"></div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li>인공지능 <span class="bl">추천</span> 시스템은 사용자의 데이터를 통해 사용자들에게 필요한 물건을 보여 준다.</li><li>인공지능 <span class="bl">맞춤형</span> 서비스는 개인의 특성 분석을 기반으로 개개인마다 다른 서비스를 제공한다.</li></ol></div>
+  <div class="qz" data-set="ox8" data-t="O / X" data-o="O|X"></div>
+ </div>
+</section>
+
+<!-- ===================== FUTURE ===================== -->
+<section class="sec u3" id="s9">
+ <div class="sh"><div class="in">
+  <div class="uc">PPT 이론 2차시</div>
+  <h2>역사 × 미래: AI는 어디로 가고 있을까</h2>
+  <div class="tags"><span class="tg">교과서 III-01·02와 연결</span><span class="tg p">PPT 이론 2차시</span><button class="dn" data-s="s9" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <h3>1. AI의 수준 3단계와 특이점</h3>
+  <div class="scroll"><table class="t stack"><thead><tr><th>단계</th><th>뜻</th><th>예</th></tr></thead><tbody>
+   <tr><td class="nw"><b>ANI</b> 약인공지능<br><span class="mut">Narrow</span></td><td><b class="k">학습한 종류의 일에서만</b> 능력을 발휘</td><td>알파고, 번역기, 챗봇, 딥블루, 계산기</td></tr>
+   <tr><td class="nw"><b>AGI</b> 범용 인공지능<br><span class="mut">General</span></td><td><b class="k">처음 보는 일도</b> 사람처럼 금방 익혀 해냄 = 모든 분야에서 사람만큼</td><td>아직 없음 (여러 기업의 목표)</td></tr>
+   <tr><td class="nw"><b>ASI</b> 초인공지능<br><span class="mut">Super</span></td><td>모든 분야에서 <b class="k">전문가보다 뛰어남</b> = 사람 이상</td><td>아직 없음 (가설), 영화 속 '울트론'</td></tr>
+   <tr><td class="nw"><b>특이점</b><br><span class="mut">Singularity</span></td><td>단계가 아니라 <b class="k">시점</b>. AI가 더 나은 AI를 만들며 발전 속도가 폭발하는 가상의 시점</td><td>가설</td></tr>
+  </tbody></table></div>
+  <div class="g2">
+   <div class="card"><h4>구분 기준</h4><p>① <b>얼마나 넓게</b>: 처음 보는 일도 사람처럼 금방 익히는가 (ANI → AGI)<br>② <b>얼마나 잘</b>: 최고의 인간 전문가보다 뛰어난가 (AGI → ASI)</p><p>약인공지능의 '약(Narrow)'은 <b class="k">약하다(X) 범위가 좁다(O)</b>. 딥블루는 체스 최고 수준이지만 체스 하나만 해서 약인공지능.</p><p class="ex">ChatGPT도 <b>약인공지능</b>: 할 수 있는 일은 넓지만 배운 범위 밖의 일은 스스로 익히지 못함. 핵심 질문 = 배운 범위 밖의 새로운 일을 스스로 익힐 수 있는가?</p></div>
+   <div class="card"><h4>AGI, 이미 가까워졌을까? 기준에 따라 다름</h4><p><b>성과 기준</b> "사람보다 잘하면 AGI" (OpenAI 헌장) → 가까워졌다: 수학 올림피아드 금메달 수준(2025, 6문제 중 5문제), 한 AI가 번역·글쓰기·코딩·수학을 모두</p><p><b>학습 능력 기준</b> "새것을 사람처럼 빨리 익히면 AGI" (프랑수아 숄레, ARC-AGI) → 아직 멀었다: 처음 보는 게임 규칙 익히기에서 사람 100점일 때 AI 1점 미만(2026.3). 사람은 예시 몇 개로, AI는 막대한 데이터로 배움</p></div>
+  </div>
+  <div class="qz" data-set="level" data-t="이 AI는 어느 수준일까?" data-o="ANI|AGI|ASI"></div>
+
+  <h3>2. AI 에이전트와 멀티 에이전트</h3>
+  <div class="g2">
+   <div class="card"><p><b>챗봇</b>: 사용자가 질문하면 텍스트로 답변 ("제주 여행 계획 추천해 줘" → 일정을 글로, 검색·예약은 사용자가)</p><p><b class="k">AI 에이전트</b>: 사용자가 <b>목표</b>를 주면 <b class="k">[인식 → 계획 → 실행 → 평가]</b> 루프를 스스로 반복하며 결과물을 직접 만드는 방식 = 목표를 주면 스스로 계획하고 행동하는 비서 같은 AI ("제주 여행 준비해 줘" → 예약 직전까지 준비, 최종 결제는 사용자). <b>2024년</b>부터 본격 확산.</p><p class="ex">반복 구조: 목표 → 계획(두뇌) → 도구 사용(손) → 결과 확인(두뇌) → 목표 달성? 아니면 계획을 고쳐 다시. 예: 왕복 30만 원 이하 항공권 → 35만 원(미달) → 다른 항공사·시간대로 재시도 → 28만 원 달성 → 결제 전 사람에게 확인</p></div>
+   <div class="card"><h4>활용</h4><p>코딩 에이전트(원인 찾기→코드 수정→테스트), 리서치 에이전트(검색 수십 번→비교→보고서), 컴퓨터 조작 에이전트(화면 읽기→칸 찾기→클릭·입력). 공통점: 사람이 하던 <b>여러 단계의 일을 이어서 스스로</b>.</p><h4 style="margin-top:10px">멀티 에이전트</h4><p>여러 AI가 <b>역할을 나눠 협업</b>. 예: 총괄 에이전트(일을 나누고 결과를 합침) + 조사·디자인·검토 에이전트. 더 잘하는 이유: <b>역할 분담</b>(더 꼼꼼) · <b>동시 진행</b>(더 빠르게) · <b>서로 검토</b>(더 정확). 단, 계산량이 일반 대화의 <b>약 15배</b> → 간단한 일엔 비효율.</p><p class="ex">사례: Anthropic 리서치(2025, 단일보다 90.2%↑), 구글 AI 공동 과학자(2025, 가설 생성·비판), ChatDev(2023, CEO·프로그래머·리뷰어·테스터)</p></div>
+  </div>
+
+  <h3>3. 온디바이스 AI</h3>
+  <div class="g2">
+   <div class="scroll"><table class="t"><thead><tr><th></th><th>클라우드 AI</th><th>온디바이스 AI</th></tr></thead><tbody>
+    <tr><td>처리 위치</td><td>클라우드 서버</td><td><b>내 기기 안</b></td></tr>
+    <tr><td>반응 속도</td><td>통신 시간이 걸림</td><td>바로 반응</td></tr>
+    <tr><td>개인정보</td><td>기기 밖 서버로 전송</td><td>내 기기에만 남음</td></tr>
+    <tr><td>인터넷</td><td>꼭 필요</td><td>없어도 됨</td></tr>
+    <tr><td>쓰는 모델</td><td>거대한 모델 가능</td><td>기기에 맞는 작은 모델</td></tr>
+    <tr><td>비용</td><td>서버 운영 비용</td><td>기기 성능에 맞게</td></tr>
+   </tbody></table></div>
+   <div class="card"><h4>어떻게 가능해졌나</h4><p>작아진 AI 모델 = <b class="k">소형 언어 모델(sLM)</b>, 폰 속 AI 전용 칩 = <b class="k">NPU(신경망 처리 장치)</b></p><p>예: 인터넷 없이 번역, 사진 속 물체 지우기, 통화 실시간 통역</p><p>그래서 <b>함께 씀</b>: 간단한 일은 내 기기, 어려운 일은 클라우드.</p></div>
+  </div>
+
+  <h3>4. 피지컬 AI</h3>
+  <div class="def"><b class="k">피지컬 AI</b> = 현실 세계를 보고, 판단하고, <b>몸으로 움직이는</b> AI. (2016 알파고는 바둑은 이겼지만 돌을 직접 놓지 못함)</div>
+  <div class="g3">
+   <div class="card"><h4>모라벡의 역설</h4><p>1980년대 로봇 공학자 한스 모라벡: <b class="k">"어려운 건 쉽고, 쉬운 건 어렵다."</b> 바둑·복잡한 계산·수학 올림피아드는 AI에게 쉽고, 걷기·컵 잡기·블록 쌓기는 어려움.</p><p class="ex">이유: 챗봇은 인터넷의 글로 배웠지만, 손 감각·힘 조절 데이터는 구하기 어려움</p></div>
+   <div class="card"><h4>무엇이 바뀌었나: 두뇌</h4><p>기존 공장 로봇(용접 로봇): 늘 같은 자리, 입력된 동작 반복, 부품이 비뚤어지면 멈추거나 실패.<br>피지컬 AI 로봇(집 정리): 매일 바뀌는 환경, <b>보고 판단해서</b> 동작을 정함, 비뚤어지면 다시 보고 조정.</p><p><b class="k">VLA 모델</b> = Vision(보고) + Language(말을 알아듣고) + Action(움직이는). 챗봇이 다음 단어를 예상하듯, 영상과 명령을 보고 <b>다음 동작</b>을 예상 (구글 딥마인드 '제미나이 로보틱스', 2025.3)</p></div>
+   <div class="card"><h4>컵 하나를 집기까지</h4><div class="flow"><span>감지 (센서)</span><i>→</i><span>판단 = 계획</span><i>→</i><span>행동 = 도구 사용</span><i>→</i><span>확인 = 결과 확인</span></div><p>미끄러지면 힘을 조정해 다시 판단. 에이전트와 같은 반복 구조, 다른 점은 도구 대신 <b>진짜 몸</b>. 세게 쥐면 깨지고 약하면 미끄러져 판단이 어려움.</p></div>
+  </div>
+  <div class="g2">
+   <div class="card"><h4>어디까지 왔나</h4><p>실험·예약: 가정용 휴머노이드 1X 네오(약 2만 달러, 어려운 일은 원격 조종) / 시범 운영: 현대차그룹 아틀라스(2026.1 양산형 공개, 2028 공장 투입 계획) / 실제 서비스: 웨이모 자율주행 택시(미국 15개 도시 유료 운행, 주당 약 50만 회)</p></div>
+   <div class="card"><h4>아직 남은 과제</h4><ul><li>부족한 학습 데이터: 손 감각·동작 데이터는 직접 모아야 → 원격 조종 중 집 안 노출</li><li>높은 가격: 약 2만 달러</li><li>안전의 불확실성: 무거운 기계, 충돌·끼임 검증 필요</li><li>윤리적 판단: 자율주행차가 사고를 피할 수 없다면? → 사회적 합의 필요. 로봇이 다치게 하면 누구 책임?</li></ul></div>
+  </div>
+  <p><b>정리</b>: AI가 일하는 분야와 방식이 확장 중. 복잡한 업무는 <b>멀티 에이전트</b>가 대신 → 내 손 안에서 <b>온디바이스</b>로 쉽고 빠르게 → 바로 옆에서 <b>피지컬 AI</b>로 직접.</p>
+ </div>
+</section>
+
+<!-- ===================== III-04 ===================== -->
+<section class="sec u3" id="s10">
+ <div class="sh"><div class="in">
+  <div class="uc">III-04</div>
+  <h2>인공지능 윤리</h2>
+  <div class="tags"><span class="tg">교과서 p.162–166</span><button class="dn" data-s="s10" type="button" aria-pressed="false">다 봤어요</button></div>
+ </div></div>
+ <div class="bd">
+  <p class="mut">생각 열기(p.162): "장님 코끼리 만지기" – 각자 만진 부위(돌, 키, 무, 절굿공이)를 코끼리 전부라고 착각. AI도 <b>부분적인 데이터만</b> 학습하면 이런 일이 생길 수 있다.</p>
+  <h3>1. 인공지능의 편향성 <small>p.163</small></h3>
+  <div class="g3">
+   <div class="card"><h4>편견</h4><p>사람처럼 AI도 편견이 생길 수 있음. 사람들의 편견이 담긴 데이터를 학습하면 편견을 가진 결과 → 어떤 종류의 <b>차별</b>.</p><p class="ex">편견 사례: "첫째니까 책임감이 강하고 사람들을 잘 챙길 거야."</p></div>
+   <div class="card"><h4>확증 편향</h4><p><b class="k">확증 편향</b> = 가설의 진위를 가리거나 문제를 해결할 때 자신의 <b>신념과 일치하는 정보만</b> 취하고 상반되는 정보는 무시하는 <b>무의식적</b> 사고 성향 (보고 싶어하는 것만 봄). AI 추천 시스템이 보고 싶어하는 주제만 계속 보여 주면 확증 편향이 <b>가속화</b>.</p></div>
+   <div class="card"><h4>편향성(bias)</h4><p><b class="k">편향성</b> = 중립적이지 못하고 <b>한쪽으로 치우친</b> 성질 → 결과를 왜곡하거나 특정 집단에 피해.</p><p>AI 편향성 = <b class="k">데이터 편향성</b> + <b class="k">알고리즘 편향성</b></p></div>
+  </div>
+  <h3>데이터 편향성 <small>p.164</small></h3>
+  <p>기계학습은 데이터셋이 <b>누구에 의해 어떻게 수집</b>되었는지에 따라 결과가 달라짐. 수집·학습 과정에서 <b>인종, 성별, 종교</b> 등 사람의 편향성이 반영될 수 있음. <b class="k">데이터 편향성</b>은 학습에 사용되는 데이터가 편향성을 가진 경우 발생.</p>
+  <div class="flow"><span>사람이나 사회의 편견</span><i>→ 데이터에 반영 →</i><span>편향된 데이터</span><i>→ 학습 →</i><span>편향된 인공지능</span></div>
+  <div class="g3">
+   <div class="card"><h4>① 맥박 산소 측정기</h4><p>피부에 빛을 비춰 작동. 인종별 <b>멜라닌 색소값</b>이 다른데 <b>백인 환자</b> 기준을 표준으로 삼아 흑인 환자의 수치를 잘못 보고할 가능성</p></div>
+   <div class="card"><h4>② 여권 사진 심사</h4><p>동양계 뉴질랜드인의 사진이 "<b>눈을 감았습니다</b>"로 거부. AI 여권 사진 심사 자동화가 상대적으로 눈이 작은 아시아인 사진을 인식하지 못함</p></div>
+   <div class="card"><h4>③ AI 채용 프로그램</h4><p>미국 기업: 경력 10년 이상 <b>남성만</b> 추천, '여성 체스 동아리' 같은 문구가 있으면 제외 → 성차별, 결국 <b>폐기</b>. 지난 10년간 이력서를 학습해 산업 특성상 남성이 더 적합하다고 여김</p></div>
+  </div>
+  <h3>알고리즘 편향성 <small>p.165</small></h3>
+  <div class="g2">
+   <div class="card"><p>AI는 개발자가 만든 알고리즘에 따라 자동화된 추론을 수행. 추천 알고리즘(나이·체형·취향 고려한 옷 추천) 덕분에 의사 결정 노력을 절약.</p><p>하지만 <b class="k">알고리즘 편향성</b>은 우리의 <b>취향이나 가치관에 따라 한쪽으로 치우치게 되는 편향성을 더욱 가속화</b>할 수 있음. 추천한 뉴스·영화·드라마만 보면 가치관이 한쪽으로 지나치게 기울 수 있음.</p></div>
+   <div class="card"><p><b class="k">필터 버블</b> = 알고리즘으로 사용자 행태를 분석해 맞춤 특정 데이터만 제공 → 다른 정보를 접하지 못하고 <b>특정 정보만 소비</b>하게 되는 현상</p><p><b class="k">분극화</b> = 서로 대립되는 두 입장으로 갈라지거나 가르는 것</p><p class="ex">그림 III-5: 동영상 플랫폼 개발자 "제 알고리즘의 필터 버블이 사회의 분극화를 더 심하게 만들어서 걱정". 미국 연구소 1만 명 연구: SNS 추천 알고리즘 영향으로 지난 20년간 개인적·정치적으로 가장 분극화.</p></div>
+  </div>
+  <div class="qz" data-set="bias" data-t="데이터 편향성일까, 알고리즘 편향성일까? (스스로 해 보기 사례 A·B 포함)" data-o="데이터 편향성|알고리즘 편향성"></div>
+  <h3>2. 윤리적 딜레마 <small>p.166</small></h3>
+  <div class="def"><b class="k">윤리적 딜레마</b> = 도덕적으로 어떤 결정을 해야 할 때, <b>여러 가치가 서로 충돌</b>하여 쉽게 결정할 수 없는 난처한 상황</div>
+  <div class="g2">
+   <div class="card"><h4>공항 짐 옮기기 도우미 로봇</h4><p>동시 요청: ① 젊은 청년, 거리 <b>100m</b>, 짐 <b>10kg</b> / ② 임산부, 거리 <b>800m</b>, 짐 <b>15kg</b>. 어느 요청을 먼저?</p><p><b>효율성</b>을 고려하면 가까운 청년 먼저가 합리적. <b>임산부를 배려</b>해야 한다는 가치를 반영하면 짐이 더 무겁고 신체적 제약이 있는 임산부 먼저가 더 바람직할 수도.</p></div>
+   <div class="card"><h4>결론</h4><p>AI는 <b>사람들이 설계한 알고리즘대로</b> 움직인다: 상황을 인식하고 최적의 값을 선택해 프로그래밍된 대로 행동.</p><p>딜레마 상황에서는 중요하게 여기는 가치에 따라 정답이 달라지므로, AI가 어떻게 행동해야 할지에 대한 <b class="k">충분한 사회적 논의</b>가 필요하다.</p></div>
+  </div>
+  <div class="blk"><b class="t30">30초 개념 정리</b><ol><li>인공지능은 객관적 데이터를 기반으로 하므로 편향성이 나타나지 않는다. (<span class="bl">X</span>)</li><li>취향이나 가치관에 따라 한쪽으로 치우치는 편향성이 나타날 수 있다. (<span class="bl">O</span>)</li><li><span class="bl">윤리적 딜레마</span>는 도덕적으로 어떤 결정을 해야 할 때, 여러 가치가 서로 충돌하여 쉽게 결정할 수 없는 난처한 상황을 말한다.</li></ol></div>
+  <p class="out">범위 밖: p.163 함께 해 보기 '사회의 편향성 찾아보기', p.167–169.</p>
+ </div>
+</section>
+
+<!-- ===================== CHEAT ===================== -->
+<style>
+.cs{background:var(--hd);color:#fff;padding:30px max(5vw,16px)}
+.cs .in{max-width:1180px;margin:0 auto}
+.cs h2{font-size:clamp(26px,4vw,38px);margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.cs .card{background:#ffffff14;color:#fff}
+.cs .card h4{color:#ffd23f}
+.cs code{background:#ffffff22;color:#fff}
+.cs .ex,.cs .mut{color:#cfe6e8}
+.cs table.t td{border-color:#ffffff26}
+</style>
+<section id="s11" class="cs">
+ <div class="in">
+  <h2>시험 직전 한 장 요약</h2>
+  <div class="g3">
+   <div class="card"><h4>계산식</h4><ul>
+    <li><b>y = ax + b</b>: a 기울기(x가 1 늘 때 y 변화량), b 절편(x=0일 때 y)</li>
+    <li><b>퍼셉트론</b>: 입력1×가중치1 + 입력2×가중치2 + … + 편향 → 활성화 함수 → 임계값을 넘으면 1</li>
+    <li><b>새 기울기 = 현재 기울기 − 학습률 × 경사</b></li>
+    <li>경사 ≈ 오차 점수 변화 ÷ 기울기 변화 (0.2319 ÷ 0.01 ≈ 23.2)</li>
+    <li>MSE = (오차²)의 평균, 오차 = 실제 − 예측 (세로 거리)</li>
+    <li>결정계수 = 상관계수², 0~1 (0.7↑ 잘, 0.3~0.7 어느 정도, 0.3↓ 잘 못)</li>
+    <li>2차함수 꼭짓점 x = −b ÷ 2a</li>
+   </ul></div>
+   <div class="card"><h4>헷갈리는 짝</h4><ul>
+    <li>기울기(직선) vs 경사(오차 곡선)</li>
+    <li>활성화 함수(합계를 바꿈) vs 임계값(1/0 기준)</li>
+    <li>분류(정답 O, 그룹 미리) vs 군집화(정답 X)</li>
+    <li>분류(종류) vs 예측(숫자)</li>
+    <li>k-NN의 k(이웃 수) vs k-평균의 k(군집 수), 둘 다 하이퍼파라미터</li>
+    <li>이진 분류(2개) vs 다중 분류(3개 이상)</li>
+    <li>독립변수(속성) vs 종속변수(정답)</li>
+    <li>범주형 → 최빈값, 연속형 → 평균</li>
+    <li>순전파(입력→출력) vs 역전파(출력→입력)</li>
+    <li>탐험(새 시도) vs 이용(아는 것 중 최선)</li>
+    <li>데이터 편향성 vs 알고리즘 편향성(필터 버블)</li>
+    <li>ANI(좁다) / AGI(사람만큼 모든 분야) / ASI(사람 이상), 특이점은 '시점'</li>
+   </ul></div>
+   <div class="card"><h4>숫자</h4><ul>
+    <li>1936 튜링 머신 · 1950 튜링 테스트 · 1956 다트머스 · 1958 퍼셉트론 · 1970(PPT 1974) 암흑기 · 1980 전문가 시스템 · 1986 역전파 · 1989 CNN · 1997 딥블루 · 2012 알렉스넷 · 2014 GAN · 2016 알파고 · 2017 트랜스포머 · 2020 알파폴드2 · 2022 ChatGPT · 2024 추론 모델</li>
+    <li>딥블루 3.5 : 2.5, 알파고 4 : 1, 알렉스넷 오류율 15.3% vs 26.2%</li>
+    <li>survey (30, 4) → (30, 4) → (28, 4) → (27, 4) → (27, 3)</li>
+    <li>sleep = −0.46 × phone + 9.22, R² 0.77, 상관계수 −0.88</li>
+    <li>MSE: 기울기 −0.2 → 1.99, −0.46 → 0.27, −0.8 → 3.14</li>
+    <li>학습률: 0과 1 사이 (0.001 / 0.01 / 0.03 / 0.05)</li>
+    <li>일자리: 710만 사라짐(2016 보고서) vs 9,700만 생김(2020 보고서)</li>
+    <li>우편국 98%, 허수아비 30m, 소설 1,450편, 멀티 에이전트 15배</li>
+   </ul></div>
+  </div>
+  <p class="mut" style="margin-top:14px">범위 밖 모음: 교과서 p.14–15, 20–21, 80–82(활동), 94, 96, 122–123, 149, 154–155, 167–169 · 코드 concat()·info()·boxplot·corr() · PPT 7차시 후속탐구(다중회귀), 9차시 추가 학습.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* 핵심어 가리기 */
+const hb=$('#hideBtn');
+const setHide=on=>{document.body.classList.toggle('hide',on);hb.setAttribute('aria-pressed',on);hb.textContent=on?'핵심어 보이기':'핵심어 가리기';$$('.k.show').forEach(e=>e.classList.remove('show'));store.set('ai-hide',on)};
+hb.onclick=()=>setHide(!document.body.classList.contains('hide'));
+setHide(store.get('ai-hide',false));
+document.addEventListener('click',e=>{const k=e.target.closest('.bl, body.hide .k');if(k)k.classList.toggle('show')});
+
+/* 진도 */
+const done=new Set(store.get('ai-done',[]));
+const prog=()=>{const n=done.size;$('#pbar').style.width=(n*10)+'%';$('#ptxt').textContent='다 본 단원 '+n+' / 10';$$('.dn').forEach(b=>{const on=done.has(b.dataset.s);b.setAttribute('aria-pressed',on);b.textContent=on?'다 봤어요 ✓':'다 봤어요'})};
+$$('.dn').forEach(b=>b.onclick=()=>{const s=b.dataset.s;done.has(s)?done.delete(s):done.add(s);store.set('ai-done',[...done]);prog()});
+prog();
+
+/* 내비 표시 */
+const navA=$$('#nav a');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+$$('section[id]').forEach(s=>io.observe(s));
+
+/* 문제 */
+const QZ={
+feat:[["AI 스피커가 센서로 사람의 목소리를 인식하고 내용을 해석해 정보를 처리한다","인식과 이해","감각 기관(센서)으로 외부 정보를 인식하고 이해"],["텍스트·음성·표정·데이터를 분석해 사람에게 내재된 감정을 알아낸다","추론","학습 후 주어진 정보를 조합해 결론을 도출"],["자율 주행차가 속도, 차선 변경, 교통 신호 대응을 인간의 개입 없이 결정한다","자율성","의사 결정을 스스로 하는 능력"],["사람이 독서와 경험으로 배우듯 기계학습과 딥러닝으로 배운다","학습","판단·행동하려면 미리 학습된 상태여야 함"]],
+ox1:[["인공지능은 실생활에서만 사용된다.","X","과학 등 다양한 학문 분야의 연구에도 활용된다."],["튜링 테스트에서 판정관은 어느 방에 사람이 있는지 미리 알고 있다.","X","판정관은 모른다. 구별하지 못하면 컴퓨터가 지능을 가진 것으로 본다."],["'인공지능'이라는 용어는 1950년 튜링의 논문에서 처음 만들어졌다.","X","1956년 다트머스 회의(존 매카시 등)에서 처음 제안·사용."],["인공지능의 자율성은 인간의 개입 여지가 줄어들면서 늘어나고 있다.","O","빠른 처리 능력 덕분."]],
+field:[["목소리로 코로나19 감염 여부를 진단하는 애플리케이션","의학",""],["주차 위반 티켓, 자녀 수당처럼 증거가 적은 사건을 AI가 판결 (에스토니아)","법학",""],["반경 30m 안의 동물을 감지해 레이저나 싫어하는 주파수로 쫓아내는 허수아비","농업",""],["유전적 변이와 질병 연관성 탐색, 새로운 화합물 설계","생명 공학",""],["문서·미술품·유물을 디지털 아카이브로 구축해 보존","인문 과학","문화유산 보존. 자동 요약·문장 완성(글쓰기)도 인문 과학."],["과거 거래 데이터로 부동산 가격 변동을 예측","사회 과학","경제 분야"]],
+ox2:[["오늘날 인공지능은 단순한 문제를 해결할 때만 활용된다.","X","복잡한 문제를 빠르고 정확하게 해결한다."],["생명 공학과 의학 분야에서는 AI가 이용되지만, 법학 분야에서는 AI로 문제를 해결하기 어렵다.","X","AI 판사, 판례 분석, 변론 근거 추천."],["AI는 개인의 삶뿐만 아니라 다양한 학문 분야에서 중요한 역할을 한다.","O",""]],
+pre:[["성별이 '여', '남', '남자', '여자'로 제각각인 것을 '여', '남'으로 통일","데이터 변환","replace({'남자':'남','여자':'여'})"],["file1.csv와 file2.csv를 하나의 데이터프레임으로 합침","데이터 통합",""],["BMI가 비어 있는 행을 삭제","데이터 정제","결측치 처리"],["의료비와 상관없는 연락처 열을 삭제","데이터 축소","drop('연락처', axis=1)"],["070103, 07/01/03을 20070103 형태로 바꿈","데이터 변환",""],["4차시: 생산자 물가와 소비자 물가 파일 2개를 연도에 맞춰 하나로","데이터 통합","PPT에서 '데이터 통합'이라고 명시"],["키 772cm를 바로잡거나 삭제","데이터 정제","이상치 처리"]],
+fn:[["몇 행 몇 열인지 확인",".shape","괄호 없이 df.shape"],["열마다 빈칸이 몇 개인지",".isnull().sum()",""],["완전히 같은 행이 하나라도 있는지",".duplicated().any()",""],["하윤의 phone 180을 3으로",".replace()","df = df.replace(180, 3)"],["빈칸이 있는 행 전체를 삭제",".dropna()","30행 → 28행"],["같은 행은 처음 것만 남기고 삭제",".drop_duplicates()","28행 → 27행"],["memo 열을 삭제",".drop()","drop('memo', axis=1), 4열 → 3열"]],
+ox3:[["df.dropna()만 실행해도 df가 바뀐다.","X","df = df.dropna()처럼 다시 저장해야 한다."],["replace를 실행하면 표의 크기(shape)가 바뀐다.","X","값만 바꾸므로 (30, 4) 그대로."],["이상치는 점검 함수 3개로 자동으로 찾을 수 있다.","X","print(df)로 표를 보며 직접 찾는다."],["to_csv에서 index=False를 빼면 다시 불러올 때 Unnamed: 0 열이 생긴다.","O",""],["정리 함수를 실행하면 원본 survey.csv 파일도 바뀐다.","X","코랩 안의 df만 바뀐다. 그래서 clean.csv로 저장."],["결측치나 이상치는 발견하면 항상 제거해야 한다.","X","그 자체로 유의미하면 함부로 제거·대체하지 않는다."],["상관계수의 절댓값이 0에 가까울수록 두 변수의 관계가 강하다.","X","절댓값이 1에 가까울수록 강하다."],["범주형 데이터의 결측치는 평균으로, 연속형은 최빈값으로 대체한다.","X","반대. 범주형 → 최빈값, 연속형 → 평균."],["데이터 축소는 처리 시간을 줄이고 저장 공간을 절약할 수 있다.","O","정확성도 유지하거나 높인다."]],
+cp:[["웹툰 앱: 이 독자가 다음 화를 미리보기로 결제할까?","분류","결제한다/안 한다"],["날씨 앱: 내일 낮 최고 기온은 몇 도일까?","예측",""],["온라인 게임: 이 플레이어는 불법 프로그램을 쓸까?","분류",""],["음악 앱: 이 노래를 이번 주에 몇 번 반복 재생할까?","예측","'좋아할까?'로 물으면 분류"],["지도 앱: 학교까지 버스로 몇 분 걸릴까?","예측",""],["카메라 앱: 사진 속 동물은 개일까, 고양이일까?","분류",""],["중고거래: 이 물건은 얼마에 팔릴까?","예측",""],["OCR: 사진 속 글자가 무엇인가?","분류",""]],
+type:[["메일 앱: 사람들이 '스팸 신고'를 누른 메일로 학습, 새 메일이 스팸인지 가려냄","지도학습","신고 기록이 정답(레이블)"],["사진 앱: 이름표 없이 비슷한 얼굴끼리 모아 인물 앨범을 만듦","비지도학습","인물 이름은 나중에 내가 붙임"],["게임 AI: 레이싱을 수없이 달려 보며 빨리 들어오면 받는 점수로 운전법을 익힘","강화 학습",""],["번역 앱: 사람이 번역한 한국어-영어 문장 쌍으로 학습","지도학습","문장마다 정답 번역"],["쇼핑 앱: 구매 기록이 비슷한 손님끼리 묶어 '캠핑족', '홈카페족' 그룹을 만듦","비지도학습",""],["청소 로봇: 부딪히면 감점, 먼지를 치우면 점수를 받으며 경로를 익힘","강화 학습",""],["신용 카드 거래에서 정상 패턴을 벗어난 이상치를 탐지 (교과서 활동 3)","비지도학습",""],["바둑·체스에서 상태와 행동, 결과로 얻는 보상으로 최적 전략 학습 (교과서 활동 6)","강화 학습",""],["포도의 색깔과 당도의 관계를 학습해 새 포도의 당도를 예측","지도학습",""],["챗GPT가 사람이 더 선호한 답변을 기준으로 학습 (RLHF)","강화 학습","사람의 피드백을 이용한 강화 학습"]],
+ox4:[["비지도학습을 할 때는 정답 데이터 없이 입력 데이터만 주면 된다.","O",""],["강화 학습을 위해서는 입력 데이터와 대응되는 정답 데이터가 함께 주어져야 한다.","X","정답 대신 보상."],["분류 알고리즘과 군집화 알고리즘은 모두 지도학습에 해당한다.","X","군집화는 비지도학습."],["컴퓨터가 반복문에 의해 동일 작업을 반복할 때 자연스럽게 학습이 이루어지는 것을 강화 학습이라고 한다.","X","환경과 상호작용하며 보상을 최대화하는 행동을 배움."],["강화 학습은 지도·비지도학습보다 구현이 상대적으로 어렵다.","O","그래도 중요성은 점점 높아짐."],["탐험만 계속하면 가장 빠른 길을 찾을 수 있다.","X","출구를 못 찾고 방황. 탐험과 이용의 균형이 핵심."]],
+algo:[["환자의 의료 기록을 바탕으로 질병의 유무를 분류","k-최근접 이웃",""],["하루 보행량과 의료비 지출 사이의 선형 관계를 파악","선형 회귀분석",""],["소비 패턴·연령대·지역으로 고객을 여러 집단으로 나눠 마케팅","k-평균",""],["강수량과 우산 판매량을 기록해 예상 강수량에 맞춰 우산 재고 준비 (p.99)","선형 회귀분석",""],["정답이 붙은 동물 중 가장 가까운 3마리를 보고 새 동물의 종류 결정","k-최근접 이웃",""],["정답 없이 데이터를 3묶음으로 나누고, 중심을 평균 위치로 옮기기를 반복","k-평균",""]],
+ox5:[["k-NN의 k는 학습을 통해 자동으로 결정된다.","X","사용자가 직접 설정하는 하이퍼파라미터."],["선형 회귀분석은 레이블이 포함된 데이터를 학습하므로 지도학습에 속한다.","O",""],["경사가 양수이면 기울기를 증가시킨다.","X","경사의 반대 방향, 즉 감소."],["학습률이 클수록 항상 빠르고 정확하게 바닥에 도착한다.","X","너무 크면 바닥을 지나쳐 학습에 실패."],["k-평균에서 군집의 중심은 그 군집에 속한 데이터의 산술 평균 위치이다.","O",""],["k-NN은 데이터가 많아질수록 예측이 빨라진다.","X","비교할 것이 많아져 느려진다."],["반복 횟수는 무조건 많을수록 좋다.","X","오차가 거의 줄지 않을 때 멈춤."],["오차는 실제 점과 직선 사이의 수직(최단) 거리로 잰다.","X","세로(y축) 거리. 수직 거리는 계산이 복잡."]],
+cv:[["자율 주행차가 자동차·사람·신호등을 분류","컴퓨터 비전",""],["한국어 문장을 같은 뜻의 영어 문장으로 번역","자연어 처리",""],["중고 거래 앱에 올린 물건 이미지로 카테고리 추천","컴퓨터 비전",""],["소리로 입력된 목소리를 텍스트로 변환","자연어 처리","음성 인식"],["저해상도 영상을 4K로 (슈퍼 레졸루션)","컴퓨터 비전",""],["글을 입력하면 작성자의 감정을 예측 (감성 분석)","자연어 처리",""],["공장에서 불량·결함 제품을 검사","컴퓨터 비전","p.147"],["수화를 텍스트로 바꿔 장애인과 비장애인의 소통을 도움","자연어 처리","p.148"],["범죄에 쓰일 위험 물품을 판독","컴퓨터 비전","p.148 보안"]],
+ox6:[["활성화 함수는 1(참)과 0(거짓)을 정하는 기준값이다.","X","그건 임계값. 활성화 함수는 합계를 알맞은 형태로 바꿈."],["렐루 함수는 음수를 0으로, 0을 넘는 값은 그대로 출력한다.","O",""],["시그모이드 함수는 0에서 1 사이의 확률값으로 바꾼다.","O",""],["은닉층이 여러 개인 신경망을 얕은 신경망이라고 한다.","X","심층 신경망. 이를 활용하는 기계학습이 딥러닝."],["오차 역전파는 입력층에서 출력층 방향으로 가중치를 수정한다.","X","출력층 → 입력층."],["숫자값을 예측하는 모델의 손실함수로 평균제곱오차를 쓴다.","O","이진 분류는 이진 교차 엔트로피, 다중 분류는 범주형 교차 엔트로피."],["활성화 함수가 없으면 층을 아무리 쌓아도 결국 직선 1개와 같다.","O",""],["딥러닝은 지도·비지도·강화 학습과 나란한 네 번째 학습 유형이다.","X","세 유형 모두에 쓸 수 있는 두뇌(모델)."],["편향은 입력값마다 곱하는 값이다.","X","입력마다 곱하는 건 가중치, 편향은 합계에 더하는 상수."]],
+hist:[["'인공지능'이라는 용어가 처음 쓰인 행사는?","다트머스 회의","1956, 존 매카시 등",["튜링 테스트","다트머스 회의","이미지넷 대회"]],["1997년 체스 챔피언 카스파로프를 이긴 AI는?","딥블루","3.5 : 2.5",["알파고","딥블루","알렉스넷"]],["GPU와 대량 데이터로 2012년 이미지넷 대회에서 압승한 것은?","알렉스넷","딥러닝 시대의 개막, 제프리 힌튼 교수팀",["알렉스넷","트랜스포머","퍼셉트론"]],["'Attention Is All You Need' 논문으로 LLM의 기반이 된 것은?","트랜스포머","2017, 구글 연구진",["GAN","트랜스포머","CNN"]],["전문가의 지식과 경험을 데이터베이스화해 의사 결정 과정을 프로그래밍한 것은?","전문가 시스템","1980",["전문가 시스템","퍼셉트론","AI 에이전트"]],["1989년 얀 레쿤과 요슈아 벤지오가 초기 구조를 개발한 것은?","합성곱 신경망(CNN)","교과서 연표",["생성적 적대 신경망(GAN)","합성곱 신경망(CNN)","튜링 머신"]],["2014년 이미지 생성 분야에서 활용된 것은?","생성적 적대 신경망(GAN)","교과서 연표",["생성적 적대 신경망(GAN)","합성곱 신경망(CNN)","알파폴드2"]],["다층 신경망을 오차를 거꾸로 전달해 학습시키는 방법이 대중화된 해는?","1986년","럼멜하트·힌턴·윌리엄스, 「네이처」",["1958년","1986년","2012년"]],["로젠블랫이 뇌의 신경세포를 흉내 낸 학습 기계를 발표한 해는?","1958년","퍼셉트론, 딥러닝의 조상",["1950년","1956년","1958년"]],["알파고가 이세돌 9단을 이긴 결과는?","4 : 1","2016년 3월 서울, 강화 학습",["3 : 2","4 : 1","5 : 0"]]],
+job:[["단순 조립, 계산, 요금 수납","높음","저숙련 · 정형"],["회계 사무, 통·번역","중간","고숙련 · 정형"],["연구 개발, 의료, 교육","낮음","고숙련 · 비정형"],["간병, 육아, 실버케어, 관리","낮음","저숙련 · 비정형"]],
+ox8:[["AI에 의해 생겨나는 직업보다 사라지는 직업이 많을 것이다.","X","2020 보고서: 9,700만 개 일자리가 새로 생기거나 세분화."],["AI 관련 직업이 세분화·전문화되면서 세부 분야에 전문성을 가진 인재의 수요가 증가한다.","O",""],["AI를 업무에 도입해 업무를 자동화, 가속화한다.","O",""],["미래 사회에는 인간이 AI를 이기려는 노력이 필요하다.","X","AI와 공존할 직업 역량 함양."]],
+level:[["알파고","ANI","바둑 한 가지만"],["ChatGPT","ANI","할 수 있는 일은 넓지만 배운 범위 밖은 스스로 못 익힘"],["영화 속 '울트론' (인류보다 모든 면에서 뛰어남)","ASI",""],["처음 보는 일도 사람처럼 금방 익혀 해내는 AI","AGI","아직 없음"],["딥블루","ANI","체스 최고 수준이지만 체스 하나만"]],
+bias:[["사례 A: 피부색이 검을수록, 여자일수록 얼굴 인식 오류가 높아짐","데이터 편향성","학습 데이터의 편향"],["사례 B: 평평한 지구 음모론 영상이 추천 알고리즘으로 수억 번 추천됨","알고리즘 편향성",""],["백인 환자의 멜라닌 색소값을 표준으로 삼은 맥박 산소 측정기","데이터 편향성",""],["지난 10년간 이력서로 학습해 남성만 추천한 채용 AI","데이터 편향성",""],["SNS 추천 알고리즘의 영향으로 20년간 분극화","알고리즘 편향성","필터 버블"],["눈이 작은 아시아인 사진을 '눈을 감았다'며 거부한 여권 심사","데이터 편향성",""]]
+};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+$$('.qz').forEach(box=>{
+ const set=QZ[box.dataset.set]||[];const def=(box.dataset.o||'').split('|');
+ box.innerHTML='<div class="qh"><b>'+esc(box.dataset.t||'확인 문제')+'</b><span class="sc">0 / '+set.length+' 맞힘</span><button type="button" class="rs">다시 풀기</button></div>'+
+ set.map((it,i)=>{const os=it[3]||def;return '<div class="q" data-a="'+esc(it[1])+'"><p>'+(i+1)+'. '+esc(it[0])+'</p><div class="opts">'+os.map(o=>'<button type="button" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div><p class="ex">'+(it[2]?'정답: <b>'+esc(it[1])+'</b> · '+esc(it[2]):'정답: <b>'+esc(it[1])+'</b>')+'</p></div>'}).join('');
+});
+const score=box=>{const q=box.querySelectorAll('.q');const r=box.querySelectorAll('.q[data-r="1"]').length;box.querySelector('.sc').textContent=r+' / '+q.length+' 맞힘'};
+document.addEventListener('click',e=>{
+ const rs=e.target.closest('.qz .rs');
+ if(rs){const box=rs.closest('.qz');box.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');delete q.dataset.r;q.querySelectorAll('button').forEach(b=>b.classList.remove('ok','no'))});score(box);return}
+ const b=e.target.closest('.q button[data-v]');if(!b)return;
+ const q=b.closest('.q');const right=b.dataset.v===q.dataset.a;
+ q.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));
+ b.classList.add(right?'ok':'no');
+ if(!right)q.querySelectorAll('button').forEach(x=>{if(x.dataset.v===q.dataset.a)x.classList.add('ok')});
+ if(!q.dataset.r)q.dataset.r=right?'1':'0';
+ q.classList.add('done');score(q.closest('.qz'));
+});
+
+/* 전처리 파이프라인 */
+const rows=[[0,'가온','5.5','7.0'],[1,'서준','7.5','5.0'],[2,'하윤','180.0','6.0'],[3,'도현','2.5','NaN'],[7,'민준','NaN','…'],[12,'서준','7.5','5.0']];
+const P=[
+ {t:'0. 불러오고 점검',c:"df = pd.read_csv('survey.csv')\nprint(df.shape)\nprint(df.isnull().sum())\nprint(df.duplicated().any())",s:'(30, 4)',d:'점검 결과: phone 빈칸 1, sleep 빈칸 1, 중복 True. 이상치는 print(df)로 직접: 하윤의 phone 180(3시간을 분으로). memo는 모두 \'설문완료\'라 필요 없는 열.',rep:false,gone:[],memo:true,hit:'all'},
+ {t:'1. 이상치 수정 replace',c:"df = df.replace(180, 3)\nprint(df.head())",s:'(30, 4)',d:'값만 바꾸므로 크기 변화 없음. head()로 3번째 행(하윤)이 3.0이 됐는지 확인.',rep:true,gone:[],memo:true,hit:'rep'},
+ {t:'2. 결측치 삭제 dropna',c:"df = df.dropna()\nprint(df.isnull().sum())",s:'(28, 4)',d:'빈칸이 있는 행 전체 삭제: 도현(3행), 민준(7행). 모든 열이 0이면 성공. (평균으로 채우는 방법도 있지만 수업에선 삭제)',rep:true,gone:[3,7],memo:true,hit:'na'},
+ {t:'3. 중복값 삭제 drop_duplicates',c:"df = df.drop_duplicates()\nprint(df.duplicated().any())",s:'(27, 4)',d:'완전히 같은 행은 처음 것만 남김: 서준 1행은 남고 12행 삭제. False면 중복 없음.',rep:true,gone:[3,7,12],memo:true,hit:'dup'},
+ {t:'4. 필요 없는 열 삭제 drop',c:"df = df.drop('memo', axis=1)\nprint(df.shape)",s:'(27, 3)',d:'axis=1 = 열. 4열 → 3열. 이 셀을 두 번 실행하면 KeyError(이미 삭제).',rep:true,gone:[3,7,12],memo:false,hit:'col'},
+ {t:'5. 저장하고 내려받기',c:"df.to_csv('clean.csv', index=False, encoding='utf-8-sig')\nfiles.download('clean.csv')",s:'clean.csv',d:'원본 survey.csv는 그대로이므로 새 파일로 저장. 제출: clean.csv(27행 3열) + 노트북(.ipynb).',rep:true,gone:[3,7,12],memo:false,hit:''}
+];
+let pi=0;
+$('#pSteps').innerHTML=P.map((p,i)=>'<button type="button" data-i="'+i+'">'+p.t+'</button>').join('');
+const pDraw=()=>{const p=P[pi];
+ $$('#pSteps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===pi));
+ const head='<tr><th></th><th>name</th><th>phone</th><th>sleep</th><th'+(p.memo?'':' class="colx"')+'>memo</th></tr>';
+ const body=rows.map(r=>{const g=p.gone.includes(r[0]);let ph=r[2];let phc='';if(r[0]===2){if(p.rep){ph='3.0';if(p.hit==='rep')phc=' class="hit"'}else if(p.hit==='all')phc=' class="hit"'}
+  const naHit=(p.hit==='all'||p.hit==='na')&&(r[0]===3||r[0]===7);const dupHit=(p.hit==='all'||p.hit==='dup')&&r[0]===12;
+  const c=v=>v==='NaN'&&naHit?' class="hit"':'';
+  return '<tr'+(g?' class="gone"':'')+(dupHit&&!g?' style="background:var(--hi)"':'')+(dupHit&&g?' style="background:var(--hi)"':'')+'><td>'+r[0]+'</td><td style="text-align:left">'+r[1]+'</td><td'+(phc||c(r[2]))+'>'+ph+'</td><td'+c(r[3])+'>'+r[3]+'</td><td'+(p.memo?(p.hit==='all'?' class="hit"':''):' class="colx"')+'>설문완료</td></tr>'}).join('')+'<tr><td>⋮</td><td></td><td></td><td></td><td></td></tr>';
+ $('#pView').innerHTML='<pre><code>'+esc(p.c)+'</code></pre><div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap"><span class="lbl">df.shape</span><span class="shape">'+p.s+'</span></div><p style="margin:6px 0 10px">'+esc(p.d)+'</p><div class="scroll"><table class="mt">'+head+body+'</table></div><p class="mut" style="margin:6px 0 0">30행 중 문제가 있는 행만 골라 보여 줌. 노란색 = 이 단계에서 다루는 칸.</p>';
+};
+$('#pSteps').onclick=e=>{const b=e.target.closest('button');if(b){pi=+b.dataset.i;pDraw()}};
+pDraw();
+
+/* SVG 도우미 */
+const css=v=>'var(--'+v+')';
+const mkFig=(el,draw)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(s);const go=()=>draw(s,s.clientWidth,s.clientHeight);const ro=new ResizeObserver(go);ro.observe(s);return go};
+
+/* k-NN */
+const pets=[['A',20,5,'고양이'],['B',10,10,'개'],['C',14,7,'고양이'],['D',9,9,'개']];
+const E=[12,10];
+const dist=p=>Math.hypot(p[1]-E[0],p[2]-E[1]);
+const sorted=[...pets].sort((a,b)=>dist(a)-dist(b));
+let kk=1;
+const knnGo=mkFig($('#knnFig'),(s,W,H)=>{
+ const l=40,r=16,t=14,b=38;const xr=[6,22],yr=[3,12];
+ const u=Math.min((W-l-r)/(xr[1]-xr[0]),(H-t-b)/(yr[1]-yr[0]));
+ const ox=l+((W-l-r)-u*(xr[1]-xr[0]))/2,oy=t+((H-t-b)-u*(yr[1]-yr[0]))/2;
+ const X=v=>ox+(v-xr[0])*u,Y=v=>oy+(yr[1]-v)*u;
+ let h='';
+ for(let v=xr[0];v<=xr[1];v+=2)h+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+Y(yr[0])+'" y2="'+Y(yr[1])+'" stroke="'+css('line')+'"/>'+(W>420||v%4===0?'<text x="'+X(v)+'" y="'+(Y(yr[0])+18)+'" text-anchor="middle">'+v+'</text>':'');
+ for(let v=yr[0]+1;v<=yr[1];v+=2)h+='<line x1="'+X(xr[0])+'" x2="'+X(xr[1])+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+css('line')+'"/><text x="'+(X(xr[0])-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ h+='<text x="'+X(xr[1])+'" y="'+(Y(yr[0])+34)+'" text-anchor="end">꼬리 길이(cm) →</text><text x="'+(X(xr[0])+4)+'" y="'+(Y(yr[1])+14)+'">체중(kg)</text>';
+ const rad=dist(sorted[kk-1])*u;
+ h+='<circle cx="'+X(E[0])+'" cy="'+Y(E[1])+'" r="'+rad+'" fill="none" stroke="'+css('c')+'" stroke-width="2" stroke-dasharray="6 5"/>';
+ pets.forEach(p=>{const near=sorted.indexOf(p)<kk;const col=p[3]==='개'?css('or'):css('tl');const x=X(p[1]),y=Y(p[2]);
+  h+=(p[3]==='개'?'<circle cx="'+x+'" cy="'+y+'" r="'+(near?10:8)+'" fill="'+col+'"/>':'<rect x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16" rx="2" fill="'+col+'"/>')+(near?'<circle cx="'+x+'" cy="'+y+'" r="14" fill="none" stroke="'+css('ink')+'" stroke-width="2"/>':'')+'<text x="'+(x+16)+'" y="'+(y+5)+'">'+p[0]+' '+p[3]+'</text>'});
+ h+='<path d="M'+(X(E[0])-8)+' '+Y(E[1])+'h16M'+X(E[0])+' '+(Y(E[1])-8)+'v16" stroke="'+css('ink')+'" stroke-width="3"/><text x="'+(X(E[0])-12)+'" y="'+(Y(E[1])-14)+'" text-anchor="end">E ?</text>';
+ s.innerHTML=h;
+});
+const knnSet=()=>{const near=sorted.slice(0,kk);const dog=near.filter(p=>p[3]==='개').length;$('#knnRes').textContent=(dog>kk-dog?'개':'고양이')+' ('+(kk===1?'가장 가까운 '+near[0][0]:'개 '+dog+' : 고양이 '+(kk-dog))+')';
+ $('#knnTb').innerHTML=sorted.map((p,i)=>'<tr'+(i<kk?' style="background:var(--hi)"':'')+'><td style="text-align:left">'+p[0]+'</td><td>'+p[1]+', '+p[2]+'</td><td>'+p[3]+'</td><td>'+dist(p).toFixed(2)+'</td></tr>').join('');
+ $$('#knnK button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===kk));knnGo()};
+$('#knnK').onclick=e=>{const b=e.target.closest('button');if(b){kk=+b.dataset.k;knnSet()}};
+knnSet();
+
+/* 선형회귀 */
+const A=-0.4618,B=9.2172;let lx=6;
+const lrGo=mkFig($('#lrFig'),(s,W,H)=>{
+ const l=40,r=14,t=14,b=38;const X=v=>l+v/20*(W-l-r),Y=v=>t+(10-v)/12*(H-t-b);
+ let h='<rect x="'+X(1)+'" y="'+t+'" width="'+(X(8)-X(1))+'" height="'+(H-t-b)+'" fill="'+css('cb')+'"/><text x="'+((X(1)+X(8))/2)+'" y="'+(t+16)+'" text-anchor="middle">데이터 범위 1~8시간</text>';
+ for(let v=0;v<=20;v+=W>420?2:4)h+='<text x="'+X(v)+'" y="'+(Y(-2)+18)+'" text-anchor="middle">'+v+'</text>';
+ for(let v=-2;v<=10;v+=2)h+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+css(v===0?'mut':'line')+'"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ h+='<line x1="'+X(0)+'" y1="'+Y(B)+'" x2="'+X(20)+'" y2="'+Y(A*20+B)+'" stroke="'+css('or')+'" stroke-width="3"/>';
+ const y=A*lx+B;h+='<line x1="'+X(lx)+'" x2="'+X(lx)+'" y1="'+Y(-2)+'" y2="'+Y(y)+'" stroke="'+css('mut')+'" stroke-dasharray="4 4"/><circle cx="'+X(lx)+'" cy="'+Y(y)+'" r="8" fill="'+css('no')+'"/>';
+ h+='<text x="'+(W-r)+'" y="'+(Y(-2)+34)+'" text-anchor="end">스마트폰 사용 시간 →</text><text x="'+(l+4)+'" y="'+(Y(10)+30)+'">수면 시간</text>';
+ s.innerHTML=h;
+});
+const lrSet=()=>{const y=A*lx+B;$('#lrX').value=lx;$('#lrY').textContent=(y<0?'−'+Math.abs(y).toFixed(2):y.toFixed(2))+'시간';
+ $('#lrCalc').textContent='식대로 손계산: −0.46 × '+lx+' + 9.22 = '+(-0.46*lx+9.22).toFixed(2)+' (코랩은 반올림 전 기울기·절편을 써서 위 값이 나옴)';
+ const m=$('#lrMsg');if(y<0){m.textContent='수면 시간이 음수? 데이터 범위 밖 예측은 믿을 수 없다.';m.style.color='var(--no)'}else if(lx<1||lx>8){m.textContent='데이터 범위(1~8시간) 밖이라 믿기 어렵다.';m.style.color='var(--no)'}else{m.textContent='데이터 범위 안이라 그럴듯하다.';m.style.color='var(--ok)'}lrGo()};
+$('#lrX').oninput=e=>{lx=+e.target.value;lrSet()};
+$('#lrP').onclick=e=>{const b=e.target.closest('button');if(b){lx=+b.dataset.x;lrSet()}};
+lrSet();
+
+/* 경사하강법 */
+const f=a=>25.06*a*a+23.19*a+5.635,g=a=>50.12*a+23.19;
+const gd={lr:0.01,a0:0,a:0,h:[]};
+const fmt=(v,d)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
+const gdGo=mkFig($('#gdFig'),(s,W,H)=>{
+ const l=40,r=14,t=14,b=40;const x0=-1.2,x1=0.3,y1=15;const X=a=>l+(a-x0)/(x1-x0)*(W-l-r),Y=v=>t+(1-v/y1)*(H-t-b);
+ let h='';
+ for(let v=0;v<=15;v+=5)h+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+css('line')+'"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ [-1.2,-0.9,-0.6,-0.3,0,0.3].forEach((v,i)=>{if(W>420||i%2===0)h+='<text x="'+X(v)+'" y="'+(Y(0)+18)+'" text-anchor="middle">'+fmt(v,1)+'</text>'});
+ let d='';for(let i=0;i<=120;i++){const a=x0+(x1-x0)*i/120;d+=(i?'L':'M')+X(a).toFixed(1)+' '+Y(Math.min(f(a),y1+3)).toFixed(1)}
+ h+='<path d="'+d+'" fill="none" stroke="'+css('ink')+'" stroke-width="2.5"/>';
+ h+='<line x1="'+X(-0.4627)+'" x2="'+X(-0.4627)+'" y1="'+Y(0)+'" y2="'+Y(7)+'" stroke="'+css('mut')+'" stroke-dasharray="3 4"/><text x="'+X(-0.4627)+'" y="'+(Y(7)-6)+'" text-anchor="middle">바닥 −0.46</text>';
+ const pts=[gd.a0,...gd.h.map(o=>o.na)];let path='';
+ pts.forEach((a,i)=>{if(a>=x0&&a<=x1&&f(a)<=y1){path+=(path?'L':'M')+X(a).toFixed(1)+' '+Y(f(a)).toFixed(1)}});
+ h+='<path d="'+path+'" fill="none" stroke="'+css('or')+'" stroke-width="2"/>';
+ pts.forEach((a,i)=>{if(a>=x0&&a<=x1&&f(a)<=y1){const last=i===pts.length-1;h+='<circle cx="'+X(a)+'" cy="'+Y(f(a))+'" r="'+(last?8:4)+'" fill="'+(last?css('no'):css('or'))+'"/>'}});
+ h+='<text x="'+(W-r)+'" y="'+(Y(0)+34)+'" text-anchor="end">기울기 a →</text><text x="'+(l+4)+'" y="'+(t+12)+'">오차 점수(MSE)</text>';
+ s.innerHTML=h;
+});
+const gdSet=()=>{
+ $$('#gdLr button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===gd.lr));
+ $$('#gdA0 button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===gd.a0));
+ const big=Math.abs(gd.a)>50;
+ $('#gdA').textContent=big?'발산':fmt(gd.a,3);$('#gdE').textContent=big?'∞':f(gd.a).toFixed(2);
+ const out=gd.a<-1.2||gd.a>0.3;const m=$('#gdMsg');
+ const n=gd.h.length;const last=gd.h[n-1];
+ if(out){m.textContent='그래프 밖으로 튀어나감: 바닥을 지나쳐 점점 크게 넘어감(학습 실패).';m.style.color='var(--no)'}
+ else if(n&&Math.abs(gd.a+0.4627)<0.005){m.textContent=n+'번 만에 바닥(−0.46) 도착. 경사가 거의 0.';m.style.color='var(--ok)'}
+ else if(n&&last&&Math.sign(last.a+0.4627)!==Math.sign(last.na+0.4627)){m.textContent='바닥을 건너뛰어 반대편으로 넘어감 (지그재그).';m.style.color='var(--c)'}
+ else{m.textContent=n?'아직 바닥까지 가는 중.':'버튼을 눌러 한 번씩 조절해 보세요.';m.style.color='var(--mut)'}
+ const rows=gd.h.slice(-8);const st=gd.h.length-rows.length;
+ $('#gdLog').innerHTML='<thead><tr><th>횟수</th><th>현재 기울기</th><th>경사</th><th>계산</th><th>새 기울기</th><th>오차 점수</th></tr></thead><tbody>'+(rows.length?rows.map((o,i)=>'<tr><td>'+(st+i+1)+'</td><td>'+fmt(o.a,3)+'</td><td>'+fmt(o.g,2)+'</td><td>'+fmt(o.a,3)+' − '+gd.lr+' × ('+fmt(o.g,2)+')</td><td><b>'+fmt(o.na,3)+'</b></td><td>'+(Math.abs(o.na)>50?'∞':f(o.na).toFixed(2))+'</td></tr>').join(''):'<tr><td colspan="6" style="text-align:left">아직 조절 전. 경사 = 50.12 × 기울기 + 23.19 (이 데이터의 오차 곡선에서 구한 값, PPT의 23.2·−16.9와 같음)</td></tr>')+'</tbody>';
+ gdGo()};
+const gdStep=n=>{for(let i=0;i<n;i++){if(Math.abs(gd.a)>50)break;const gr=g(gd.a);const na=gd.a-gd.lr*gr;gd.h.push({a:gd.a,g:gr,na});gd.a=na}gdSet()};
+const gdReset=()=>{gd.a=gd.a0;gd.h=[];gdSet()};
+$('#gdLr').onclick=e=>{const b=e.target.closest('button');if(b){gd.lr=+b.dataset.v;gdReset()}};
+$('#gdA0').onclick=e=>{const b=e.target.closest('button');if(b){gd.a0=+b.dataset.v;gdReset()}};
+$('#gd1').onclick=()=>gdStep(1);$('#gd5').onclick=()=>gdStep(5);$('#gdR').onclick=gdReset;
+gdReset();
+
+/* 퍼셉트론 */
+const PC=[
+ {n:'교과서 그림 II-16',x:[1,0,1,0],w:[0.3,0.8,0.4,0],b:-0.1,f:'relu',t:0.5,note:'교과서 그림: 1×0.3 + 0×0.8 + 1×0.4 + (−0.1) = 0.6 → 렐루 0.6 → 출력 1. 그림에 임계값 숫자는 없어 여기선 0.5로 둠.'},
+ {n:'PPT 직접 계산',x:[1,0,1,0],w:[0.3,0.8,0.4,0],b:-0.2,f:'relu',t:0.4,note:'PPT 9차시: 0.3 + 0 + 0.4 − 0.2 = 0.5 → 0.5 → 0.4를 넘으므로 1(참).'},
+ {n:'매점 학생 A',x:[1,1,1,0],w:[0.4,0.3,0.5,0.2],b:-0.5,f:'relu',t:0.5,note:'0.7 > 0.5 → 간다(1).'},
+ {n:'매점 학생 B',x:[1,1,1,0],w:[0.1,0.2,0.3,0.6],b:-0.5,f:'relu',t:0.5,note:'대답은 같고 가중치만 다름 → 0.1 → 안 간다(0).'},
+ {n:'식물 C (물 5, 햇빛 9)',x:[5,9,0,0],w:[1,1,0,0],b:0,f:'none',t:7,note:'합계 14 > 7 → 1(잘 자람)이라 예측하지만 정답은 시듦. 직선 하나의 한계.'},
+ {n:'음수 합계',x:[1,0,0,0],w:[0.2,0.5,0,0],b:-0.5,f:'relu',t:0,note:'합계가 음수(−0.3)면 렐루가 0으로 바꿈 → 0은 임계값 0을 넘지 못해 0.'}
+];
+let pc=JSON.parse(JSON.stringify(PC[1]));
+$('#pcPre').innerHTML=PC.map((p,i)=>'<button type="button" data-i="'+i+'">'+p.n+'</button>').join('');
+const fld=(id,lab,v)=>'<label>'+lab+'<input id="'+id+'" type="number" step="0.1" value="'+v+'" inputmode="decimal"></label>';
+const pcForm=()=>{let h='';for(let i=0;i<4;i++)h+=fld('px'+i,'입력 x'+(i+1),pc.x[i]);for(let i=0;i<4;i++)h+=fld('pw'+i,'가중치 w'+(i+1),pc.w[i]);
+ h+=fld('pb','편향',pc.b)+'<label>활성화 함수<select id="pf"><option value="relu">렐루</option><option value="none">그대로(없음)</option><option value="sig">시그모이드</option></select></label>'+fld('pt','임계값',pc.t)+'<label style="justify-content:flex-end"><span>넘으면 1</span></label>';
+ $('#pcIn').innerHTML=h;$('#pf').value=pc.f;$('#pcNote').textContent=pc.note||''};
+const n2=v=>{const r=Math.round(v*1000)/1000;return r<0?'(−'+Math.abs(r)+')':String(r)};
+const pcCalc=()=>{
+ let sum=pc.b;const terms=[];for(let i=0;i<4;i++){if(pc.x[i]===0&&pc.w[i]===0)continue;sum+=pc.x[i]*pc.w[i];terms.push(n2(pc.x[i])+'×'+n2(pc.w[i]))}
+ sum=Math.round(sum*1000)/1000;
+ const act=pc.f==='relu'?Math.max(0,sum):pc.f==='sig'?1/(1+Math.exp(-sum)):sum;const av=Math.round(act*1000)/1000;
+ const out=av>pc.t?1:0;
+ $('#pcFlow').innerHTML='<div><span class="lbl">① ② 곱하고 더하고 + 편향</span><b>'+sum+'</b><span class="mut">'+terms.join(' + ')+' + '+n2(pc.b)+'</span></div><div><span class="lbl">③ 활성화 함수 ('+(pc.f==='relu'?'렐루':pc.f==='sig'?'시그모이드':'그대로')+')</span><b>'+av+'</b></div><div><span class="lbl">④ 임계값 '+pc.t+'을 넘나?</span><b>'+(out?av+' > '+pc.t:av+' ≤ '+pc.t)+'</b></div><div style="background:'+(out?'var(--okb)':'var(--nob)')+'"><span class="lbl">⑤ 출력</span><b style="color:'+(out?'var(--ok)':'var(--no)')+'">'+out+(out?' (참)':' (거짓)')+'</b></div>'};
+$('#pcPre').onclick=e=>{const b=e.target.closest('button');if(b){pc=JSON.parse(JSON.stringify(PC[+b.dataset.i]));pcForm();pcCalc()}};
+$('#pcIn').oninput=()=>{for(let i=0;i<4;i++){pc.x[i]=parseFloat($('#px'+i).value)||0;pc.w[i]=parseFloat($('#pw'+i).value)||0}pc.b=parseFloat($('#pb').value)||0;pc.t=parseFloat($('#pt').value)||0;pc.f=$('#pf').value;$('#pcNote').textContent='';pcCalc()};
+pcForm();pcCalc();
+
+/* 연표 */
+const TL=[
+ ['1936','튜링 머신','교과서','앨런 튜링이 컴퓨터가 인간의 지능을 흉내 낼 수 있다고 생각해 발표.',''],
+ ['1950','튜링 테스트','둘 다','앨런 튜링이 기계에 지능이 있는지 판별하는 테스트 제안.','논문 「계산 기계와 지능」, 첫 문장 "기계는 생각할 수 있는가?". AI라는 말이 생기기 전 기계 지능 판정법을 처음 제시 → AI 연구의 첫 출발점.'],
+ ['1956','다트머스 회의','둘 다','존 매카시 등이 \'인공지능\' 용어를 처음 제안하고 사용.','민스키·섀넌·로체스터와 공동 제안한 여름 연구 모임(2개월, 10명). AI가 학문 분야로 탄생.'],
+ ['1958','퍼셉트론','둘 다','프랭크 로젠블랫이 뇌신경을 모사한 인공신경 뉴런 \'퍼셉트론\' 제시.','코넬 항공연구소 심리학자. 사람이 규칙을 넣지 않아도 예시를 보며 가중치를 스스로 조정하는 첫 신경망 구조, 틀리면 가중치를 조금씩 고침 → 딥러닝의 조상(가장 작은 단위). 민준이의 규칙 예: 중요도를 1·1·1로 가정 → 틀릴 때마다 ±1 → 용돈 2, 친구 1, 날씨 0: 데이터만 보고 기계가 스스로 알아냄. 1958 뉴욕타임스는 "걷고 말하고 보고 쓸 것"이라 기대.'],
+ ['1970','인공지능 암흑기 (첫 번째 AI 겨울)','둘 다','기대했던 결과를 보여 주지 못해 대규모 투자가 중단.','PPT는 1974년: 큰 약속(사람 같은 AI가 곧 온다) → 한계(컴퓨터 성능·데이터 부족) → 지원 중단. 1973 영국 라이트힐 보고서 이후 영국·미국 정부가 연구비 대폭 삭감, 1974~1980 침체. 과열과 실망의 교훈. 두 번째 겨울은 1980년대 후반.'],
+ ['1980','전문가 시스템','교과서','전문가들의 지식과 경험을 데이터베이스화해 의사 결정 과정을 프로그래밍.','PPT 기대 곡선의 \'전문가 시스템 붐\'.'],
+ ['1986','역전파 알고리즘 대중화','PPT','럼멜하트·힌턴·윌리엄스가 여러 층 신경망을 학습시키는 역전파를 널리 알림 → 퍼셉트론의 한계를 넘어 신경망 부활.','「네이처」 논문 \'Learning representations by back-propagating errors\'. ① 앞으로 계산해 예측 ② 오차를 거꾸로 보내 각 층 가중치를 고침 → 반복. 오늘날 딥러닝 학습의 기본 원리.'],
+ ['1989','합성곱 신경망(CNN) 등장','교과서','얀 레쿤과 요슈아 벤지오가 CNN의 초기 구조 개발.',''],
+ ['1997','IBM 딥블루','둘 다','체스 세계 챔피언 가리 카스파로프와의 대결에서 승리.','1997년 5월 6번 대국 3.5 : 2.5. 1초에 2억 수, 체스 전용 칩 480개. 정해진 규칙 안에서 엄청난 계산력으로 인간 최고수를 넘은 첫 사례, AI가 대중의 관심을 받은 상징적 장면.'],
+ ['2012','알렉스넷, 이미지넷 대회 우승','둘 다','제프리 힌튼 교수팀(토론토 대학)의 딥러닝 모델 알렉스넷 우승 → 딥러닝이 큰 화두.','이미지넷 = 대규모 이미지 데이터셋, 이를 정확히 인식하는 알고리즘 대회. 오류율 15.3% vs 2위 26.2% (인간 약 5%), 10% 이상 낮춤. 게임용 GPU 2개로 약 6일, 이미지 120만 장. 크리젭스키·서츠케버·힌턴. GPU가 유리한 이유: CPU는 코어 수십 개로 복잡한 일, GPU는 코어 수천 개로 단순 계산을 동시에 (채점 교수 4명 < 도우미 1,000명).'],
+ ['2014','생성적 적대 신경망(GAN)','교과서','GAN이 개발되어 이미지 생성 분야에서 활용.',''],
+ ['2016','딥마인드 알파고','둘 다','알파고가 이세돌에게 승리.','2016년 3월 서울 5번 대국 4 : 1. 데미스 허사비스가 이끄는 구글 딥마인드. 스스로 대국하며 실력을 키우는 강화 학습으로 \'직관의 게임\' 바둑 정복. 경우의 수 10^170 > 우주의 원자 수 10^80. "이세돌이 패배한 것이지, 인간이 패배한 것은 아니다."'],
+ ['2017','트랜스포머','PPT','구글 연구진이 \'어텐션\'으로 문장을 이해하는 트랜스포머 발표 → ChatGPT 같은 LLM의 토대.','논문 \'Attention Is All You Need\'(8명). 어텐션 = 단어 사이 관계를 한 번에 계산(\'그것\'이 \'고양이\'를 가리킴). 이전 RNN은 한 단어씩 → 느리고 앞 내용이 흐려짐, 트랜스포머는 모든 단어를 동시에 → 병렬 계산, 초대형 모델 가능. GPT = Generative Pre-trained Transformer. LLM은 다음 단어를 확률로 예측해 한 단어씩 이어 씀.'],
+ ['2020','알파폴드2','PPT','단백질 구조 예측 대회에서 실험에 버금가는 정확도 → 50년 넘은 생물학 난제 해결.','구글 딥마인드. 아미노산 서열만으로 3D 구조. 공개 구조 2억 개+. 허사비스·점퍼 2024 노벨 화학상. 신약 개발·생명과학 연구를 앞당김.'],
+ ['2022','ChatGPT · 생성형 AI','둘 다','교과서: 2022~ 다양한 생성형 AI(챗GPT, DALL-E)가 사회의 많은 분야에 큰 영향.','OpenAI, GPT-3.5 기반 대화형 서비스를 무료 공개(2022.11.30). 공개 5일 만에 100만 명, 1억 명까지 2개월(틱톡 9개월, 인스타그램 30개월). 전문가 도구였던 AI를 누구나 말로 쓰게 됨 → 생성형 AI 대중화.'],
+ ['2024','추론 모델과 AI 에이전트','PPT','GPT o1을 시작으로 답하기 전 스스로 생각하는 추론 모델 등장, AI 에이전트 시대.','일반 모델: 질문 → 답 / 추론 모델: 질문 → 생각하기 → 검토 → 답. 에이전트: 계획 → 실행 → 확인을 스스로 반복.']
+];
+$('#tl').innerHTML=TL.map(e=>'<div class="ev"><div class="y">'+e[0]+'</div><div><h4>'+esc(e[1])+' <small>'+e[2]+'</small></h4><p>'+esc(e[3])+'</p></div>'+(e[4]?'<details><summary>'+(e[2]==='교과서'?'더 보기':'PPT 자세히')+'</summary><p>'+esc(e[4])+'</p></details>':'')+'</div>').join('');
+}
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
