@@ -1,6 +1,6 @@
 // 처음 한 번 인터넷으로 열면 파일을 저장해 두고, 그다음엔 인터넷 없이도 열리게 함.
 // 인터넷이 될 때는 새 버전을 받아 저장을 갱신함.
-const CACHE = 'ai-final-v1';
+const CACHE = 'ai-final-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
